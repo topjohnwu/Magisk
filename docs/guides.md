@@ -206,7 +206,7 @@ set_perm <target> <owner> <group> <permission> [context]
 
 set_perm_recursive <directory> <owner> <group> <dirpermission> <filepermission> [context]
     If [context] is not specified, the default is "u:object_r:system_file:s0"
-    This function is a shorthand for the following psuedo code:
+    This function is a shorthand for the following pseudo code:
       set_perm <directory> owner group dirpermission context
       for file in <directory>:
         set_perm file owner group filepermission context
