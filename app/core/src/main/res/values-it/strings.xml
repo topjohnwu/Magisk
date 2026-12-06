@@ -50,7 +50,7 @@
     <string name="select_from_storage">Sfoglia...</string>
     <string name="download_dialog_title">Inserisci l\'URL dell\'immagine</string> 
     <string name="download_dialog_msg">Immagine OTA o del firmware di fabbrica completa</string>
-    <string name="download_googlebook_recovery_image">Scarica l'ultima immagine di ripristino per Chromebook</string>
+    <string name="download_googlebook_recovery_image">Scarica l'immagine di recovery più recente per Chromebook</string>
     <string name="download_pixel_factory_image">Scarica l'ultimo pacchetto firmware (factory image) per Pixel</string>
     <string name="output_destination">Cartella di destinazione</string>
     <string name="save_to_file">Salva su file</string>
