@@ -21,7 +21,7 @@
     <string name="home_package">Pacchetto</string>
     <string name="home_app_title">App</string>    
     <string name="reinstall">Reinstalla</string>
-    <string name="home_notice_content">Scarica Magisk SOLTANTO dalla pagina GitHub ufficiale. I file provenienti da fonti sconosciute possono essere dannos!</string>
+    <string name="home_notice_content">Scarica Magisk SOLTANTO dalla pagina GitHub ufficiale. I file provenienti da fonti sconosciute possono essere dannosi!</string>
     <string name="home_support_title">Sostienici</string>
     <string name="home_follow_title">Seguici</string>
     <string name="home_item_source">Codice sorgente</string>
