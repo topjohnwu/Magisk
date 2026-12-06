@@ -8,7 +8,7 @@
     <string name="install">Installa</string>
     <string name="section_home">Home</string>
     <string name="section_theme">Temi</string>
-    <string name="denylist">App bloccate</string> 
+    <string name="denylist">App escluse</string> 
 
     <!--Home-->
     <string name="no_connection">Connessione non disponibile</string>
