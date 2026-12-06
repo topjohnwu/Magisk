@@ -128,7 +128,7 @@
     <string name="suspend_text_zygisk">Modulo sospeso perché %1$s non è abilitato</string>
     <string name="zygisk_module_unloaded">Modulo Zygisk non caricato a causa di incompatibilità</string>
     <string name="module_empty">Nessun modulo installato</string>
-    <string name="confirm_install">Installare modulo %1$s?</string>
+    <string name="confirm_install">Vuoi installare il modulo %1$s?</string>
     <string name="confirm_install_title">Conferma installazione</string>
 
     <!--Settings -->
