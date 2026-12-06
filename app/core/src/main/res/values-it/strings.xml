@@ -51,7 +51,7 @@
     <string name="download_dialog_title">Inserisci l\'URL dell\'immagine</string> 
     <string name="download_dialog_msg">Immagine OTA o del firmware di fabbrica completa</string>
     <string name="download_googlebook_recovery_image">Scarica l'immagine di recovery più recente per Chromebook</string>
-    <string name="download_pixel_factory_image">Scarica l'ultimo pacchetto firmware (factory image) per Pixel</string>
+    <string name="download_pixel_factory_image">Scarica l'immagine del firmware di fabbrica più recente per Pixel</string>
     <string name="output_destination">Cartella di destinazione</string>
     <string name="save_to_file">Salva su file</string>
     <string name="no_usb_drive_found">Nessuna unità USB rilevata. Inserisci una chiavetta USB.</string>
