@@ -207,7 +207,7 @@
     <string name="yes">Sì</string>
     <string name="no">No</string>
     <string name="enabled">Abilitato</string>
-    <string name="disabled">Disabilitatp</string>
+    <string name="disabled">Disabilitato</string>
     <string name="repo_install_title">Installazione di %1$s %2$s(%3$d)</string>
     <string name="download">Download</string>
     <string name="reboot">Riavvia</string>
