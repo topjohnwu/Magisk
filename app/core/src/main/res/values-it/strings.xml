@@ -3,7 +3,7 @@
     <!--Sections-->
     <string name="modules">Moduli</string>
     <string name="superuser">Accesso root</string>
-    <string name="logs">Logs</string> 
+    <string name="logs">Log</string>
     <string name="settings">Impostazioni</string>
     <string name="install">Installa</string>
     <string name="section_home">Home</string>
