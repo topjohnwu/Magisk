@@ -63,7 +63,7 @@
     <string name="deny">Nega</string>
     <string name="restrict">Limita</string>
     <string name="grant">Consenti</string>
-    <string name="superuser_grant">Consenti permessi di root</string>
+    <string name="superuser_grant">Concedi permessi di root</string>
     <string name="su_allow_toast">%1$s ha ottenuto i permessi di root</string>
     <string name="su_legacy_cmd">Avviso: Linea di comando non supportata rilevata</string>
     <string name="su_deny_toast">%1$s non ha ottenuto i permessi di root</string>
