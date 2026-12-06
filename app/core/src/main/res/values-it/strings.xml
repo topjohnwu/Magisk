@@ -84,12 +84,12 @@
     <string name="superuser_policy_none">Nessuna app ha ancora chiesto i permessi di root.</string>
 
     <!--Logs-->
-    <string name="log_data_none">Non ci sono logs, prova ad utilizzare un\'app che richiede i permessi di root.</string>
+    <string name="log_data_none">Non ci sono log, prova a utilizzare un\'app che richiede i permessi di root.</string>
     <string name="log_data_magisk_none">Il log di Magisk è vuoto, questo è davvero strano.</string>
-    <string name="menuSaveLog">Salva logs</string>
-    <string name="menuClearLog">Svuota logs</string>
-    <string name="logs_cleared">Logs svuotati correttamente.</string>
-    <string name="log_save_failed">Salvataggio dei logs non riuscito</string>
+    <string name="menuSaveLog">Salva log</string>
+    <string name="menuClearLog">Svuota log</string>
+    <string name="logs_cleared">Log svuotati correttamente.</string>
+    <string name="log_save_failed">Salvataggio dei log non riuscito</string>
     <string name="pid">PID: %1$d</string>
     <string name="target_uid">Target UID: %1$d</string>
     <string name="target_pid">Target PID: %s</string>
