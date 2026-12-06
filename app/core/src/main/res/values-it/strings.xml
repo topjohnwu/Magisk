@@ -46,7 +46,7 @@
     <string name="install_inactive_slot_msg">Questo dispositivo verrà FORZATO ad avviarsi usando lo slot inattivo!\nUsa questo metodo solo dopo che un aggiornamento OTA è stato installato.\nVuoi continuare?</string>
     <string name="setup_title">Configurazione aggiuntiva</string>
     <string name="patch_image">Patch firmware / immagine</string>
-    <string name="patch_image_msg">Formati di file e output supportati:\n• <b>Immagine di boot / recovery (.img)</b>: patcha boot, init_boot o recovery e restituisce un file .img patchato (o modificato)\n• <b>Pacchetto OTA / firmware stock (.zip, payload.bin)</b>: estrae l'immagine di destinazione e restituisce un file .img patchato\n• <b>Firmware Odin (.tar)</b>: patcha l'immagine interna e restituisce un file .tar patchato\n• <b>Immagine di ripristino Googlebook (.bin, .zip)</b>: restituisce un file .bin patchato o esegue il flash su un'unità USB</string>
+    <string name="patch_image_msg">Formati di file e output supportati:\n• <b>Immagine di boot / recovery (.img)</b>: esegue la patch di boot, init_boot o recovery e restituisce un file .img modificato\n• <b>Pacchetto OTA / firmware di fabbrica (.zip, payload.bin)</b>: estrae l'immagine di destinazione e restituisce un file .img modificato\n• <b>Firmware Odin (.tar)</b>: esegue la patch dell'immagine al suo interno e restituisce un file .tar modificato\n• <b>Immagine di ripristino Googlebook (.bin, .zip)</b>: restituisce un file .bin modificato o esegue il flash su un'unità USB</string>
     <string name="select_from_storage">Sfoglia...</string>
     <string name="download_dialog_title">Inserisci l\'URL dell\'immagine</string> 
     <string name="download_dialog_msg">Immagine OTA completa o pacchetto firmware stock</string>
