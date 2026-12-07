@@ -122,6 +122,7 @@
     <string name="module_state_remove">Remove</string>
     <string name="module_action">Action</string>
     <string name="module_state_restore">Restore</string>
+    <string name="module_update_pending">Reboot to finish the update, then you can remove it</string>
     <string name="module_action_install_external">Install from storage</string>
     <string name="update_available">Update available</string>
     <string name="suspend_text_riru">Module suspended because %1$s is enabled</string>
