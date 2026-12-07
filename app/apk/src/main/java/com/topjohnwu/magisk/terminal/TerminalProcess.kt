@@ -61,6 +61,7 @@ fun runSuCommand(emulator: TerminalEmulator, columns: Int, rows: Int, command: S
         // context of Magisk. busybox script itself starts $SHELL, which su sets to /system/bin/sh.
         // ASH_STANDALONE has to be set before ash starts: it is only read on startup.
         val shellCmd = "export TERM=xterm-256color; " +
+            "export MAGISKTMP=\$(magisk --path); " +
             "stty cols $columns rows $rows 2>/dev/null; " +
             "($command); echo \$? > ${exitFile.path.shellQuoted()}"
         val wrappedCmd = "ASH_STANDALONE=1 $busyboxPath sh -c ${shellCmd.shellQuoted()}"
