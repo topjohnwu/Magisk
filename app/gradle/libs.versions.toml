@@ -1,7 +1,7 @@
 [versions]
 kotlin = "2.4.20"
-android = "9.4.1"
-android-tools = "32.4.1"
+android = "9.5.3"
+android-tools = "32.5.3"
 ksp = "2.3.12"
 libsu = "6.0.0"
 okhttp = "5.5.0"
