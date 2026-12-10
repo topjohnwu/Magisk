@@ -14,7 +14,7 @@ Magisk does not modify read-only partitions by default, which makes applying off
 
 <p align="center"><img src="images/restore_img.png" width="300"/></p>
 
-### Installing the OTA
+## Installing the OTA
 
 1. Install the OTA as you normally would (Settings → System → System Update) and wait for the installation to fully complete (both "Installing system update" and "Optimizing your device"). **Do not press the "Restart now" or "Reboot" button yet!**
 2. Go to the Magisk app and select (**Install → Install to Inactive Slot (After OTA)**) to install Magisk to the updated slot.
