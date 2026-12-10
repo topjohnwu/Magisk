@@ -363,7 +363,14 @@ fn extract_token<'a>(s: &'a str, tokens: &mut Vec<Token<'a>>) {
 
 fn tokenize_statement(statement: &str) -> Vec<Token<'_>> {
     let mut tokens = Vec::new();
-    for s in statement.split_whitespace() {
+    let mut words = statement.split_whitespace().peekable();
+    if words.next_if_eq(&"genfscon").is_some() {
+        // Paths and contexts are taken verbatim, sysfs paths often contain ','
+        tokens.push(Token::GF);
+        tokens.extend(words.map(Token::ID));
+        return tokens;
+    }
+    for s in words {
         extract_token(s, &mut tokens);
     }
     tokens
@@ -1145,6 +1152,17 @@ mod tests {
                 fs_name: "sysfs",
                 path: "/fs_context",
                 context: "context_t",
+            })
+        );
+
+        assert_eq!(
+            parse(
+                "genfscon sysfs /devices/platform/soc/soc:qcom,ipa_fws u:object_r:sysfs_msm_subsys:s0"
+            ),
+            Ok(PolicyStatement::GenfsCon {
+                fs_name: "sysfs",
+                path: "/devices/platform/soc/soc:qcom,ipa_fws",
+                context: "u:object_r:sysfs_msm_subsys:s0",
             })
         );
     }
