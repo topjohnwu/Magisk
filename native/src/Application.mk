@@ -4,7 +4,7 @@ APP_CPPFLAGS     := -std=c++23
 APP_STL          := none
 APP_PLATFORM     := android-24
 APP_THIN_ARCHIVE := true
-APP_STRIP_MODE   := none
+APP_STRIP_MODE   := --strip-all
 
 ifdef MAGISK_DEBUG
 

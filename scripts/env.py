@@ -29,7 +29,7 @@ __all__ = [
     "cpu_count",
 ]
 
-ondk_version = "r30.2"
+ondk_version = "r31.0"
 
 
 def color_print(code, msg):

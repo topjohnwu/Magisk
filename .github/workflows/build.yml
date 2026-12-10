@@ -49,7 +49,12 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: ${{ github.sha }}-symbols
-          path: app/apk/build/outputs
+          path: |
+            app/apk/build/outputs
+            native/obj/*/local/*/magisk
+            native/obj/*/local/*/magiskboot
+            native/obj/*/local/*/magiskinit
+            native/obj/*/local/*/magiskpolicy
           compression-level: 9
 
   test-build:
@@ -58,7 +63,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [windows-2025, ubuntu-24.04]
+        os: [windows-2025, ubuntu-24.04, ubuntu-24.04-arm]
     steps:
       - name: Check out
         uses: actions/checkout@v6

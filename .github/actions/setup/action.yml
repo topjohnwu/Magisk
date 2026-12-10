@@ -30,16 +30,16 @@ runs:
       if: ${{ github.event_name != 'pull_request' }}
       with:
         path: .sccache
-        key: sccache-${{ runner.os }}-${{ github.sha }}
-        restore-keys: sccache-${{ runner.os }}-
+        key: sccache-${{ runner.os }}-${{ runner.arch }}-${{ github.sha }}
+        restore-keys: sccache-${{ runner.os }}-${{ runner.arch }}-
 
     - name: Restore sccache
       uses: actions/cache/restore@v5
       if: ${{ github.event_name == 'pull_request' }}
       with:
         path: .sccache
-        key: sccache-${{ runner.os }}-${{ github.sha }}
-        restore-keys: sccache-${{ runner.os }}-
+        key: sccache-${{ runner.os }}-${{ runner.arch }}-${{ github.sha }}
+        restore-keys: sccache-${{ runner.os }}-${{ runner.arch }}-
 
     - name: Set up sccache
       shell: bash
@@ -102,6 +102,18 @@ runs:
         key: gradle-build-cache-${{ github.sha }}
         restore-keys: gradle-build-cache-
         enableCrossOsArchive: true
+
+    - name: Set up arm64 Linux environment
+      if: runner.os == 'Linux' && runner.arch == 'ARM64'
+      shell: bash
+      run: |
+        sudo apt-get update
+        sudo apt-get install -y box64
+        sudo systemctl restart systemd-binfmt
+        curl -fsSL https://dl.google.com/android/cli/latest/linux_arm64/install.sh | bash
+        ANDROID_HOME="$HOME/Android/Sdk"
+        "$HOME/.local/bin/android" --no-metrics --sdk="$ANDROID_HOME" sdk install platform-tools
+        echo "ANDROID_HOME=$ANDROID_HOME" >> "$GITHUB_ENV"
 
     - name: Set up NDK
       shell: bash
