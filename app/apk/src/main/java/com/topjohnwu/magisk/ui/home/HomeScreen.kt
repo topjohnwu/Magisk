@@ -863,7 +863,7 @@ private fun EnvFixComposableDialog(
 ) {
     val needsFullFix = code == 2 ||
         Info.env.versionCode != BuildConfig.APP_VERSION_CODE ||
-        Info.env.versionString != BuildConfig.APP_VERSION_NAME
+        Info.env.versionString != Info.appVersionName
 
     MagiskDialog(
         modifier = modifier,

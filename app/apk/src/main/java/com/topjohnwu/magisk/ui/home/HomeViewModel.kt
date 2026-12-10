@@ -79,7 +79,7 @@ class HomeViewModel(
         }
 
         fun computeManagerInstalledVersion() =
-            "${BuildConfig.APP_VERSION_NAME} (${BuildConfig.APP_VERSION_CODE})" +
+            "${Info.appVersionName} (${BuildConfig.APP_VERSION_CODE})" +
                 if (BuildConfig.DEBUG) " (D)" else ""
     }
 

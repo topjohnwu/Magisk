@@ -1,6 +1,7 @@
 package com.topjohnwu.magisk.core
 
 import android.app.KeyguardManager
+import android.content.pm.PackageManager
 import android.os.Build
 import androidx.lifecycle.MutableLiveData
 import com.topjohnwu.magisk.core.ktx.getProperty
@@ -74,6 +75,20 @@ object Info {
 
     val isDeviceSecure get() =
         AppContext.getSystemService(KeyguardManager::class.java).isDeviceSecure
+
+    val appVersionName: String by lazy {
+        runCatching {
+            val pm = AppContext.packageManager
+            val pkg = AppContext.packageName
+            val info = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                pm.getPackageInfo(pkg, PackageManager.PackageInfoFlags.of(0))
+            } else {
+                @Suppress("DEPRECATION")
+                pm.getPackageInfo(pkg, 0)
+            }
+            info.versionName
+        }.getOrNull().orEmpty()
+    }
 
     class Env(
         val versionString: String = "",

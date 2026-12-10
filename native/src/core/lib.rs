@@ -35,6 +35,9 @@ mod bootstages;
 mod consts;
 mod daemon;
 mod db;
+#[allow(dead_code)]
+#[path = "../../out/generated/flags.rs"]
+mod flags;
 mod logging;
 mod magisk;
 mod module;

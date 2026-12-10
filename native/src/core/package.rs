@@ -1,7 +1,8 @@
-use crate::consts::{APP_DATA_DIR, APP_PACKAGE_NAME, MAGISK_VER_CODE, TRUSTED_CERT};
+use crate::consts::{APP_DATA_DIR, APP_PACKAGE_NAME};
 use crate::daemon::{AID_APP_END, AID_APP_START, MagiskD, to_app_id};
 #[cfg(all(feature = "check-signature", not(debug_assertions)))]
 use crate::ffi::uninstall_pkg;
+use crate::flags::{MAGISK_VER_CODE, TRUSTED_CERT};
 use base::WalkResult::{Abort, Continue, Skip};
 use base::const_format::concatcp;
 use base::{

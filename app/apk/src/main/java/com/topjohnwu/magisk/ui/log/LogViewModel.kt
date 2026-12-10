@@ -86,7 +86,7 @@ class LogViewModel(
             if (Info.env.isActive) file.write(magiskLogRaw)
 
             file.write("\n---Manager Logs---\n")
-            file.write("${BuildConfig.APP_VERSION_NAME} (${BuildConfig.APP_VERSION_CODE})\n\n")
+            file.write("${Info.appVersionName} (${BuildConfig.APP_VERSION_CODE})\n\n")
             ProcessBuilder("logcat", "-d").start()
                 .inputStream.reader().use { it.copyTo(file) }
         }

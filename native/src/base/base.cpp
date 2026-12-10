@@ -1,7 +1,6 @@
 #include <sys/mman.h>
 
 #include <base.hpp>
-#include <flags.h>
 
 using namespace std;
 
