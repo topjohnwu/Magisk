@@ -44,6 +44,7 @@ runs:
     - name: Set up sccache
       shell: bash
       env:
+        GH_TOKEN: ${{ github.token }}
         SCCACHE_DIRECT: false
         SCCACHE_DIR: ${{ github.workspace }}/.sccache
         SCCACHE_CACHE_SIZE: ${{ inputs.is-asset-build == 'true' && '2G' || '300M'  }}
