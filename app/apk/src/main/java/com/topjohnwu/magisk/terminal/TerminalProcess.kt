@@ -1,17 +1,12 @@
 package com.topjohnwu.magisk.terminal
 
 import com.topjohnwu.magisk.core.AppContext
-import com.topjohnwu.superuser.Shell
+import com.topjohnwu.magisk.core.utils.ShellInit
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import timber.log.Timber
 import java.io.File
-
-private val busyboxPath: String by lazy {
-    Shell.cmd("readlink /proc/self/exe").exec().out.firstOrNull()
-        ?: "/data/adb/magisk/busybox"
-}
 
 private val terminalScope = CoroutineScope(Dispatchers.Main.immediate)
 
@@ -57,31 +52,33 @@ fun runSuCommand(emulator: TerminalEmulator, columns: Int, rows: Int, command: S
     // busybox script always exits with 0, so have the command write its exit code to a file
     val exitFile = File.createTempFile("exit", null, AppContext.cacheDir)
     return try {
-        // Run the command in busybox ash with standalone mode, like every other script in the
-        // context of Magisk. busybox script itself starts $SHELL, which su sets to /system/bin/sh.
-        // ASH_STANDALONE has to be set before ash starts: it is only read on startup.
-        val shellCmd = "export TERM=xterm-256color; " +
-            "stty cols $columns rows $rows 2>/dev/null; " +
-            "($command); echo \$? > ${exitFile.path.shellQuoted()}"
-        val wrappedCmd = "ASH_STANDALONE=1 $busyboxPath sh -c ${shellCmd.shellQuoted()}"
+        ShellInit.newBuilder().build().use { shell ->
+            if (!shell.isRoot) {
+                emulator.appendLineOnMain("! Root access denied")
+                return false
+            }
+            val bb = ShellInit.busyboxPath ?: return false
+            shell.execTask { stdin, stdout, _ ->
+                // busybox script starts $SHELL (/system/bin/sh), so re-exec into BusyBox ash.
+                // ASH_STANDALONE, MAGISKTMP, BOOTMODE, PATH, and --mount-master are already
+                // inherited from ShellInit.
+                val shellCmd = "stty cols $columns rows $rows 2>/dev/null; " +
+                    "($command); echo \$? > ${exitFile.path.shellQuoted()}"
+                val wrappedCmd = "exec ${bb.shellQuoted()} sh -c ${shellCmd.shellQuoted()}"
+                val cmd = "exec 2>&1; export TERM=xterm-256color; " +
+                    "exec ${bb.shellQuoted()} script -q -c ${wrappedCmd.shellQuoted()} /dev/null </dev/null\n"
 
-        val process = ProcessBuilder(
-            "su", "-c",
-            "$busyboxPath script -q -c ${wrappedCmd.shellQuoted()} /dev/null"
-        ).redirectErrorStream(true).start()
+                stdin.write(cmd.toByteArray(Charsets.UTF_8))
+                stdin.flush()
 
-        process.outputStream.close()
-
-        val buffer = ByteArray(4096)
-        process.inputStream.use { input ->
-            while (true) {
-                val n = input.read(buffer)
-                if (n == -1) break
-                emulator.appendOnMain(buffer.copyOf(n), n)
+                val buffer = ByteArray(4096)
+                while (true) {
+                    val n = stdout.read(buffer)
+                    if (n == -1) break
+                    emulator.appendOnMain(buffer.copyOf(n), n)
+                }
             }
         }
-
-        process.waitFor()
         exitFile.readText().trim() == "0"
     } catch (e: Exception) {
         Timber.e(e, "runSuCommand failed")
