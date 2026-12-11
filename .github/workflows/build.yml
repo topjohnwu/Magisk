@@ -20,9 +20,37 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  keygen:
+    name: Generate signing key
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Generate debug keystore
+        run: |
+          mkdir -p .android
+          keytool -genkeypair \
+            -keystore .android/debug.keystore \
+            -storetype PKCS12 \
+            -storepass android \
+            -alias AndroidDebugKey \
+            -keypass android \
+            -keyalg RSA \
+            -sigalg SHA256withRSA \
+            -keysize 2048 \
+            -validity 10950 \
+            -dname "CN=Android Debug,O=Android,C=US"
+
+      - name: Upload debug keystore
+        uses: actions/upload-artifact@v7
+        with:
+          path: .android/debug.keystore
+          archive: false
+          retention-days: 1
+          overwrite: true
+
   build:
     name: Build Magisk (${{ matrix.variant }})
     runs-on: ubuntu-24.04
+    needs: keygen
     strategy:
       fail-fast: false
       matrix:
@@ -32,6 +60,16 @@ jobs:
         uses: actions/checkout@v7
         with:
           submodules: "recursive"
+
+      - name: Download debug keystore
+        uses: actions/download-artifact@v8
+        with:
+          name: debug.keystore
+          path: .android
+
+      - name: Set ANDROID_USER_HOME
+        shell: bash
+        run: echo "ANDROID_USER_HOME=$GITHUB_WORKSPACE/.android" >> "$GITHUB_ENV"
 
       - name: Setup environment
         uses: ./.github/actions/setup
@@ -80,6 +118,17 @@ jobs:
             native/obj/*/local/*/magiskinit
             native/obj/*/local/*/magiskpolicy
           compression-level: 9
+
+  cleanup-key:
+    name: Delete signing key
+    runs-on: ubuntu-24.04
+    needs: build
+    steps:
+      - name: Delete debug keystore
+        uses: geekyeggo/delete-artifact@v6
+        with:
+          name: debug.keystore
+          failOnError: false
 
   test-build:
     name: Test building on ${{ matrix.os }}
