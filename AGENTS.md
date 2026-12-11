@@ -1,4 +1,4 @@
-# AGENTS.md
+# AGENTS.md 
 
 Guidelines and instructions for AI models and automated agents operating in the Magisk repository.
 
