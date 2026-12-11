@@ -12,6 +12,7 @@ import android.system.Os
 import androidx.profileinstaller.ProfileInstaller
 import com.topjohnwu.magisk.core.base.UntrackedActivity
 import com.topjohnwu.magisk.core.utils.LocaleSetting
+import com.topjohnwu.magisk.core.utils.MainShellInit
 import com.topjohnwu.magisk.core.utils.NetworkObserver
 import com.topjohnwu.magisk.core.utils.RootUtils
 import com.topjohnwu.magisk.core.utils.ShellInit
@@ -79,12 +80,7 @@ object AppContext : ContextWrapper(null),
         AppApkPath = base.packageResourcePath
         resources.patch()
 
-        val shellBuilder = Shell.Builder.create()
-            .setFlags(Shell.FLAG_MOUNT_MASTER)
-            .setInitializers(ShellInit::class.java)
-            .setContext(this)
-            .setTimeout(2)
-        Shell.setDefaultBuilder(shellBuilder)
+        Shell.setDefaultBuilder(ShellInit.newBuilder(this, MainShellInit::class.java))
         Shell.EXECUTOR = Dispatchers.IO.asExecutor()
         RootUtils.bindTask = RootService.bindOrTask(
             intent<RootUtils>(),
