@@ -45,5 +45,8 @@
         <item>@string/color_mode_system</item>
         <item>@string/color_mode_light</item>
         <item>@string/color_mode_dark</item>
+        <item>@string/color_mode_classic_system</item>
+        <item>@string/color_mode_classic_light</item>
+        <item>@string/color_mode_classic_dark</item>
     </string-array>
 </resources>

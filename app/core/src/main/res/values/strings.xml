@@ -171,6 +171,9 @@
     <string name="color_mode_monet_system">Monet (System)</string>
     <string name="color_mode_monet_light">Monet (Light)</string>
     <string name="color_mode_monet_dark">Monet (Dark)</string>
+    <string name="color_mode_classic_system">Classic (System)</string>
+    <string name="color_mode_classic_light">Classic (Light)</string>
+    <string name="color_mode_classic_dark">Classic (Dark)</string>
     <string name="settings_doh_title">DNS over HTTPS</string>
     <string name="settings_doh_description">Workaround DNS poisoning in some nations</string>
     <string name="settings_random_name_title">Randomize output name</string>

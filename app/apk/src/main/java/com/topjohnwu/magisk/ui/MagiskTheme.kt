@@ -29,8 +29,10 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.google.android.material.color.utilities.DynamicColor
+import com.google.android.material.color.utilities.DynamicScheme
 import com.google.android.material.color.utilities.Hct
 import com.google.android.material.color.utilities.MaterialDynamicColors
+import com.google.android.material.color.utilities.SchemeFidelity
 import com.google.android.material.color.utilities.SchemeTonalSpot
 import com.topjohnwu.magisk.core.Config
 import com.topjohnwu.magisk.core.model.ColorMode
@@ -41,7 +43,12 @@ fun dynamicColorScheme(
     isDark: Boolean,
     contrastLevel: Double = 0.0
 ): ColorScheme {
-    val scheme = SchemeTonalSpot(Hct.fromInt(seed.toArgb()), isDark, contrastLevel)
+    return SchemeTonalSpot(Hct.fromInt(seed.toArgb()), isDark, contrastLevel).toColorScheme()
+}
+
+@SuppressLint("RestrictedApi")
+private fun DynamicScheme.toColorScheme(): ColorScheme {
+    val scheme = this
     val dyn = MaterialDynamicColors()
     fun DynamicColor.toColor() = Color(getArgb(scheme))
 
@@ -98,6 +105,73 @@ fun dynamicColorScheme(
 }
 
 val MagiskAccentColor = Color(0xFF00AF9C)
+
+// Colors of "Piplup", the default theme of the legacy View-based app
+private val ClassicPrimary = Color(0xFF4EAFF5)
+private val ClassicSecondary = Color(0xFF3E78AF)
+
+/**
+ * A color scheme that mimics the legacy app: saturated accents on neutral gray surfaces.
+ * Roles the legacy theme never defined (containers, tertiary...) are derived from the
+ * legacy primary color with a scheme that keeps its chroma.
+ */
+@SuppressLint("RestrictedApi")
+fun classicColorScheme(isDark: Boolean): ColorScheme {
+    val base = SchemeFidelity(Hct.fromInt(ClassicPrimary.toArgb()), isDark, 0.0).toColorScheme()
+    return if (isDark) {
+        base.copy(
+            primary = ClassicPrimary,
+            onPrimary = Color(0xFFF9F9F9),
+            secondary = ClassicSecondary,
+            onSecondary = Color(0xFFF9F9F9),
+            error = Color(0xFFEF8282),
+            onError = Color(0xFF0D0D0D),
+            background = Color(0xFF0D0D0D),
+            onBackground = Color(0xFFD8D8D8),
+            surface = Color(0xFF0D0D0D),
+            onSurface = Color(0xFFD8D8D8),
+            surfaceVariant = Color(0xFF292929),
+            onSurfaceVariant = Color(0xFFA0A0A0),
+            surfaceDim = Color(0xFF0D0D0D),
+            surfaceBright = Color(0xFF383838),
+            surfaceContainerLowest = Color(0xFF000000),
+            surfaceContainerLow = Color(0xFF171717),
+            surfaceContainer = Color(0xFF1F1F1F),
+            surfaceContainerHigh = Color(0xFF292929),
+            surfaceContainerHighest = Color(0xFF333333),
+            inverseSurface = Color(0xFFD8D8D8),
+            inverseOnSurface = Color(0xFF292929),
+            outline = Color(0xFF808080),
+            outlineVariant = Color(0xFF333333),
+        )
+    } else {
+        base.copy(
+            primary = ClassicPrimary,
+            onPrimary = Color(0xFFF9F9F9),
+            secondary = ClassicSecondary,
+            onSecondary = Color(0xFFF9F9F9),
+            error = Color(0xFFCC0047),
+            onError = Color(0xFFF9F9F9),
+            background = Color(0xFFF9F9F9),
+            onBackground = Color(0xFF444444),
+            surface = Color(0xFFF9F9F9),
+            onSurface = Color(0xFF444444),
+            surfaceVariant = Color(0xFFEEEEEE),
+            onSurfaceVariant = Color(0xFF717171),
+            surfaceDim = Color(0xFFDADADA),
+            surfaceBright = Color(0xFFF9F9F9),
+            surfaceContainerLowest = Color(0xFFFFFFFF),
+            surfaceContainerLow = Color(0xFFEEEEEE),
+            surfaceContainer = Color(0xFFE8E8E8),
+            surfaceContainerHigh = Color(0xFFE2E2E2),
+            surfaceContainerHighest = Color(0xFFDCDCDC),
+            inverseSurface = Color(0xFF2E2E2E),
+            inverseOnSurface = Color(0xFFF2F2F2),
+            outline = Color(0xFF808080),
+            outlineVariant = Color(0xFFDDDDDD),
+        )
+    }
+}
 
 object ThemeState {
     var colorMode by mutableIntStateOf(Config.colorMode)
@@ -221,6 +295,7 @@ fun MagiskTheme(
     val colorScheme = when {
         useDynamicColor && isDarkTheme -> dynamicDarkColorScheme(context)
         useDynamicColor && !isDarkTheme -> dynamicLightColorScheme(context)
+        mode.isClassic -> classicColorScheme(isDarkTheme)
         isDarkTheme -> dynamicColorScheme(MagiskAccentColor, isDark = true)
         else -> dynamicColorScheme(MagiskAccentColor, isDark = false)
     }

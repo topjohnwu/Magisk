@@ -6,22 +6,28 @@ enum class ColorMode(val value: Int) {
     MONET_DARK(2),
     SYSTEM(3),
     LIGHT(4),
-    DARK(5);
+    DARK(5),
+    CLASSIC_SYSTEM(6),
+    CLASSIC_LIGHT(7),
+    CLASSIC_DARK(8);
 
     val isMonet: Boolean
         get() = value in 0..2
 
+    val isClassic: Boolean
+        get() = value in 6..8
+
     fun isDark(systemDark: Boolean): Boolean = when (this) {
-        MONET_LIGHT, LIGHT -> false
-        MONET_DARK, DARK -> true
-        MONET_SYSTEM, SYSTEM -> systemDark
+        MONET_LIGHT, LIGHT, CLASSIC_LIGHT -> false
+        MONET_DARK, DARK, CLASSIC_DARK -> true
+        MONET_SYSTEM, SYSTEM, CLASSIC_SYSTEM -> systemDark
     }
 
     fun toUiIndex(isDynamicColorSupported: Boolean): Int {
         return if (isDynamicColorSupported) {
-            value.coerceIn(0, 5)
+            value.coerceIn(0, entries.lastIndex)
         } else {
-            (value - 3).coerceIn(0, 2)
+            (value - 3).coerceIn(0, entries.lastIndex - 3)
         }
     }
 
