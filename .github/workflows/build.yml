@@ -8,6 +8,9 @@ on:
       - "native/**"
       - "build.py"
       - ".github/workflows/build.yml"
+      - ".github/actions/**"
+      - ".github/ci.prop"
+      - ".github/ci-cache.gradle.kts"
   pull_request:
     branches: [master]
   workflow_dispatch:
@@ -18,13 +21,15 @@ concurrency:
 
 jobs:
   build:
-    name: Build Magisk artifacts
-    runs-on: macos-26
+    name: Build Magisk (${{ matrix.variant }})
+    runs-on: ubuntu-24.04
     strategy:
       fail-fast: false
+      matrix:
+        variant: [release, debug]
     steps:
       - name: Check out
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
         with:
           submodules: "recursive"
 
@@ -32,27 +37,42 @@ jobs:
         uses: ./.github/actions/setup
         with:
           is-asset-build: true
+          build-type: ${{ matrix.variant }}
 
       - name: Build release
+        if: matrix.variant == 'release'
         run: ./build.py -vr all
 
       - name: Build debug
-        run: ./build.py -v all
+        if: matrix.variant == 'debug'
+        run: |
+          ./build.py -v native
+          ./build.py -v app
+
+      - name: Clean up Gradle caches
+        if: github.event_name != 'pull_request'
+        run: ./app/gradlew -p app --init-script "$GITHUB_WORKSPACE/.github/ci-cache.gradle.kts" help
 
       - name: Stop gradle daemon
         run: ./app/gradlew --stop
 
-      - name: Upload build artifact
+      - name: Upload Magisk APK
         uses: actions/upload-artifact@v7
         with:
-          name: ${{ github.sha }}
-          path: out
-          compression-level: 9
+          path: out/app-${{ matrix.variant }}.apk
+          archive: false
+
+      - name: Upload test APK
+        if: matrix.variant == 'release'
+        uses: actions/upload-artifact@v7
+        with:
+          path: out/test.apk
+          archive: false
 
       - name: Upload mapping and native debug symbols
         uses: actions/upload-artifact@v7
         with:
-          name: ${{ github.sha }}-symbols
+          name: ${{ github.sha }}-${{ matrix.variant }}-symbols
           path: |
             app/apk/build/outputs
             native/obj/*/local/*/magisk
@@ -67,10 +87,10 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [windows-2025, ubuntu-24.04, ubuntu-24.04-arm]
+        os: [windows-2025, macos-26, ubuntu-24.04-arm]
     steps:
       - name: Check out
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
         with:
           submodules: "recursive"
 
@@ -99,12 +119,13 @@ jobs:
 
     steps:
       - name: Check out
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
 
       - name: Download build artifacts
         uses: actions/download-artifact@v8
         with:
-          name: ${{ github.sha }}
+          pattern: "*.apk"
+          merge-multiple: true
           path: out
 
       - name: Enable KVM group perms
@@ -135,12 +156,13 @@ jobs:
 
     steps:
       - name: Check out
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
 
       - name: Download build artifacts
         uses: actions/download-artifact@v8
         with:
-          name: ${{ github.sha }}
+          pattern: "*.apk"
+          merge-multiple: true
           path: out
 
       - name: Enable KVM group perms
@@ -175,12 +197,13 @@ jobs:
 
     steps:
       - name: Check out
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
 
       - name: Download build artifacts
         uses: actions/download-artifact@v8
         with:
-          name: ${{ github.sha }}
+          pattern: "*.apk"
+          merge-multiple: true
           path: out
 
       - name: Enable KVM group perms

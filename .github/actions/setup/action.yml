@@ -4,17 +4,20 @@ inputs:
   is-asset-build:
     required: false
     default: false
+  build-type:
+    required: false
+    default: debug
 runs:
   using: "composite"
   steps:
     - name: Set up JDK 25
-      uses: actions/setup-java@v5
+      uses: actions/setup-java@v6
       with:
         distribution: "temurin"
         java-version: "25"
 
     - name: Set up Python 3
-      uses: actions/setup-python@v6
+      uses: actions/setup-python@v7
       with:
         python-version: "3.x"
 
@@ -26,20 +29,20 @@ runs:
         echo 'GNUMAKE=gmake' >> "$GITHUB_ENV"
 
     - name: Cache sccache
-      uses: actions/cache@v5
+      uses: actions/cache@v6
       if: ${{ github.event_name != 'pull_request' }}
       with:
         path: .sccache
-        key: sccache-${{ runner.os }}-${{ runner.arch }}-${{ github.sha }}
-        restore-keys: sccache-${{ runner.os }}-${{ runner.arch }}-
+        key: sccache-${{ runner.os }}-${{ runner.arch }}-${{ inputs.build-type }}-${{ github.sha }}
+        restore-keys: sccache-${{ runner.os }}-${{ runner.arch }}-${{ inputs.build-type }}-
 
     - name: Restore sccache
-      uses: actions/cache/restore@v5
+      uses: actions/cache/restore@v6
       if: ${{ github.event_name == 'pull_request' }}
       with:
         path: .sccache
-        key: sccache-${{ runner.os }}-${{ runner.arch }}-${{ github.sha }}
-        restore-keys: sccache-${{ runner.os }}-${{ runner.arch }}-
+        key: sccache-${{ runner.os }}-${{ runner.arch }}-${{ inputs.build-type }}-${{ github.sha }}
+        restore-keys: sccache-${{ runner.os }}-${{ runner.arch }}-${{ inputs.build-type }}-
 
     - name: Set up sccache
       shell: bash
@@ -47,7 +50,7 @@ runs:
         GH_TOKEN: ${{ github.token }}
         SCCACHE_DIRECT: false
         SCCACHE_DIR: ${{ github.workspace }}/.sccache
-        SCCACHE_CACHE_SIZE: ${{ inputs.is-asset-build == 'true' && '2G' || '300M'  }}
+        SCCACHE_CACHE_SIZE: ${{ inputs.is-asset-build == 'true' && '600M' || '150M' }}
         SCCACHE_IDLE_TIMEOUT: 0
       run: |
         bash $GITHUB_ACTION_PATH/sccache.sh
@@ -55,7 +58,7 @@ runs:
         sccache -z
 
     - name: Show sccache stats
-      uses: gacts/run-and-post-run@v1
+      uses: gacts/run-and-post-run@v2
       with:
         run: sccache -s
         post: sccache -s
@@ -65,43 +68,47 @@ runs:
       run: echo "GRADLE_USER_HOME=$GITHUB_WORKSPACE/.gradle" >> "$GITHUB_ENV"
 
     - name: Cache Gradle dependencies
-      uses: actions/cache@v5
-      if: ${{ inputs.is-asset-build == 'true' && github.event_name != 'pull_request' }}
+      uses: actions/cache@v6
+      if: ${{ inputs.is-asset-build == 'true' && inputs.build-type == 'release' && github.event_name != 'pull_request' }}
       with:
         path: |
-          .gradle/caches
-          .gradle/wrapper
-          !.gradle/caches/build-cache-*
+          .gradle/caches/modules-2
+          .gradle/caches/journal-1
+          .gradle/caches/*/generated-gradle-jars
+          .gradle/wrapper/dists
         key: gradle-cache-${{ hashFiles('app/gradle/**') }}
         restore-keys: gradle-cache-
+        enableCrossOsArchive: true
 
     - name: Restore Gradle dependencies
-      uses: actions/cache/restore@v5
-      if: ${{ inputs.is-asset-build == 'false' || github.event_name == 'pull_request' }}
+      uses: actions/cache/restore@v6
+      if: ${{ inputs.is-asset-build == 'false' || inputs.build-type != 'release' || github.event_name == 'pull_request' }}
       with:
         path: |
-          .gradle/caches
-          .gradle/wrapper
-          !.gradle/caches/build-cache-*
+          .gradle/caches/modules-2
+          .gradle/caches/journal-1
+          .gradle/caches/*/generated-gradle-jars
+          .gradle/wrapper/dists
         key: gradle-cache-${{ hashFiles('app/gradle/**') }}
         restore-keys: gradle-cache-
         enableCrossOsArchive: true
 
     - name: Cache Gradle build cache
-      uses: actions/cache@v5
+      uses: actions/cache@v6
       if: ${{ inputs.is-asset-build == 'true' && github.event_name != 'pull_request' }}
       with:
         path: .gradle/caches/build-cache-*
-        key: gradle-build-cache-${{ github.sha }}
-        restore-keys: gradle-build-cache-
+        key: gradle-build-cache-${{ inputs.build-type }}-${{ github.sha }}
+        restore-keys: gradle-build-cache-${{ inputs.build-type }}-
+        enableCrossOsArchive: true
 
     - name: Restore Gradle build cache
-      uses: actions/cache/restore@v5
+      uses: actions/cache/restore@v6
       if: ${{ inputs.is-asset-build == 'false' || github.event_name == 'pull_request' }}
       with:
         path: .gradle/caches/build-cache-*
-        key: gradle-build-cache-${{ github.sha }}
-        restore-keys: gradle-build-cache-
+        key: gradle-build-cache-${{ inputs.build-type }}-${{ github.sha }}
+        restore-keys: gradle-build-cache-${{ inputs.build-type }}-
         enableCrossOsArchive: true
 
     - name: Set up arm64 Linux environment
