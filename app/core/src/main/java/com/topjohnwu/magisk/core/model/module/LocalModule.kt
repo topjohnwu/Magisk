@@ -53,6 +53,11 @@ data class LocalModule(
         get() = removeFile.exists()
         set(remove) {
             if (remove) {
+                // modules_update/<id> still holds an update that the next boot
+                // has to merge, so marking the module for removal now would
+                // leave the two directories disagreeing. The module list
+                // disables its remove button for this case; this is the safety
+                // net for any other caller.
                 if (updateFile.exists()) return
                 removeFile.createNewFile()
                 Shell.cmd("copy_preinit_files").submit()
