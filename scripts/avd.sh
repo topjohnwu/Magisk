@@ -38,22 +38,21 @@ wait_for_boot() {
   fi
 
   local emu_pid=$1
-  local elapsed=0
+  local deadline=$((SECONDS + boot_timeout))
 
-  while [ $elapsed -lt $boot_timeout ]; do
+  while [ $SECONDS -lt $deadline ]; do
     if [ -n "$emu_pid" ] && ! kill -0 "$emu_pid" 2>/dev/null; then
       $trace && set -x
       print_error "! Emulator process died unexpectedly"
       return 1
     fi
     local result
-    result="$(adb exec-out getprop sys.boot_completed 2>/dev/null || true)"
+    result="$(timeout 5 adb exec-out getprop sys.boot_completed 2>/dev/null || true)"
     if [ "$result" = "1" ]; then
       $trace && set -x
       return 0
     fi
     sleep 2
-    elapsed=$((elapsed + 2))
   done
 
   $trace && set -x
@@ -230,7 +229,7 @@ test_main() {
   local apks=($(print_apks "$@"))
 
   # Specify an explicit port so that tests can run with other emulators running at the same time
-  local emu_port=5682
+  local emu_port=5584
   emu_args="$emu_args -port $emu_port"
   export ANDROID_SERIAL="emulator-$emu_port"
 
