@@ -16,23 +16,25 @@ Download and install the latest [Magisk app](https://github.com/topjohnwu/Magisk
 
 <p align="center"><img src="images/device_info.png" width="500"/></p>
 
-The result of **Ramdisk** determines whether your device has a boot (init) ramdisk in the boot partition. If your device does not have a /boot ramdisk, read the note below, and proceed to the [Magisk in Recovery](#magisk-in-recovery) section before continuing if necessary... If your device does **NOT** have or accept a Magisk-added boot ramdisk, you need to patch `recovery.img`.<br>
+The result of **Ramdisk** determines whether your device has a boot (init) ramdisk in the boot partition. If your device does **not** have a /boot ramdisk, read the general note below, and proceed to the [Magisk in Recovery](#magisk-in-recovery) section before continuing if necessary.
+
+If your device either does **NOT** have /boot ramdisk or it doesn't accept a Magisk-added one, you will need to patch the Recovery image (`recovery.img`).<br>
 
 > **General note for Ramdisk = No devices:**
 > 
-> This applies only to A-only (Non-A/B partitioning scheme) devices launched with Android 9.x (L-SAR).
+> This applies only to Non-A/B partitioning scheme devices launched with Android 9.x (L-SAR).
 >
-> Generally, where Ramdisk = No is reported, unless you have an Xiaomi device or Amlogic SoC, the following information can be ignored and the instructions in the [Magisk in Recovery](#magisk-in-recovery) section followed.
+> Generally, where Ramdisk = No is reported, unless you have an Xiaomi device or Amlogic SoC, the following information can be ignored and the instructions in the [Magisk in Recovery](#magisk-in-recovery) section followed...
 >
-> The bootloader on __some__ devices, notably Xiaomi, __will__ actually accept ramdisk in /boot even though the OEM didn't implement it due to SAR requirements.
+> The bootloader on _some_ devices, notably Xiaomi, _will_ actually accept ramdisk in /boot even though the OEM didn't implement this due to SAR requirements.
 >
-> Since Magisk creates an init ramdisk from scratch in images that lack one, Magisk can still be installed and will work using Boot mode, by patching the`boot.img`, on such devices. The Magisk App will continue to indicate Ramdisk = No (the stock state), but users of these devices can follow the instructions as if the boot partition **does** include ramdisk.
+> Since Magisk creates an init ramdisk from scratch in images that lack one, Magisk can still be installed and will work using Boot mode, by patching the`boot.img`, on such devices. **The Magisk App will continue to indicate Ramdisk = No (the stock state)**, but users of these devices can follow the instructions as if the boot partition **_does_** include ramdisk.
 >
-> There is no way to detect bootloader support for this, so the only way to know if Boot mode Magisk will work for sure is to try... Reports confirm that such support is consistent for **Xiaomi (including Poco) devices** and **devices with an Amlogic SoC** (TV boxes etc), but it **may apply to other devices** launched with Android 9.x.
+> There is no way to detect bootloader support for Boot mode Magisk, so the only way to know if it will work for sure is to try it... Reports confirm that such support is consistent for **Xiaomi (including Poco) devices** and **devices with an Amlogic SoC** (TV boxes etc), and it **may apply to other devices** launched with Android 9.x... Where you test and it doesn't work, restore/flash un-patched `boot.img`, and continue by proceeding to the [Magisk in Recovery](#magisk-in-recovery) section.
 
 If you are using a Googlebook or a Samsung device, you can now jump to the [Googlebooks](#googlebooks) or [Samsung Devices](#samsung-devices) section.
 
-If your device has boot ramdisk, you need to patch the partition image that contains the ramdisk (`boot.img`, `init_boot.img`, or `vendor_boot.img`).<br>
+If your device has /boot ramdisk, you need to patch the partition image that contains the ramdisk (`boot.img`, `init_boot.img`, or `vendor_boot.img`).<br>
 
 > **General note for Ramdisk = Yes devices:**
 >
@@ -42,9 +44,10 @@ If your device has boot ramdisk, you need to patch the partition image that cont
 
 You can either extract the raw `.img` file yourself, or provide the full official firmware package (OTA `.zip`, `payload.bin`, or factory image `.zip`), or even a direct HTTPS link to it and let the Magisk app extract the target image automatically.
 
-Quick recap, at this point, you should know and have prepared:
+**Quick recap.**<br>
+At this point, you should know and have prepared:
 
-1. Whether your device has or accepts boot ramdisk
+1. Whether your device has or accepts /boot ramdisk
 2. A firmware package (or extracted `boot.img`, `init_boot.img`, `vendor_boot.img`, or `recovery.img`) based on (1)
 
 Let's continue to [Patching Images](#patching-images).
