@@ -38,9 +38,9 @@ If your device has /boot ramdisk, you need to patch the partition image that con
 
 > **General note for Ramdisk = Yes devices:**
 >
-> For devices launched an with Android 12 or lower, `boot.img` is patched.
+> For devices launched an with Android 12 or lower, `boot.img` is generally patched, but when updated to Android 13+, patching `vendor_boot.img` may be needed if an OEM has updated to a unified, kernel-only `boot.img`. In this case, restore/flash un-patched `boot.img` before patching `vendor_boot.img`.
 > 
-> For devices launched with Android 13+, `init_boot.img` is patched unless it's missing or is only a dummy file. In the latter cases, patching `vendor_boot.img` should work. Where it doesn't, restore/flash un-patched `vendor_boot.img`, and try patching `boot.img` (which may be required in some edge cases).
+> For devices launched with Android 13+, `init_boot.img` is patched unless it's missing or is only a dummy file (often zero-filled). In the latter cases, patching `boot.img` will likely work. Where it doesn't, restore/flash un-patched `boot.img`, and try patching `vendor_boot.img` (which may be needed if an OEM has adopted a unified, kernel-only `boot.img`).
 
 You can either extract the raw `.img` file yourself, or provide the full official firmware package (OTA `.zip`, `payload.bin`, or factory image `.zip`), or even a direct HTTPS link to it and let the Magisk app extract the target image automatically.
 
