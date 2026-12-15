@@ -22,13 +22,13 @@ If your device either does **NOT** have /boot ramdisk or it doesn't accept a Mag
 
 > **General note for Ramdisk = No devices:**
 > 
-> This applies only to Non-A/B partitioning scheme devices launched with Android 9.x (L-SAR).
+> This applies only to Non-A/B partition scheme devices launched with Android 9.x (L-SAR).
 >
 > Generally, where Ramdisk = No is reported, unless you have an Xiaomi device or Amlogic SoC, the following information can be ignored and the instructions in the [Magisk in Recovery](#magisk-in-recovery) section followed...
 >
 > The bootloader on _some_ devices, notably Xiaomi, _will_ actually accept ramdisk in /boot even though the OEM didn't implement this due to SAR requirements.
 >
-> Since Magisk creates an init ramdisk from scratch in images that lack one, Magisk can still be installed and will work using Boot mode, by patching the`boot.img`, on such devices. **The Magisk App will continue to indicate Ramdisk = No (the stock state)**, but users of these devices can follow the instructions as if the boot partition **_does_** include ramdisk.
+> Since Magisk creates an init ramdisk from scratch in images that lack one, Magisk can still be installed and will work using Boot mode, by patching the`boot.img`, on such devices. **The Magisk App will continue to indicate Ramdisk = No (the stock state)**, but users of these devices can follow the instructions as if the boot partition **_does_** include init ramdisk.
 >
 > There is no way to detect bootloader support for Boot mode Magisk, so the only way to know if it will work for sure is to try it... Reports confirm that such support is consistent for **Xiaomi (including Poco) devices** and **devices with an Amlogic SoC** (TV boxes etc), and it **may apply to other devices** launched with Android 9.x... Where you test and it doesn't work, restore/flash un-patched `boot.img`, and continue by proceeding to the [Magisk in Recovery](#magisk-in-recovery) section.
 
@@ -38,17 +38,16 @@ If your device has /boot ramdisk, you need to patch the partition image that con
 
 > **General note for Ramdisk = Yes devices:**
 >
-> For devices launched an with Android 12 or lower, `boot.img` is generally patched, but when updated to Android 13+, patching `vendor_boot.img` may be needed if an OEM has updated to a unified, kernel-only `boot.img`. In this case, restore/flash un-patched `boot.img` before patching `vendor_boot.img`.
+> For devices launched with Android 12 or lower, `boot.img` is generally patched, but when updated to Android 13+, patching `vendor_boot.img` may be needed (if an OEM has updated to a unified, kernel-only `boot.img`). In this case, restore/flash un-patched `boot.img` before patching `vendor_boot.img`.
 > 
 > For devices launched with Android 13+, `init_boot.img` is patched unless it's missing or is only a dummy file (often zero-filled). In the latter cases, patching `boot.img` will likely work. Where it doesn't, restore/flash un-patched `boot.img`, and try patching `vendor_boot.img` (which may be needed if an OEM has adopted a unified, kernel-only `boot.img`).
 
 You can either extract the raw `.img` file yourself, or provide the full official firmware package (OTA `.zip`, `payload.bin`, or factory image `.zip`), or even a direct HTTPS link to it and let the Magisk app extract the target image automatically.
 
 **Quick recap.**<br>
-At this point, you should know and have prepared:
-
-1. Whether your device has or accepts /boot ramdisk
-2. A firmware package (or extracted `boot.img`, `init_boot.img`, `vendor_boot.img`, or `recovery.img`) based on (1)
+At this point, you should:
+1. Know whether your device has or accepts /boot ramdisk, and
+2. Have prepared a firmware package (or extracted `boot.img`, `init_boot.img`, `vendor_boot.img`, or `recovery.img`) based on 1.
 
 Let's continue to [Patching Images](#patching-images).
 
@@ -61,11 +60,11 @@ Let's continue to [Patching Images](#patching-images).
 
 > **General note for Raw image files**
 >
-> Ensure that you look in a **full** official firmware package **_matching the exact firmware build installed on your device_**, and that you have also dumped the contents of any embedded payload.bin file even if boot image(s) appear outside the payload.bin file.
+> Ensure that you look in a **full** official firmware package **_matching the exact firmware build installed on your device_**, and that you have also dumped the contents of any embedded payload.bin file even if boot image(s) appear separately from (outside) the payload.bin file.
 >
 > **_Where payload.bin exists:_**
 > 
-> Note that some OEMs duplicate only some of the non-dynamic partition images, placing loose copies of these outside the payload.bin file in a package. So you might assume, for example, that only `boot.img` and `recovery.img`exist where `init_boot.img` and `vendor_boot.img` haven't been duplicated. However, they likely do exist within the payload.bin file required the system update engine. Moreover, in rare cases (generally only custom or experimental ROM packages), the loose images may not match the payload.bin images (being a different build, patched, etc). For this reason, trust the set of images inside any embedded payload.bin file before trusting any 'loose' image set.
+> Note that some OEMs duplicate only some of the non-dynamic partition images, placing loose copies of these outside the payload.bin file in a package. So you might assume, for example, that only `boot.img` and `recovery.img`exist where `init_boot.img` and `vendor_boot.img` haven't been duplicated. However, these images _likely do exist_ within the payload.bin file required by the system update engine. Moreover, in rare cases (generally only custom or experimental ROM packages), the loose images may not match the payload.bin images (being a different build, patched, etc). For this reason, trust the set of images _inside_ any embedded payload.bin file before trusting any 'loose' image.
 
    - **Enter image URL**: Paste a direct HTTPS URL to a remote OTA `.zip`, factory image `.zip`, or `.img` file to stream and extract the target image on the fly without downloading the full archive first
    - **Download latest Pixel factory image** _(Pixel devices only)_: Automatically fetch and extract the image matching your current Pixel build from Google's servers
