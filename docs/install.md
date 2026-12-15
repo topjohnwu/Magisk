@@ -63,9 +63,9 @@ Let's continue to [Patching Images](#patching-images).
 >
 > Ensure that you look in a **full** official firmware package **_matching the exact firmware build installed on your device_**, and that you have also dumped the contents of any embedded payload.bin file even if boot image(s) appear outside the payload.bin file.
 >
-> **Where payload.bin exists:**
+> **_Where payload.bin exists:_**
 > 
-> Note that some OEMs duplicate only some non-dynamic partition images, placing loose copies of these outside the payload.bin file in a package. So you might assume, for example, that only `boot.img` and `recovery.img`exist where `init_boot.img` and `vendor_boot.img`) haven't been duplicated. However, they likely do exist within the payload.bin file required the OTA update engine. Moreover, in rare cases (generally only custom or experimental ROM packages), the loose images may not match the payload.bin images (different build, patched, etc). For this reason, trust the images set inside any embedded payload.bin file before trusting the 'loose' image set.
+> Note that some OEMs duplicate only some of the non-dynamic partition images, placing loose copies of these outside the payload.bin file in a package. So you might assume, for example, that only `boot.img` and `recovery.img`exist where `init_boot.img` and `vendor_boot.img` haven't been duplicated. However, they likely do exist within the payload.bin file required the system update engine. Moreover, in rare cases (generally only custom or experimental ROM packages), the loose images may not match the payload.bin images (being a different build, patched, etc). For this reason, trust the set of images inside any embedded payload.bin file before trusting any 'loose' image set.
 
    - **Enter image URL**: Paste a direct HTTPS URL to a remote OTA `.zip`, factory image `.zip`, or `.img` file to stream and extract the target image on the fly without downloading the full archive first
    - **Download latest Pixel factory image** _(Pixel devices only)_: Automatically fetch and extract the image matching your current Pixel build from Google's servers
