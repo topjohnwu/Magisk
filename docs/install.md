@@ -57,7 +57,16 @@ Let's continue to [Patching Images](#patching-images).
 1. Press the **Install** button in the Magisk card
 2. If you are patching a recovery image, check the **"Recovery Mode"** option
 3. Choose **"Patch firmware / image"** in method, then select how to provide the source image:
-   - **Select from storage**: Select a raw `.img` (`boot.img`, `init_boot.img`, `vendor_boot.img`, `recovery.img`), an OTA `.zip` / `payload.bin`, or a factory image `.zip`
+   - **Select from storage**: Select a raw `.img` (`boot.img`, `init_boot.img`, `vendor_boot.img`, `recovery.img`) image, an OTA `.zip` / `payload.bin`, or a factory image `.zip`
+
+> **General note for Raw image files**
+>
+> Ensure that you look in a **full** official firmware package **_matching the exact firmware build installed on your device_**, and that you have also dumped the contents of any embedded payload.bin file even if boot image(s) appear outside the payload.bin file.
+>
+> **Where payload.bin exists:**
+> 
+> Note that some OEMs duplicate only some non-dynamic partition images, placing loose copies of these outside the payload.bin file in a package. So you might assume, for example, that only `boot.img` and `recovery.img`exist where `init_boot.img` and `vendor_boot.img`) haven't been duplicated. However, they likely do exist within the payload.bin file required the OTA update engine. Moreover, in rare cases (generally only custom or experimental ROM packages), the loose images may not match the payload.bin images (different build, patched, etc). For this reason, trust the images set inside any embedded payload.bin file before trusting the 'loose' image set.
+
    - **Enter image URL**: Paste a direct HTTPS URL to a remote OTA `.zip`, factory image `.zip`, or `.img` file to stream and extract the target image on the fly without downloading the full archive first
    - **Download latest Pixel factory image** _(Pixel devices only)_: Automatically fetch and extract the image matching your current Pixel build from Google's servers
 4. Start the installation, and copy the patched image to your PC using ADB:<br>
