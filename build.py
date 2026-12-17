@@ -4,6 +4,7 @@ import functools
 import glob
 import os
 import re
+import shlex
 import shutil
 import ssl
 import stat
@@ -710,7 +711,7 @@ def patch():
     src_file = f"/data/local/tmp/{input_file.name}"
     out_file = f"{src_file}.magisk"
 
-    proc = execv([adb_path(), "shell", "sh", f"/data/local/tmp/{script}", src_file])
+    proc = execv([adb_path(), "shell", "sh", f"/data/local/tmp/{script}", shlex.quote(src_file)])
     if proc.returncode != 0:
         error(f"{script} failed!")
 
