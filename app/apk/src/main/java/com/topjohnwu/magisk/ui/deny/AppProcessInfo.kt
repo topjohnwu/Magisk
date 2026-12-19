@@ -122,6 +122,14 @@ data class AppProcessInfo(
                 processSet += packageInfo.receivers.toProcessList()
                 processSet += packageInfo.providers.toProcessList()
             }
+            if (processSet.isEmpty()) {
+                // Both getPackageInfo and getPackageArchiveInfo can fail, or the package may
+                // have no components, leaving the process list empty; DenyListViewModel's filter
+                // would then drop the entire app row (issue #10262, only WebView Zygote left).
+                // Fall back to the main process so the app is listed and selectable; isEnabled
+                // is determined by createProcess against the denyList.
+                processSet += createProcess(info.processName ?: info.packageName)
+            }
 
             return AppProcessInfo(
                 packageName = info.packageName,
