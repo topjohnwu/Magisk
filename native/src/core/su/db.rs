@@ -63,7 +63,15 @@ impl MagiskD {
             return;
         }
 
-        let app_list = self.get_app_no_list();
+        let Some(app_list) = self.get_app_no_list() else {
+            return;
+        };
+        if app_list.is_empty() {
+            // The scan found no installed apps at all, which almost
+            // certainly means /data/user_de is not ready yet; do not
+            // wipe every stored policy based on an empty scan
+            return;
+        }
         let mut rm_uids = Vec::new();
 
         for uid in list.0 {
