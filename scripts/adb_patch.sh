@@ -32,6 +32,6 @@ mount_partitions
 get_flags
 
 # Patch the boot image to the target path
-sh boot_patch.sh $TARGET_FILE
-mv new-boot.img $OUTPUT_FILE
+sh boot_patch.sh "$TARGET_FILE"
+mv new-boot.img "$OUTPUT_FILE"
 ./magiskboot cleanup
