@@ -247,4 +247,6 @@
     <string name="install_unknown_denied">允許「安裝未知應用程式」以啟用此功能</string>
     <string name="app_not_found">沒有可以處理這個動作的應用程式</string>
     <string name="reboot_apply_change">重新啟動裝置以套用設定變更</string>
+    <string name="terminal_keyboard">顯示或隱藏鍵盤</string>
+    <string name="terminal_paste">貼上至終端機</string>
 </resources>

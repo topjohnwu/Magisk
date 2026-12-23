@@ -23,6 +23,7 @@ android {
 
     defaultConfig {
         proguardFile("proguard-rules.pro")
+        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
     buildTypes {
@@ -34,6 +35,9 @@ android {
 }
 
 dependencies {
+    testImplementation(libs.junit)
+    androidTestImplementation(libs.test.junit)
+    androidTestImplementation(libs.test.runner)
     implementation(project(":core"))
     coreLibraryDesugaring(libs.jdk.libs)
 

@@ -240,4 +240,6 @@
     <string name="reboot_apply_change">重启后生效</string>
     <string name="running_exit_title">正在执行中</string>
     <string name="running_exit_msg">确定要退出吗？当前正在进行的操作可能无法完成。</string>
+    <string name="terminal_keyboard">显示或隐藏键盘</string>
+    <string name="terminal_paste">粘贴到终端</string>
 </resources>

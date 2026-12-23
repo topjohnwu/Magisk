@@ -6,6 +6,7 @@ import com.topjohnwu.magisk.arch.BaseViewModel
 import com.topjohnwu.magisk.core.ktx.timeFormatStandard
 import com.topjohnwu.magisk.core.ktx.toTime
 import com.topjohnwu.magisk.terminal.TerminalEmulator
+import com.topjohnwu.magisk.terminal.TerminalInput
 import com.topjohnwu.magisk.terminal.runSuCommand
 import com.topjohnwu.magisk.terminal.shellQuoted
 import kotlinx.coroutines.CompletableDeferred
@@ -34,13 +35,17 @@ class ActionViewModel(private val savedState: SavedStateHandle) : BaseViewModel(
     var actionDir: String = ""
     var actionName: String = ""
 
+    val input = TerminalInput()
+
     val emulator = TerminalEmulator(
         columns = 256,
         rows = 40,
         cellWidthPixels = 0,
         cellHeightPixels = 0,
         transcriptRows = null,
-    )
+    ).apply {
+        onWrite = input::send
+    }
 
     private val terminalReady = CompletableDeferred<Unit>()
 
@@ -59,7 +64,8 @@ class ActionViewModel(private val savedState: SavedStateHandle) : BaseViewModel(
             val success = withContext(Dispatchers.IO) {
                 runSuCommand(
                     emulator, columns, rows,
-                    "cd ${"/data/adb/modules/$actionDir".shellQuoted()} && sh ./action.sh"
+                    "cd ${"/data/adb/modules/$actionDir".shellQuoted()} && sh ./action.sh",
+                    input,
                 )
             }
 
@@ -73,6 +79,10 @@ class ActionViewModel(private val savedState: SavedStateHandle) : BaseViewModel(
             System.currentTimeMillis().toTime(timeFormatStandard)
         )
         saveLogFile(name) { it.write(emulator.screen.transcriptText) }
+    }
+
+    override fun onCleared() {
+        input.close()
     }
 
     companion object {
