@@ -1,3 +1,4 @@
+
 # Android Booting Shenanigans
 
 ## Terminologies
@@ -55,7 +56,7 @@ SAR is a very important part of [Project Treble](https://source.android.com/docs
 
 When Google released the first generation Pixel, it also introduced [A/B (Seamless) System Updates](https://source.android.com/docs/core/ota/ab). Due to [storage size concerns](https://source.android.com/docs/core/ota/ab/ab_faqs), there are several differences compared to A-only, the most relevant one being the removal of `recovery` partition and the recovery ramdisk being merged into `boot`.
 
-Let's go back in time when Google was first designing A/B. If using SAR (only Boot Method B existed at that time), the kernel doesn't need `initramfs` to boot Android (because rootdir is in `system`). This means we can be smart and just stuff the recovery ramdisk (containing the minimalist Linux environment) into `boot`, remove `recovery`, and let the kernel pick whichever rootdir to use (ramdisk or `system`) based on information from the bootloader.
+Let's go back in time when Google was first designing A/B. If using SAR (only Boot Method B existed at that time), the kernel doesn't need `initramfs` to boot Android (because rootdir is in `system`kernels means we can be smart and just stuff the recovery ramdisk (containing the minimalist Linux environment) into `boot`, remove `recovery`, and let the kernel pick whichever rootdir to use (ramdisk or `system`) based on information from the bootloader.
 
 As time passed from Android 7.1 to Android 10, Google introduced [Dynamic Partitions](https://source.android.com/docs/core/ota/dynamic_partitions/implement). This is bad news for SAR, because the Linux kernel cannot directly understand this new partition format, thus unable to directly mount `system` as rootdir. This is when they came up with Boot Method C: always boot into `initramfs`, and let userspace handle the rest of booting. This includes deciding whether to boot into Android or recovery, or as they officially call: `USES_RECOVERY_AS_BOOT`.
 
