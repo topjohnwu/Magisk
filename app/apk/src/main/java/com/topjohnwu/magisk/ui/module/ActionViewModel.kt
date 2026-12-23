@@ -64,7 +64,9 @@ class ActionViewModel(private val savedState: SavedStateHandle) : BaseViewModel(
             val success = withContext(Dispatchers.IO) {
                 runSuCommand(
                     emulator, columns, rows,
-                    "cd ${"/data/adb/modules/$actionDir".shellQuoted()} && sh ./action.sh",
+                    "export MAGISK_ACTION_VERSION=1 " +
+                        "MAGISK_ACTION_CAPABILITIES='keyboard mouse paste resize'; " +
+                        "cd ${"/data/adb/modules/$actionDir".shellQuoted()} && sh ./action.sh",
                     input,
                 )
             }
