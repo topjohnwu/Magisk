@@ -16,6 +16,7 @@
     <string name="loading">جارٍ التحميل…</string>
     <string name="update">تحديث</string>
     <string name="not_available">غير متاح</string>
+    <string name="not_installed">غير مثبّت</string>
     <string name="hide">إخفاء</string>    <string name="home_package">الحزمة</string>
     <string name="home_app_title">التطبيق</string>    <string name="reinstall">إعادة التثبيت</string>
     <string name="home_notice_content">قم بتنزيل Magisk من صفحة GitHub الرسمية فقط. الملفات من مصادر مجهولة قد تكون ضارة!</string>
@@ -38,8 +39,17 @@
     <string name="manager_download_install">اضغط للتنزيل والتثبيت</string>
     <string name="direct_install">التثبيت المباشر (موصى به)</string>    <string name="install_inactive_slot">التثبيت على الفتحة غير النشطة (بعد OTA)</string>    <string name="install_inactive_slot_msg">سيُجبَر جهازك على الإقلاع من الفتحة غير النشطة الحالية بعد إعادة التشغيل!\nاستخدم هذا الخيار فقط بعد اكتمال تحديث OTA.\nهل تريد المتابعة؟</string>
     <string name="setup_title">إعداد إضافي</string>
+    <string name="patch_image">تعديل البرنامج الثابت / ملف الصورة</string>
+    <string name="patch_image_msg">صيغ الملفات المدعومة والملفات الناتجة:\n• <b>صورة الإقلاع / الاسترداد (\u200E.img)</b>: يعدّل boot أو init_boot أو recovery وينتج ملف \u200E.img معدّلًا\n• <b>حزمة OTA / المصنع (\u200E.zip أو payload.bin)</b>: يستخرج الصورة المطلوبة وينتج ملف \u200E.img معدّلًا\n• <b>برنامج Odin الثابت (\u200E.tar)</b>: يعدّل الصورة الموجودة بداخله وينتج ملف \u200E.tar معدّلًا\n• <b>صورة استرداد Googlebook (\u200E.bin أو \u200E.zip)</b>: ينتج ملف \u200E.bin معدّلًا أو يكتبه على ذاكرة USB</string>
+    <string name="select_from_storage">تحديد ملف من التخزين</string>
     <string name="download_dialog_title">أدخل رابط الملف</string>
     <string name="download_dialog_msg">ملف OTA كاملة أو ملف المصنع</string>
+    <string name="download_googlebook_recovery_image">تنزيل أحدث صورة استرداد لـ Googlebook</string>
+    <string name="download_pixel_factory_image">تنزيل أحدث صورة مصنع لـ Pixel</string>
+    <string name="output_destination">وجهة الحفظ</string>
+    <string name="save_to_file">حفظ في ملف</string>
+    <string name="no_usb_drive_found">لم يتم اكتشاف ذاكرة USB. أدخل ذاكرة USB.</string>
+    <string name="usb_overwrite_warning">سيتم مسح جميع البيانات على ذاكرة USB المحددة نهائيًا.</string>
     <string name="reboot_delay_toast">إعادة التشغيل خلال 5 ثوانٍ…</string>
     <string name="flash_screen_title">التثبيت</string>
 
@@ -50,6 +60,7 @@
 
     <string name="restrict">تقييد</string>
     <string name="grant">منح</string>
+    <string name="superuser_grant">منح صلاحيات الروت</string>
 
 
 
@@ -58,6 +69,7 @@
 
 
     <string name="su_allow_toast">تم منح %1$s صلاحيات الروت</string>
+    <string name="su_legacy_cmd">تحذير: تم اكتشاف سطر أوامر غير مدعوم</string>
     <string name="su_deny_toast">تم رفض صلاحيات الروت لـ %1$s</string>
     <string name="su_snack_grant">تم منح صلاحيات الروت لـ %1$s</string>
     <string name="su_snack_deny">تم رفض صلاحيات الروت لـ %1$s</string>
@@ -83,6 +95,7 @@
     <string name="menuSaveLog">حفظ السجل</string>
     <string name="menuClearLog">مسح السجل الآن</string>
     <string name="logs_cleared">تم مسح السجل بنجاح</string>    <string name="back">رجوع</string>    <string name="enabled">مفعّل</string>
+    <string name="log_save_failed">فشل حفظ السجل</string>
     <string name="disabled">معطّل</string>
     <string name="pid">PID: %1$d</string>
     <string name="target_uid">UID المستهدف: %1$d</string>
@@ -229,4 +242,6 @@
     <string name="install_unknown_denied">اسمح بـ«تثبيت تطبيقات غير معروفة» لتفعيل هذه الميزة</string>
     <string name="app_not_found">لا يوجد تطبيق للتعامل مع هذا الإجراء</string>
     <string name="reboot_apply_change">أعد التشغيل لتطبيق التغييرات</string>
+    <string name="running_exit_title">التنفيذ جارٍ</string>
+    <string name="running_exit_msg">هل أنت متأكد من الخروج؟ قد لا تكتمل العملية الجارية.</string>
 </resources>
