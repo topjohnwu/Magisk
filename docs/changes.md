@@ -1,4 +1,5 @@
-# Magisk Changelog
+# Magisk Change
+log
 
 ### v31.1 (2026.10.24)
 
