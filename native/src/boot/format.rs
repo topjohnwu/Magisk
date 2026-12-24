@@ -103,6 +103,7 @@ pub fn fmt_compressed_any(fmt: FileFormat) -> bool {
 const CHROMEOS_MAGIC: &[u8] = b"CHROMEOS";
 const BOOT_MAGIC: &[u8] = b"ANDROID!";
 const VENDOR_BOOT_MAGIC: &[u8] = b"VNDRBOOT";
+const GZIP_MAGIC: &[u8] = b"\x1f\x8b";
 const GZIP2_MAGIC: &[u8] = b"\x1f\x9e";
 const LZOP_MAGIC: &[u8] = b"\x89LZO\x00\x0d\x0a\x1a\x0a";
 const XZ_MAGIC: &[u8] = b"\xfd7zXZ\x00";
@@ -153,10 +154,12 @@ fn check_xz(buf: &[u8]) -> bool {
 
 fn check_gzip(buf: &[u8]) -> bool {
     // RFC 1952: ID1=0x1f, ID2=0x8b, CM=8 (deflate), FLG bits 5-7 reserved (0)
-    if buf.len() >= 10 && buf[0] == 0x1f && buf[1] == 0x8b && buf[2] == 8 && (buf[3] & 0xe0) == 0 {
-        return true;
-    }
-    buf.starts_with(GZIP2_MAGIC)
+    // The legacy magic (ID2=0x9e) is followed by the same header, so check it the same way:
+    // 2 bytes alone will match random data when scanning for the payload in a zImage.
+    buf.len() >= 10
+        && (buf.starts_with(GZIP_MAGIC) || buf.starts_with(GZIP2_MAGIC))
+        && buf[2] == 8
+        && (buf[3] & 0xe0) == 0
 }
 
 fn check_bzip2(buf: &[u8]) -> bool {
