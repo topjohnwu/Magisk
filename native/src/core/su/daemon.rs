@@ -26,7 +26,7 @@ impl Default for SuRequest {
 #[derive(Clone)]
 pub struct SuInfo {
     pub(super) uid: i32,
-    pub(super) eval_uid: i32,
+    pub(super) mgr_uid: i32,
     pub(super) settings: RootSettings,
     cfg: DbSettings,
     timestamp: Instant,
@@ -36,7 +36,7 @@ impl Default for SuInfo {
     fn default() -> Self {
         SuInfo {
             uid: -1,
-            eval_uid: -1,
+            mgr_uid: -1,
             settings: Default::default(),
             cfg: Default::default(),
             timestamp: Instant::now(),
@@ -211,7 +211,7 @@ impl MagiskD {
             // Finally, the SuInfo
             Ok(Arc::new(SuInfo {
                 uid,
-                eval_uid,
+                mgr_uid,
                 settings,
                 cfg,
                 timestamp: Instant::now(),
