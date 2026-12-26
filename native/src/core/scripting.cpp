@@ -1,6 +1,6 @@
 #include <string>
 #include <vector>
-#include <sys/wait.h>
+#include <time.h>
 
 #include <consts.hpp>
 #include <base.hpp>
@@ -29,149 +29,52 @@ static void set_script_env() {
         setenv("ZYGISK_ENABLED", "1", 1);
 };
 
-struct exec_t {
-    bool err = false;
-    int fd = -2;
-    void (*pre_exec)() = nullptr;
-    int (*fork)() = xfork;
-    const char **argv = nullptr;
-};
-
-static int exec_command(exec_t &exec) {
-    auto pipefd = array{-1, -1};
-    int outfd = -1;
-
-    if (exec.fd == -1) {
-        if (xpipe2(pipefd.data(), O_CLOEXEC) == -1)
-            return -1;
-        outfd = pipefd[1];
-    } else if (exec.fd >= 0) {
-        outfd = exec.fd;
-    }
-
-    int pid = exec.fork();
-    if (pid < 0) {
-        close(pipefd[0]);
-        close(pipefd[1]);
-        return -1;
-    } else if (pid) {
-        if (exec.fd == -1) {
-            exec.fd = pipefd[0];
-            close(pipefd[1]);
-        }
-        return pid;
-    }
-
-    // Unblock all signals
-    sigset_t set;
-    sigfillset(&set);
-    pthread_sigmask(SIG_UNBLOCK, &set, nullptr);
-
-    if (outfd >= 0) {
-        xdup2(outfd, STDOUT_FILENO);
-        if (exec.err)
-            xdup2(outfd, STDERR_FILENO);
-        close(outfd);
-    }
-
-    // Call the pre-exec callback
-    if (exec.pre_exec)
-        exec.pre_exec();
-
-    execve(exec.argv[0], (char **) exec.argv, environ);
-    PLOGE("execve %s", exec.argv[0]);
-    exit(-1);
+static int64_t monotonic_ms() {
+    timespec now{};
+    clock_gettime(CLOCK_MONOTONIC, &now);
+    return int64_t(now.tv_sec) * 1000 + now.tv_nsec / 1000000;
 }
 
-template <class ...Args>
-static int exec_command(exec_t &exec, Args &&...args) {
-    const char *argv[] = {args..., nullptr};
-    exec.argv = argv;
-    return exec_command(exec);
-}
+static int64_t pfs_deadline;
 
-template <class ...Args>
-static int exec_command_sync(exec_t &exec, Args &&...args) {
-    const char *argv[] = {args..., nullptr};
-    exec.argv = argv;
-    int pid = exec_command(exec);
-    if (pid < 0)
-        return -1;
-    int status;
-    waitpid(pid, &status, 0);
-    return WEXITSTATUS(status);
-}
+static int launch(const char *path, bool script, int (*spawn)() = xfork) {
+    int pid = spawn();
+    if (pid != 0) return pid;
 
-template <class ...Args>
-static void exec_command_async(Args &&...args) {
-    const char *argv[] = {args..., nullptr};
-    exec_t exec {
-        .fork = fork_dont_care,
-        .argv = argv,
-    };
-    exec_command(exec);
+    sigset_t mask;
+    sigemptyset(&mask);
+    pthread_sigmask(SIG_SETMASK, &mask, nullptr);
+    if (script) {
+        set_script_env();
+        const char *busybox = bbpath();
+        execl(busybox, busybox, "sh", path, nullptr);
+    } else {
+        execl("/system/bin/sh", "/system/bin/sh", "-c", path, nullptr);
+    }
+    PLOGE("exec %s", path);
+    _exit(127);
 }
 
 void exec_script(Utf8CStr script) {
-    exec_t exec {
-        .pre_exec = set_script_env,
-        .fork = fork_no_orphan
-    };
-    exec_command_sync(exec, BBEXEC_CMD, script.c_str());
+    MagiskD::Get().wait_child(launch(script.c_str(), true, fork_no_orphan), -1);
 }
 
-static timespec pfs_timeout;
-
-#define PFS_SETUP() \
-if (pfs) { \
-    if (int pid = xfork()) { \
-        if (pid < 0) \
-            return; \
-        /* In parent process, simply wait for child to finish */ \
-        waitpid(pid, nullptr, 0); \
-        return; \
-    } \
-    timer_pid = xfork(); \
-    if (timer_pid == 0) { \
-        /* In timer process, count down */ \
-        clock_nanosleep(CLOCK_MONOTONIC, TIMER_ABSTIME, &pfs_timeout, nullptr); \
-        exit(0); \
-    } \
-}
-
-#define PFS_WAIT() \
-if (pfs) { \
-    /* If we ran out of time, don't block */ \
-    if (timer_pid < 0) \
-        continue; \
-    if (int pid = waitpid(-1, nullptr, 0); pid == timer_pid) { \
-        LOGW("* post-fs-data scripts blocking phase timeout\n"); \
-        timer_pid = -1; \
-    } \
-}
-
-#define PFS_DONE() \
-if (pfs) { \
-    if (timer_pid > 0) \
-        kill(timer_pid, SIGKILL); \
-    exit(0); \
+static void run_stage_script(const char *path, bool pfs) {
+    int pid = launch(path, true);
+    auto remaining = pfs ? pfs_deadline - monotonic_ms() : 0;
+    if (!MagiskD::Get().wait_child(pid, remaining > 0 ? remaining : 0))
+        LOGW("* post-fs-data scripts blocking phase timeout\n");
 }
 
 void exec_common_scripts(Utf8CStr stage) {
     LOGI("* Running %s.d scripts\n", stage.c_str());
     char path[4096];
     char *name = path + sprintf(path, SECURE_DIR "/%s.d", stage.c_str());
+    // Common and module scripts share a single blocking budget.
+    bool pfs = stage == "post-fs-data"sv;
+    if (pfs) pfs_deadline = monotonic_ms() + POST_FS_DATA_SCRIPT_MAX_TIME * 1000;
     auto dir = xopen_dir(path);
     if (!dir) return;
-
-    bool pfs = stage == "post-fs-data"sv;
-    int timer_pid = -1;
-    if (pfs) {
-        // Setup timer
-        clock_gettime(CLOCK_MONOTONIC, &pfs_timeout);
-        pfs_timeout.tv_sec += POST_FS_DATA_SCRIPT_MAX_TIME;
-    }
-    PFS_SETUP()
 
     *(name++) = '/';
     int dfd = dirfd(dir.get());
@@ -181,55 +84,22 @@ void exec_common_scripts(Utf8CStr stage) {
                 continue;
             LOGI("%s.d: exec [%s]\n", stage.c_str(), entry->d_name);
             strcpy(name, entry->d_name);
-            exec_t exec {
-                .pre_exec = set_script_env,
-                .fork = pfs ? xfork : fork_dont_care
-            };
-            exec_command(exec, BBEXEC_CMD, path);
-            PFS_WAIT()
+            run_stage_script(path, pfs);
         }
     }
-
-    PFS_DONE()
-}
-
-static bool operator>(const timespec &a, const timespec &b) {
-    if (a.tv_sec != b.tv_sec)
-        return a.tv_sec > b.tv_sec;
-    return a.tv_nsec > b.tv_nsec;
 }
 
 void exec_module_scripts(Utf8CStr stage, const rust::Vec<ModuleInfo> &module_list) {
     LOGI("* Running module %s scripts\n", stage.c_str());
-    if (module_list.empty())
-        return;
-
-    bool pfs = stage == "post-fs-data";
-    if (pfs) {
-        timespec now{};
-        clock_gettime(CLOCK_MONOTONIC, &now);
-        // If we had already timed out, treat it as service mode
-        if (now > pfs_timeout)
-            pfs = false;
-    }
-    int timer_pid = -1;
-    PFS_SETUP()
-
+    bool pfs = stage == "post-fs-data"sv;
     char path[4096];
     for (auto &m : module_list) {
         sprintf(path, MODULEROOT "/%.*s/%s.sh", (int) m.name.size(), m.name.data(), stage.c_str());
         if (access(path, F_OK) == -1)
             continue;
         LOGI("%.*s: exec [%s.sh]\n", (int) m.name.size(), m.name.data(), stage.c_str());
-        exec_t exec {
-            .pre_exec = set_script_env,
-            .fork = pfs ? xfork : fork_dont_care
-        };
-        exec_command(exec, BBEXEC_CMD, path);
-        PFS_WAIT()
+        run_stage_script(path, pfs);
     }
-
-    PFS_DONE()
 }
 
 constexpr char uninstall_script[] = R"EOF(
@@ -241,7 +111,7 @@ log -t Magisk "pm_uninstall: $(pm uninstall --user all $PKG 2>&1)"
 void uninstall_pkg(Utf8CStr pkg) {
     char cmds[sizeof(uninstall_script) + 256];
     ssprintf(cmds, sizeof(cmds), uninstall_script, pkg.c_str());
-    exec_command_async("/system/bin/sh", "-c", cmds);
+    MagiskD::Get().wait_child(launch(cmds, false), 0);
 }
 
 constexpr char clear_script[] = R"EOF(
@@ -254,7 +124,7 @@ log -t Magisk "pm_clear: $(pm clear --user $USER $PKG 2>&1)"
 void clear_pkg(const char *pkg, int user_id) {
     char cmds[sizeof(clear_script) + 288];
     ssprintf(cmds, sizeof(cmds), clear_script, pkg, user_id);
-    exec_command_async("/system/bin/sh", "-c", cmds);
+    MagiskD::Get().wait_child(launch(cmds, false), 0);
 }
 
 [[noreturn]] __printflike(2, 3)

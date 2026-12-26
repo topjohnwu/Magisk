@@ -1,4 +1,5 @@
 use crate::bootstages::BootState;
+use crate::child::ChildMonitor;
 use crate::consts::{
     MAGISK_FILE_CON, MAGISK_PROC_CON, MAIN_CONFIG, MAIN_SOCKET, ROOTMNT, ROOTOVL,
 };
@@ -61,6 +62,7 @@ pub struct MagiskD {
     pub module_list: OnceLock<Vec<ModuleInfo>>,
     pub zygisk_enabled: AtomicBool,
     pub zygisk: Mutex<ZygiskState>,
+    pub child_monitor: Option<ChildMonitor>,
     pub cached_su_info: AtomicArc<SuInfo>,
     pub sdk_int: i32,
     pub is_emulator: bool,
@@ -387,6 +389,7 @@ fn daemon_entry() {
         .unwrap_or_default();
 
     let daemon = MagiskD {
+        child_monitor: ChildMonitor::start().log().ok(),
         sdk_int,
         is_emulator,
         is_headless,

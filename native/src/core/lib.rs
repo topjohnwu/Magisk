@@ -31,6 +31,7 @@ unsafe extern "C" {
 }
 
 mod bootstages;
+mod child;
 #[path = "../include/consts.rs"]
 mod consts;
 mod daemon;
@@ -159,7 +160,13 @@ pub mod ffi {
         fn update_deny_flags(uid: i32, process: &str, flags: &mut u32);
         fn initialize_denylist();
         fn switch_mnt_ns(pid: i32) -> i32;
-        fn exec_root_shell(client: i32, pid: i32, req: &mut SuRequest, mode: MntNsMode);
+        fn exec_root_shell(
+            client: i32,
+            stdio: &[i32; 3],
+            pid: i32,
+            req: &mut SuRequest,
+            mode: MntNsMode,
+        );
 
         // Scripting
         fn exec_script(script: Utf8CStrRef);
@@ -222,6 +229,7 @@ pub mod ffi {
     // FFI for MagiskD
     extern "Rust" {
         type MagiskD;
+        fn wait_child(&self, child: i32, timeout_ms: i64) -> bool;
         fn sdk_int(&self) -> i32;
         fn zygisk_enabled(&self) -> bool;
         fn get_db_setting(&self, key: DbEntryKey) -> i32;

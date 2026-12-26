@@ -2,15 +2,12 @@ use super::db::RootSettings;
 use crate::daemon::{AID_APP_START, AID_ROOT, MagiskD, to_app_id, to_user_id};
 use crate::db::{DbSettings, MultiuserMode};
 use crate::ffi::{SuPolicy, SuRequest, exec_root_shell};
-use crate::socket::IpcRead;
+use crate::socket::{IpcRead, UnixSocketExt};
 use base::{LoggedResult, ResultExt, WriteExt, debug, error, exit_on_error, libc, warn};
-use std::os::fd::IntoRawFd;
+use std::os::fd::{AsRawFd, IntoRawFd};
 use std::os::unix::net::{UCred, UnixStream};
 use std::sync::Arc;
 use std::time::{Duration, Instant};
-
-#[allow(unused_imports)]
-use std::os::fd::AsRawFd;
 
 impl Default for SuRequest {
     fn default() -> Self {
@@ -112,43 +109,45 @@ impl MagiskD {
             }
         }
 
-        // At this point, the root access is granted.
-        // Fork a child root process and monitor its exit value.
-        let child = unsafe { libc::fork() };
-        if child == 0 {
-            debug!("su: fork handler");
-
-            // Abort upon any error occurred
-            exit_on_error(true);
-
-            // ack
-            client.write_pod(&0).ok();
-
-            exec_root_shell(
-                client.into_raw_fd(),
-                cred.pid.unwrap_or(-1),
-                &mut req,
-                info.cfg.mnt_ns,
-            );
+        // Finish blocking I/O on the request worker before handing off to epoll.
+        let Some(monitor) = &self.child_monitor else {
             return;
-        }
-        if child < 0 {
-            error!("su: fork failed, abort");
-            return;
-        }
-
-        // Wait result
-        debug!("su: waiting child pid=[{}]", child);
-        let mut status = 0;
-        let code = unsafe {
-            if libc::waitpid(child, &mut status, 0) > 0 {
-                libc::WEXITSTATUS(status)
-            } else {
-                -1
-            }
         };
-        debug!("su: return code=[{}]", code);
-        client.write_pod(&code).ok();
+        if client.write_pod(&0).log().is_err() {
+            return;
+        }
+        let mut stdio = [None, None, None];
+        for fd in &mut stdio {
+            let Ok(received) = client.recv_fd().log() else {
+                return;
+            };
+            *fd = received;
+        }
+        if client.set_nonblocking(true).log().is_err() {
+            return;
+        }
+
+        let mode = info.cfg.mnt_ns;
+        monitor.spawn(client, move |client| {
+            let child = unsafe { libc::fork() };
+            if child == 0 {
+                exit_on_error(true);
+                let fds = stdio.map(|fd| fd.map_or(-1, IntoRawFd::into_raw_fd));
+                exec_root_shell(
+                    client.as_raw_fd(),
+                    &fds,
+                    cred.pid.unwrap_or(-1),
+                    &mut req,
+                    mode,
+                );
+                unsafe { libc::_exit(1) };
+            }
+            if child < 0 {
+                error!("su: fork failed, abort");
+                return -1;
+            }
+            child
+        });
     }
 
     fn get_su_info(&self, uid: i32) -> Arc<SuInfo> {
