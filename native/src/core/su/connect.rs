@@ -72,7 +72,7 @@ impl Extra<'_> {
 }
 
 impl MagiskD {
-    fn exec_cmd(&self, user: &str, action: &'static str, extras: &[Extra]) {
+    fn exec_cmd(&self, user: i32, action: &'static str, extras: &[Extra]) {
         let mut cmd = app_process();
         cmd.args([
             "/system/bin",
@@ -81,7 +81,7 @@ impl MagiskD {
             "--uri",
             concatcp!("content://", APP_PACKAGE_NAME, ".provider"),
             "--user",
-            user,
+            &user.to_string(),
             "--method",
             action,
         ]);
@@ -163,14 +163,13 @@ impl MagiskD {
                 value: Bool(info.settings.log),
             },
         ];
-        let user_id;
-        let user = if to_app_id(info.eval_uid) < AID_APP_START {
-            "current"
+        if to_app_id(info.eval_uid) < AID_APP_START {
+            for user in self.get_users() {
+                self.exec_cmd(user, "notify", &extras);
+            }
         } else {
-            user_id = to_user_id(info.eval_uid).to_string();
-            &user_id
-        };
-        self.exec_cmd(user, "notify", &extras);
+            self.exec_cmd(to_user_id(info.eval_uid), "notify", &extras);
+        }
     }
 
     pub(super) fn notify_app(&self, cred: &UCred, info: &SuInfo, request: &SuRequest) {
