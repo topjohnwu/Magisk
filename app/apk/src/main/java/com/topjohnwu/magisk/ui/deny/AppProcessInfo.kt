@@ -109,7 +109,11 @@ data class AppProcessInfo(
                 pm.getPackageInfo(info.packageName, flag)
             } catch (e: Exception) {
                 // Exceed binder data transfer limit, parse the package locally
-                pm.getPackageArchiveInfo(info.sourceDir, flag)
+                try {
+                    pm.getPackageArchiveInfo(info.sourceDir, flag)
+                } catch (e: Exception) {
+                    null
+                }
             }
 
             val firstInstallTime = packageInfo?.firstInstallTime ?: 0L
@@ -121,6 +125,11 @@ data class AppProcessInfo(
                 processSet += packageInfo.services.toServiceProcessList()
                 processSet += packageInfo.receivers.toProcessList()
                 processSet += packageInfo.providers.toProcessList()
+            }
+            if (processSet.isEmpty()) {
+                // Some ROMs return no components at all; fall back to the main
+                // process so the app still shows up in the list
+                processSet += createProcess(info.processName ?: info.packageName)
             }
 
             return AppProcessInfo(
