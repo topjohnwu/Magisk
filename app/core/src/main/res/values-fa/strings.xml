@@ -187,7 +187,7 @@
     <string name="reboot">راه اندازی مجدد</string>
     <string name="close">بستن</string>
     <string name="release_notes">نکته های نسخه</string>
-    <string name="flashing">ر حال فلش کردن…</string>    <string name="done">تمام!</string>
+    <string name="flashing">در حال فلش کردن…</string>    <string name="done">تمام!</string>
     <string name="done_action">انجام عملیات %1$s به پایان رسید</string>
     <string name="failure">ناموفق</string>
     <string name="open_link_failed_toast">هیچ برنامه ای برای باز کردن لینک یافت نشد</string>
