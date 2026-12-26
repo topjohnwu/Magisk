@@ -92,8 +92,10 @@ class LogViewModel(
         }
     }
 
-    fun clearMagiskLog() = repo.clearMagiskLogs {
-        showToast(R.string.logs_cleared)
+    fun clearMagiskLog() = repo.clearMagiskLogs { result ->
+        if (result.isSuccess) {
+            showToast(R.string.logs_cleared)
+        }
         startLoading()
     }
 
