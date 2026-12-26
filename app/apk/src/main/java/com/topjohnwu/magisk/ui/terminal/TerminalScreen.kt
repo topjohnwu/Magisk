@@ -28,20 +28,58 @@ import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
 import androidx.compose.ui.graphics.nativeCanvas
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.viewinterop.AndroidView
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
 import androidx.core.graphics.withTranslation
 import com.topjohnwu.magisk.terminal.TerminalEmulator
+import com.topjohnwu.magisk.terminal.TerminalInput
 import com.topjohnwu.magisk.ui.component.terminalHorizontalScrollbar
 import com.topjohnwu.magisk.ui.component.terminalScrollbar
 import kotlin.math.max
 
 private const val MIN_TERMINAL_COLUMNS = 256
 
+class TerminalViewState {
+    internal var view: TerminalInputView? = null
+
+    fun toggleKeyboard() {
+        val terminal = view ?: return
+        val visible = ViewCompat.getRootWindowInsets(terminal)
+            ?.isVisible(WindowInsetsCompat.Type.ime()) == true
+        terminal.setKeyboardVisible(!visible)
+    }
+
+    fun paste() { view?.paste() }
+}
+
 @Composable
 fun TerminalScreen(
     emulator: TerminalEmulator,
     modifier: Modifier = Modifier,
     onResized: () -> Unit = {},
+    input: TerminalInput? = null,
+    inputEnabled: Boolean = true,
+    viewState: TerminalViewState? = null,
 ) {
+    if (input != null) {
+        AndroidView(
+            factory = { context ->
+                TerminalInputView(context, emulator, input).also { viewState?.view = it }
+            },
+            modifier = modifier,
+            update = {
+                it.inputEnabled = inputEnabled
+                it.onResized = onResized
+                if (!inputEnabled) it.setKeyboardVisible(false)
+            },
+            onRelease = {
+                it.setKeyboardVisible(false)
+                if (viewState?.view === it) viewState.view = null
+            },
+        )
+        return
+    }
     val currentOnResized by rememberUpdatedState(onResized)
     val density = LocalDensity.current
     val renderer = remember {
