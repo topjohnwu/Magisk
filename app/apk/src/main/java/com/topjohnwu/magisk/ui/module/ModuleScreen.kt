@@ -470,6 +470,18 @@ private fun ModuleCard(
                     }
                 }
             }
+
+            // The remove button is disabled while an update is pending, because
+            // the module still has a modules_update entry that only the next boot
+            // merges. Say so, otherwise the button just looks broken.
+            if (item.isUpdated) {
+                Text(
+                    modifier = Modifier.padding(top = 8.dp),
+                    text = stringResource(CoreR.string.module_update_pending),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = colorScheme.onSurfaceVariant,
+                )
+            }
         }
     }
 }
