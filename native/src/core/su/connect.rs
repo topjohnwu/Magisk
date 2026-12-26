@@ -1,10 +1,10 @@
 use super::SuInfo;
 use crate::consts::APP_PACKAGE_NAME;
 use crate::daemon::{AID_APP_START, MagiskD, to_app_id, to_user_id};
-use crate::ffi::{SuRequest, fork_dont_care};
+use crate::ffi::SuRequest;
 use ExtraVal::{Bool, Int, IntList, Str};
 use base::const_format::concatcp;
-use base::{BytesExt, error};
+use base::{BytesExt, error, libc};
 use nix::sys::signal::SigSet;
 use num_traits::AsPrimitive;
 use std::fmt::Write;
@@ -178,7 +178,9 @@ impl MagiskD {
             return;
         }
 
-        if fork_dont_care() != 0 {
+        let child = unsafe { libc::fork() };
+        if child != 0 {
+            self.wait_child(child, 0);
             return;
         }
 

@@ -6,6 +6,7 @@
  */
 
 #include <unistd.h>
+#include <sys/socket.h>
 #include <getopt.h>
 #include <fcntl.h>
 #include <pwd.h>
@@ -84,6 +85,15 @@ static void setup_sighandlers(void (*handler)(int)) {
     for (int i = 0; quit_signals[i]; ++i) {
         sigaction(quit_signals[i], &act, nullptr);
     }
+}
+
+static volatile sig_atomic_t signal_fd = -1;
+
+static void forward_signal(int sig) {
+    int saved = errno;
+    unsigned char byte = sig;
+    send(signal_fd, &byte, 1, MSG_NOSIGNAL | MSG_DONTWAIT);
+    errno = saved;
 }
 
 int su_client_main(int argc, char *argv[]) {
@@ -229,6 +239,25 @@ end:
     if (isatty(STDOUT_FILENO) && interactive) atty |= ATTY_OUT;
     if (isatty(STDERR_FILENO) && interactive) atty |= ATTY_ERR;
 
+    // Do not interleave signal bytes with the three descriptor messages.
+    sigset_t old_mask;
+    if (!atty) {
+        constexpr int signals[] = {SIGHUP, SIGINT, SIGQUIT, SIGTERM, SIGUSR1, SIGUSR2};
+        sigset_t mask;
+        sigemptyset(&mask);
+        for (int sig : signals) sigaddset(&mask, sig);
+        if (sigprocmask(SIG_BLOCK, &mask, &old_mask) < 0) return 1;
+        signal_fd = fd;
+        struct sigaction act{};
+        act.sa_handler = forward_signal;
+        act.sa_flags = SA_RESTART;
+        for (int sig : signals) {
+            struct sigaction prev{};
+            if (sigaction(sig, nullptr, &prev) == 0 && prev.sa_handler != SIG_IGN)
+                sigaction(sig, &act, nullptr);
+        }
+    }
+
     // Send stdin
     send_fd(fd, (atty & ATTY_IN) ? -1 : STDIN_FILENO);
     // Send stdout
@@ -243,6 +272,8 @@ end:
         // If stdin is not a tty, and if we pump to ptmx, our process may intercept the input to ptmx and
         // output to stdout, which cause the target process lost input.
         pump_tty(ptmx, atty & ATTY_IN);
+    } else {
+        sigprocmask(SIG_SETMASK, &old_mask, nullptr);
     }
 
     // Get the exit code
@@ -328,14 +359,11 @@ static void set_identity(int uid, const rust::Vec<gid_t> &groups) {
     }
 }
 
-void exec_root_shell(int client, int pid, SuRequest &req, MntNsMode mode) {
+void exec_root_shell(int client, const std::array<int, 3> &stdio, int pid, SuRequest &req, MntNsMode mode) {
     // Become session leader
     xsetsid();
 
-    // The FDs for each of the streams
-    int infd = recv_fd(client);
-    int outfd = recv_fd(client);
-    int errfd = recv_fd(client);
+    auto [infd, outfd, errfd] = stdio;
     int ptsfd = -1;
 
     // App need a PTY

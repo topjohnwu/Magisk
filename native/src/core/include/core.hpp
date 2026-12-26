@@ -1,5 +1,6 @@
 #pragma once
 
+#include <array>
 #include <string>
 #include <atomic>
 
@@ -87,7 +88,7 @@ void revert_unmount(int pid = -1) noexcept;
 void update_deny_flags(int uid, rust::Str process, uint32_t &flags);
 
 // MagiskSU
-void exec_root_shell(int client, int pid, SuRequest &req, MntNsMode mode);
+void exec_root_shell(int client, const std::array<int, 3> &stdio, int pid, SuRequest &req, MntNsMode mode);
 
 // Rust bindings
 inline Utf8CStr get_magisk_tmp_rs() { return get_magisk_tmp(); }
