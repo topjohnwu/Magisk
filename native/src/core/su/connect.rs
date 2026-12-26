@@ -1,6 +1,6 @@
 use super::SuInfo;
 use crate::consts::APP_PACKAGE_NAME;
-use crate::daemon::{AID_APP_START, MagiskD, to_app_id, to_user_id};
+use crate::daemon::{MagiskD, to_user_id};
 use crate::ffi::SuRequest;
 use ExtraVal::{Bool, Int, IntList, Str};
 use base::const_format::concatcp;
@@ -163,13 +163,7 @@ impl MagiskD {
                 value: Bool(info.settings.log),
             },
         ];
-        if to_app_id(info.eval_uid) < AID_APP_START {
-            for user in self.get_users() {
-                self.exec_cmd(user, "notify", &extras);
-            }
-        } else {
-            self.exec_cmd(to_user_id(info.eval_uid), "notify", &extras);
-        }
+        self.exec_cmd(to_user_id(info.mgr_uid), "notify", &extras);
     }
 
     pub(super) fn notify_app(&self, cred: &UCred, info: &SuInfo, request: &SuRequest) {
