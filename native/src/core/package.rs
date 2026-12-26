@@ -279,9 +279,10 @@ impl MagiskD {
 
     // app_id = app_no + AID_APP_START
     // app_no range: [0, 9999]
-    pub fn get_app_no_list(&self) -> BitSet {
-        let mut list = BitSet::new();
-        let _ = || -> LoggedResult<()> {
+    // None means scanning failed or was incomplete; callers must not prune policies based on it
+    pub fn get_app_no_list(&self) -> Option<BitSet> {
+        (|| -> LoggedResult<BitSet> {
+            let mut list = BitSet::new();
             let mut app_data_dir = Directory::open(cstr!(APP_DATA_DIR))?;
             // For each user
             loop {
@@ -290,8 +291,13 @@ impl MagiskD {
                     Some(e) => e,
                 };
                 let mut user_dir = match entry.open_as_dir() {
-                    Err(_) => continue,
                     Ok(dir) => dir,
+                    Err(e) => {
+                        if entry.is_dir() {
+                            return Err(e.into());
+                        }
+                        continue;
+                    }
                 };
                 // For each package
                 while let Some(e) = user_dir.read()? {
@@ -303,9 +309,9 @@ impl MagiskD {
                     }
                 }
             }
-            Ok(())
-        }();
-        list
+            Ok(list)
+        })()
+        .ok()
     }
 
     pub fn get_users(&self) -> Vec<i32> {
