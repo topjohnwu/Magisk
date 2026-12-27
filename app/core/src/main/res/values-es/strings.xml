@@ -136,7 +136,6 @@
     <string name="module_state_restore">Reinstalar</string>
     <string name="module_action_install_external">Instalar desde almacenamiento</string>
     <string name="update_available">Actualización disponible</string>
-    <string name="suspend_text_riru">Módulo suspendido porque %1$s está activado</string>
     <string name="suspend_text_zygisk">Módulo suspendido porque %1$s está desactivado</string>
     <string name="zygisk_module_unloaded">El módulo Zygisk no se cargó por problemas de compatibilidad</string>
     <string name="module_empty">No hay módulos instalados</string>

@@ -118,7 +118,6 @@
     <string name="module_state_restore">استعادة</string>
     <string name="module_action_install_external">تثبيت من التخزين</string>
     <string name="update_available">يتوفر تحديث</string>
-    <string name="suspend_text_riru">الإضافة معلّقة لأن %1$s مفعّل</string>
     <string name="suspend_text_zygisk">الإضافة معلّقة لأن %1$s غير مفعّل</string>
     <string name="zygisk_module_unloaded">لم يتم تحميل إضافة Zygisk بسبب عدم التوافق</string>
     <string name="module_empty">لا توجد إضافات مثبّتة</string>

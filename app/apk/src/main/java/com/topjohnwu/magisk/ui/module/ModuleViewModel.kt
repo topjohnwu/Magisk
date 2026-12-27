@@ -39,19 +39,15 @@ data class ModuleItem(
 
     init {
         val isZygisk = module.isZygisk
-        val isRiru = module.isRiru
         val zygiskUnloaded = isZygisk && module.zygiskUnloaded
 
-        showNotice = zygiskUnloaded ||
-            (Info.isZygiskEnabled && isRiru) ||
-            (!Info.isZygiskEnabled && isZygisk)
+        showNotice = zygiskUnloaded || (!Info.isZygiskEnabled && isZygisk)
         showAction = module.hasAction && !showNotice
-        noticeText =
-            when {
-                zygiskUnloaded -> CoreR.string.zygisk_module_unloaded.asText()
-                isRiru -> CoreR.string.suspend_text_riru.asText(CoreR.string.zygisk.asText())
-                else -> CoreR.string.suspend_text_zygisk.asText(CoreR.string.zygisk.asText())
-            }
+        noticeText = if (zygiskUnloaded) {
+            CoreR.string.zygisk_module_unloaded.asText()
+        } else {
+            CoreR.string.suspend_text_zygisk.asText(CoreR.string.zygisk.asText())
+        }
     }
 }
 

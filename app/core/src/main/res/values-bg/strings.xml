@@ -106,7 +106,6 @@
     <string name="module_state_restore">Възстановяване</string>
     <string name="module_action_install_external">Инсталиране от хранилището</string>
     <string name="update_available">Има обновяване</string>
-    <string name="suspend_text_riru">Модулът е спрян, защото е включено: %1$s</string>
     <string name="suspend_text_zygisk">Модулът е спрян, защото не е включено: %1$s</string>
     <string name="zygisk_module_unloaded">Поради несъвместимост модулът Zygisk не е зареден</string>
     <string name="module_empty">Не са инсталирани модули</string>

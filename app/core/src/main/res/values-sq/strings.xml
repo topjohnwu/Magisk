@@ -114,7 +114,6 @@
     <string name="module_state_restore">Rikthe</string>
     <string name="module_action_install_external">Instalo nga hapësira ruajtëse</string>
     <string name="update_available">Përditësim i disponueshëm</string>
-    <string name="suspend_text_riru">Moduli është pezulluar sepse %1$s është i aktivizuar</string>
     <string name="suspend_text_zygisk">Moduli është pezulluar sepse %1$s nuk është i aktivizuar</string>
     <string name="zygisk_module_unloaded">Moduli Zygisk nuk u ngarkua për shkak të papajtueshmërisë</string>
     <string name="module_empty">Asnjë modul i instaluar</string>

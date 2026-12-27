@@ -110,7 +110,6 @@
     <string name="module_state_restore">Қалпына келтіру</string>
     <string name="module_action_install_external">Құрылғы жадынан орнату</string>
     <string name="update_available">Жаңарту қолжетімді</string>
-    <string name="suspend_text_riru">Модуль сөндірілді, себебі %1$s қосылған</string>
     <string name="suspend_text_zygisk">Модуль сөндірілді, себебі %1$s қосылмаған</string>
     <string name="zygisk_module_unloaded">Zygisk модулі үйлеспегендіктен жүктелмеді</string>
     <string name="module_empty">Еш модуль орнатылған жоқ</string>

@@ -108,7 +108,6 @@
     <string name="module_state_restore">Wapas laao</string>
     <string name="module_action_install_external">Storage se install karo</string>
     <string name="update_available">Naya update available hai</string>
-    <string name="suspend_text_riru">Module suspend kiya gaya kyunki %1$s enabled hai</string>
     <string name="suspend_text_zygisk">Bhai %1$s ON kr tabb ye module chalega</string>
     <string name="zygisk_module_unloaded">Zygisk module compatible nahi tha, isliye load nahi hua</string>
     <string name="module_empty">Koi module install nahi hai</string>

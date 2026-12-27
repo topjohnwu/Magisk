@@ -101,7 +101,6 @@
     <string name="module_state_restore">بحال کریں</string>
     <string name="module_action_install_external">اسٹوریج سے انسٹال کریں</string>
     <string name="update_available">اپ ڈیٹ دستیاب ہے</string>
-    <string name="suspend_text_riru">ماڈیول معطل کر دیا گیا کیونکہ %1$s فعال ہے</string>
     <string name="suspend_text_zygisk">ماڈیول معطل کر دیا گیا کیونکہ %1$s فعال نہیں ہے</string>
     <string name="zygisk_module_unloaded">غیر مطابقت کی وجہ سے Zygisk ماڈیول لوڈ نہیں ہوا</string>
     <string name="module_empty">کوئی ماڈیول انسٹال نہیں ہے</string>

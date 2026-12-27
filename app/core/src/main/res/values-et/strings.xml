@@ -105,7 +105,6 @@
     <string name="module_state_restore">Taasta</string>
     <string name="module_action_install_external">Installi sisemälust</string>
     <string name="update_available">Uuendus saadaval</string>
-    <string name="suspend_text_riru">Moodul keelatud %1$s lubamise tõttu</string>
     <string name="suspend_text_zygisk">Moodul keelatud %1$s mittelubamise tõttu</string>
     <string name="zygisk_module_unloaded">Zygisk-moodulit ei laaditud ühildumatuse tõttu</string>
 
