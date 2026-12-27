@@ -1,18 +1,19 @@
 package com.topjohnwu.magisk.core.download
 
 import android.net.Uri
-import com.topjohnwu.magisk.core.ktx.cachedFile
 import com.topjohnwu.magisk.core.ktx.copyAll
 import com.topjohnwu.magisk.core.ktx.copyAndClose
-import com.topjohnwu.magisk.core.ktx.withInOut
-import com.topjohnwu.magisk.core.ktx.writeTo
 import com.topjohnwu.magisk.core.utils.MediaStoreUtils.outputStream
 import com.topjohnwu.magisk.utils.APKInstall
 import org.apache.commons.compress.archivers.zip.ZipArchiveEntry
 import org.apache.commons.compress.archivers.zip.ZipArchiveOutputStream
 import org.apache.commons.compress.archivers.zip.ZipFile
+import java.io.File
+import java.io.IOException
 import java.io.InputStream
 import java.io.OutputStream
+import java.io.RandomAccessFile
+import java.nio.channels.Channels
 
 class DownloadProcessor(notifier: DownloadNotifier) : DownloadNotifier by notifier {
 
@@ -31,15 +32,27 @@ class DownloadProcessor(notifier: DownloadNotifier) : DownloadNotifier by notifi
         subject.intent = session.waitIntent()
     }
 
-    suspend fun handleModule(src: InputStream, file: Uri) {
-        val tmp = context.cachedFile("module.zip")
-        try {
-            // First download the entire zip into cache so we can process it
-            src.writeTo(tmp)
+    private suspend fun InputStream.withModuleZip(block: suspend (ZipFile) -> Unit) = use { src ->
+        val tmp = File.createTempFile("module-", ".zip", context.cacheDir)
+        val archive = try {
+            RandomAccessFile(tmp, "rw")
+        } catch (e: IOException) {
+            tmp.delete()
+            throw e
+        }
+        archive.use {
+            // Unlink before downloading so the ZIP cannot outlive the open channel.
+            if (!tmp.delete()) throw IOException("Cannot unlink temporary module ZIP")
+            val channel = archive.channel
+            src.copyAll(Channels.newOutputStream(channel))
+            channel.position(0)
+            ZipFile.builder().setSeekableByteChannel(channel).get().use { block(it) }
+        }
+    }
 
-            val input = ZipFile.Builder().setFile(tmp).get()
-            val output = ZipArchiveOutputStream(file.outputStream())
-            withInOut(input, output) { zin, zout ->
+    suspend fun handleModule(src: InputStream, file: Uri) {
+        src.withModuleZip { zin ->
+            ZipArchiveOutputStream(file.outputStream()).use { zout ->
                 zout.putArchiveEntry(ZipArchiveEntry("META-INF/"))
                 zout.closeArchiveEntry()
                 zout.putArchiveEntry(ZipArchiveEntry("META-INF/com/"))
@@ -60,8 +73,6 @@ class DownloadProcessor(notifier: DownloadNotifier) : DownloadNotifier by notifi
                 // Then simply copy all entries to output
                 zin.copyRawEntries(zout) { entry -> !entry.name.startsWith("META-INF") }
             }
-        } finally {
-            tmp.delete()
         }
     }
 
