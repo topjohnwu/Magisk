@@ -20,7 +20,9 @@ mod patch;
 mod payload;
 // Suppress warnings in generated code
 #[allow(warnings)]
-mod proto;
+mod proto {
+    include!(concat!(env!("OUT_DIR"), "/mod.rs"));
+}
 mod sign;
 mod zimage;
 
