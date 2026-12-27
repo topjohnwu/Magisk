@@ -1,7 +1,6 @@
 package com.topjohnwu.magisk.core.download
 
 import android.net.Uri
-import com.topjohnwu.magisk.core.ktx.cachedFile
 import com.topjohnwu.magisk.core.ktx.copyAll
 import com.topjohnwu.magisk.core.ktx.copyAndClose
 import com.topjohnwu.magisk.core.ktx.withInOut
@@ -11,6 +10,7 @@ import com.topjohnwu.magisk.utils.APKInstall
 import org.apache.commons.compress.archivers.zip.ZipArchiveEntry
 import org.apache.commons.compress.archivers.zip.ZipArchiveOutputStream
 import org.apache.commons.compress.archivers.zip.ZipFile
+import java.io.File
 import java.io.InputStream
 import java.io.OutputStream
 
@@ -32,7 +32,8 @@ class DownloadProcessor(notifier: DownloadNotifier) : DownloadNotifier by notifi
     }
 
     suspend fun handleModule(src: InputStream, file: Uri) {
-        val tmp = context.cachedFile("module.zip")
+        // Downloads run concurrently, so each one needs its own temp file
+        val tmp = File.createTempFile("module-", ".zip", context.cacheDir)
         try {
             // First download the entire zip into cache so we can process it
             src.writeTo(tmp)
