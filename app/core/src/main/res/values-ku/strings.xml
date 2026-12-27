@@ -111,7 +111,6 @@
     <string name="module_state_restore">گەڕاندنەوە</string>
     <string name="module_action_install_external">لە بیرگەکەتەوە ڕێکی بخە</string>
     <string name="update_available">وەشانی نوێ بەردەستە</string>
-    <string name="suspend_text_riru">زیادکراوەکە کار ناکات چونکە %1$s کراوەتەوە</string>
     <string name="suspend_text_zygisk">زیادکراوەکە کارناکات چونکە %1$s نەکراوەتەوە</string>
     <string name="zygisk_module_unloaded">زیادکراوی Zygisk بەهۆی نەگونجان کارناکات</string>
     <string name="module_empty">هیچ زیادکراوێک دانەبەزیوە</string>

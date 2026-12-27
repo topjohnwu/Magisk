@@ -119,7 +119,6 @@
     <string name="module_state_restore">Povrati</string>
     <string name="module_action_install_external">Instaliraj iz skladišta</string>
     <string name="update_available">Ažuriranje dostupno</string>
-    <string name="suspend_text_riru">Modul je suspendovan jer je %1$s omogućeno</string>
     <string name="suspend_text_zygisk">Modul je suspendovan jer %1$s nije omogućeno</string>
     <string name="zygisk_module_unloaded">Zygisk modul nije učitan zbog nekompatibilnosti</string>
     <string name="module_empty">Nijedan modul nije instaliran</string>

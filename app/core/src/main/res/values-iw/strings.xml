@@ -124,7 +124,6 @@
     <string name="module_state_restore">שיחזור</string>
     <string name="module_action_install_external">התקנה מהאחסון</string>
     <string name="update_available">עדכונים זמינים</string>
-    <string name="suspend_text_riru">מודול מושעה כי %1$s מופעל</string>
     <string name="suspend_text_zygisk">המודול הושעה כי %1$s אינו מופעל</string>
     <string name="zygisk_module_unloaded">מודול Zygisk לא נטען עקב חוסר תאימות</string>
     <string name="module_empty">לא מותקן מודול</string>

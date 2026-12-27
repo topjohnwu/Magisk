@@ -108,7 +108,6 @@
     <string name="module_state_restore">Bərpa et</string>
     <string name="module_action_install_external">Yaddaşdan yüklə</string>
     <string name="update_available">Yeniləmə Mövcuddur</string>
-    <string name="suspend_text_riru">%1$s açıq olduğundan Magisk modulu dayandırıldı</string>
     <string name="suspend_text_zygisk">%1$s qapalı olduğu üçün Magisk modulu dayandırıldı</string>
     <string name="zygisk_module_unloaded">Zygisk modulu uyğunsuzluq səbəbindən açılmadı</string>
     <string name="module_empty">Yüklü modul yoxdur</string>

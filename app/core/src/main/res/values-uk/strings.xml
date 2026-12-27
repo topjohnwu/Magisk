@@ -118,7 +118,6 @@
     <string name="module_state_restore">Відновити</string>
     <string name="module_action_install_external">Встановити зі сховища</string>
     <string name="update_available">Доступне оновлення</string>
-    <string name="suspend_text_riru">Модуль призупинено, оскільки %1$s увімкнено</string>
     <string name="suspend_text_zygisk">Модуль призупинено, оскільки %1$s не увімкнено</string>
     <string name="zygisk_module_unloaded">Модуль Zygisk не завантажено через несумісність</string>
     <string name="module_empty">Немає встановлених модулів</string>

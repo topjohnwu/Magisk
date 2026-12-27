@@ -106,7 +106,6 @@
     <string name="module_state_restore">Atkurti</string>
     <string name="module_action_install_external">Įdiegti iš saugyklos</string>
     <string name="update_available">Prieinamas naujinimas</string>
-    <string name="suspend_text_riru">Modulis išjungtas, nes %1$s yra įjungtas</string>
     <string name="suspend_text_zygisk">Modulis išjungtas, nes %1$s nėra įjungtas</string>
     <string name="zygisk_module_unloaded">Zygisk moduis neįkeltas dėl nesuderinamumo</string>
     <string name="module_empty">Modulių nėra</string>
