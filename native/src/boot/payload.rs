@@ -1,6 +1,7 @@
 use crate::compress::get_decoder;
 use crate::format::check_fmt;
 use crate::proto::update_metadata::DeltaArchiveManifest;
+use crate::proto::update_metadata::Extent;
 use crate::proto::update_metadata::mod_InstallOperation::Type;
 use base::{LoggedError, LoggedResult, ReadSeekExt, ResultExt, WriteExt, error};
 use byteorder::{BigEndian, ReadBytesExt};
@@ -21,6 +22,54 @@ macro_rules! bad_payload {
 }
 
 const PAYLOAD_MAGIC: &str = "CrAU";
+
+
+// Writes a byte stream sequentially across all destination extents.
+// An operation's data is the concatenation of its dst_extents in order;
+// extents are not necessarily contiguous. A start_block of u64::MAX
+// denotes a sparse hole that is skipped. The remainder of the extents
+// is zero-padded, per spec.
+fn write_to_extents(
+    out_file: &mut File,
+    extents: &[Extent],
+    block_size: u64,
+    reader: &mut dyn Read,
+) -> LoggedResult<()> {
+    if extents.is_empty() {
+        return Err(bad_payload!("dst extents not found"));
+    }
+    let mut buf = [0_u8; 8192];
+    for ext in extents {
+        let start_block = ext
+            .start_block
+            .ok_or_else(|| bad_payload!("start block not found"))?;
+        let mut remaining = ext
+            .num_blocks
+            .ok_or_else(|| bad_payload!("num blocks not found"))?
+            * block_size;
+        if start_block != u64::MAX {
+            out_file.seek(SeekFrom::Start(start_block * block_size))?;
+        }
+        while remaining > 0 {
+            let to_read = (buf.len() as u64).min(remaining) as usize;
+            let n = reader.read(&mut buf[..to_read])?;
+            if n == 0 {
+                if start_block != u64::MAX {
+                    out_file.write_zeros(remaining as usize)?;
+                }
+                break;
+            }
+            if start_block != u64::MAX {
+                out_file.write_all(&buf[..n])?;
+            }
+            remaining -= n as u64;
+        }
+    }
+    if reader.read(&mut buf[..1])? > 0 {
+        return Err(bad_payload!("data exceeds dst extents"));
+    }
+    Ok(())
+}
 
 pub fn extract_boot_from_payload(
     in_path: &str,
@@ -116,17 +165,12 @@ pub fn extract_boot_from_payload(
 
     for operation in operations.iter() {
         if matches!(operation.type_pb, Type::ZERO) {
-            for ext in operation.dst_extents.iter() {
-                let out_seek = ext
-                    .start_block
-                    .ok_or_else(|| bad_payload!("start block not found"))?
-                    * block_size;
-                let num_blocks = ext
-                    .num_blocks
-                    .ok_or_else(|| bad_payload!("num blocks not found"))?;
-                out_file.seek(SeekFrom::Start(out_seek))?;
-                out_file.write_zeros((num_blocks * block_size) as usize)?;
-            }
+            write_to_extents(
+                &mut out_file,
+                &operation.dst_extents,
+                block_size,
+                &mut std::io::empty(),
+            )?;
             continue;
         }
 
@@ -149,30 +193,25 @@ pub fn extract_boot_from_payload(
         reader.read_exact(data)?;
         curr_data_offset = data_offset + data_len as u64;
 
-        let out_offset = operation
-            .dst_extents
-            .first()
-            .ok_or_else(|| bad_payload!("dst extents not found"))?
-            .start_block
-            .ok_or_else(|| bad_payload!("start block not found"))?
-            * block_size;
-
         match data_type {
             Type::REPLACE => {
-                out_file.seek(SeekFrom::Start(out_offset))?;
-                out_file.write_all(data)?;
+                write_to_extents(
+                    &mut out_file,
+                    &operation.dst_extents,
+                    block_size,
+                    &mut Cursor::new(&*data),
+                )?;
             }
             Type::REPLACE_BZ | Type::REPLACE_XZ => {
-                out_file.seek(SeekFrom::Start(out_offset))?;
                 let fmt = check_fmt(data);
-
-                let Ok(_) = || -> std::io::Result<()> {
-                    let mut decoder = get_decoder(fmt, Cursor::new(data))?;
-                    std::io::copy(decoder.as_mut(), &mut out_file)?;
-                    Ok(())
-                }() else {
-                    return Err(bad_payload!("decompression failed"));
-                };
+                let mut decoder = get_decoder(fmt, Cursor::new(&*data))
+                    .map_err(|_| bad_payload!("decompression failed"))?;
+                write_to_extents(
+                    &mut out_file,
+                    &operation.dst_extents,
+                    block_size,
+                    decoder.as_mut(),
+                )?;
             }
             _ => return Err(bad_payload!("unsupported operation type")),
         };
