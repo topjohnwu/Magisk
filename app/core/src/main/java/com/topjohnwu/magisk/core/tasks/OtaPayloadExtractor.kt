@@ -143,8 +143,10 @@ class OtaPayloadExtractor(
         dataBase: Long,
         blockSize: Int,
     ) {
+        val writer = ExtentWriter(outChannel, operation.dst_extents, blockSize)
         val dataType = operation.type
         if (dataType == InstallOperation.Type.ZERO) {
+            writer.finish()
             return
         }
 
@@ -152,12 +154,9 @@ class OtaPayloadExtractor(
         channel.read(dataBuffer, dataBase + (operation.data_offset ?: 0L))
         dataBuffer.flip()
 
-        val dstExtent = operation.dst_extents[0]
-        val outOffset = (dstExtent.start_block ?: 0L) * blockSize
-
         when (dataType) {
             InstallOperation.Type.REPLACE -> {
-                outChannel.write(dataBuffer, outOffset)
+                writer.write(dataBuffer.array(), 0, dataBuffer.remaining())
             }
 
             InstallOperation.Type.REPLACE_BZ, InstallOperation.Type.REPLACE_XZ -> {
@@ -169,15 +168,97 @@ class OtaPayloadExtractor(
                 }.use { decompressor ->
                     val bytes = ByteArray(8192)
                     var bytesRead: Int
-                    var bytesWritten = 0
                     while (decompressor.read(bytes).also { bytesRead = it } != -1) {
-                        val buffer = ByteBuffer.wrap(bytes, 0, bytesRead)
-                        bytesWritten += outChannel.write(buffer, outOffset + bytesWritten)
+                        writer.write(bytes, 0, bytesRead)
                     }
                 }
             }
 
             else -> throw IOException("Unsupported operation type: $dataType")
+        }
+        writer.finish()
+    }
+
+    /**
+     * Writes a byte stream sequentially across all destination extents.
+     * An operation's data is the concatenation of its dst_extents in order;
+     * extents are not necessarily contiguous. A start_block of -1
+     * (uint64 max) denotes a sparse hole that is skipped.
+     * [finish] zero-pads the remainder of the extents, per spec.
+     */
+    private class ExtentWriter(
+        private val outChannel: FileChannel,
+        private val extents: List<chromeos_update_engine.Extent>,
+        private val blockSize: Int,
+    ) {
+        private var index = 0
+        private var offset = 0L
+
+        init {
+            if (extents.isEmpty()) {
+                throw IOException("Invalid payload: operation has no dst_extents")
+            }
+        }
+
+        private fun capacity(extent: chromeos_update_engine.Extent) =
+            (extent.num_blocks ?: 0L) * blockSize
+
+        @Throws(IOException::class)
+        fun write(bytes: ByteArray, off: Int, len: Int) {
+            var pos = off
+            var remaining = len
+            while (remaining > 0) {
+                if (index >= extents.size) {
+                    throw IOException("Invalid payload: data exceeds dst_extents")
+                }
+                val extent = extents[index]
+                val cap = capacity(extent)
+                if (offset >= cap) {
+                    index++
+                    offset = 0
+                    continue
+                }
+                val chunk = minOf(remaining.toLong(), cap - offset).toInt()
+                val startBlock = extent.start_block ?: 0L
+                if (startBlock != -1L) {
+                    var written = 0
+                    while (written < chunk) {
+                        written += outChannel.write(
+                            ByteBuffer.wrap(bytes, pos + written, chunk - written),
+                            startBlock * blockSize + offset + written
+                        )
+                    }
+                }
+                pos += chunk
+                remaining -= chunk
+                offset += chunk
+            }
+        }
+
+        @Throws(IOException::class)
+        fun finish() {
+            val zeros = ByteArray(8192)
+            while (index < extents.size) {
+                val extent = extents[index]
+                val cap = capacity(extent)
+                if (offset >= cap) {
+                    index++
+                    offset = 0
+                    continue
+                }
+                val chunk = minOf(zeros.size.toLong(), cap - offset).toInt()
+                val startBlock = extent.start_block ?: 0L
+                if (startBlock != -1L) {
+                    var written = 0
+                    while (written < chunk) {
+                        written += outChannel.write(
+                            ByteBuffer.wrap(zeros, 0, chunk - written),
+                            startBlock * blockSize + offset + written
+                        )
+                    }
+                }
+                offset += chunk
+            }
         }
     }
 }
