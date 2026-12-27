@@ -7,6 +7,7 @@ import android.app.job.JobInfo
 import android.app.job.JobParameters
 import android.app.job.JobScheduler
 import android.content.Context
+import android.os.BadParcelableException
 import androidx.core.content.getSystemService
 import com.topjohnwu.magisk.core.base.BaseJobService
 import com.topjohnwu.magisk.core.di.ServiceLocator
@@ -17,6 +18,7 @@ import com.topjohnwu.magisk.view.Notifications
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.GlobalScope
 import kotlinx.coroutines.launch
+import timber.log.Timber
 import java.util.concurrent.TimeUnit
 
 class JobService : BaseJobService() {
@@ -59,9 +61,18 @@ class JobService : BaseJobService() {
     @TargetApi(value = 34)
     private fun downloadFile(params: JobParameters): Boolean {
         params.transientExtras.classLoader = Subject::class.java.classLoader
-        val subject = params.transientExtras
-            .getParcelable(DownloadEngine.SUBJECT_KEY, Subject::class.java) ?:
+        val subject = try {
+            params.transientExtras
+                .getParcelable(DownloadEngine.SUBJECT_KEY, Subject::class.java)
+        } catch (e: BadParcelableException) {
+            // The extras may have been written by a previous version of the app.
+            // Parcelable class names are obfuscated and change between releases,
+            // so a job surviving an app update can reference a class that no
+            // longer exists. Drop the stale job instead of crashing on every
+            // retry; the user can start the download again from the new version.
+            Timber.e(e)
             return false
+        } ?: return false
 
         val session = mSession?.also {
             it.updateParams(params)
