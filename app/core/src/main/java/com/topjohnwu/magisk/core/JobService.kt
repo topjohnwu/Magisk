@@ -76,9 +76,12 @@ class JobService : BaseJobService() {
     @OptIn(kotlinx.coroutines.DelicateCoroutinesApi::class)
     private fun checkUpdate(params: JobParameters): Boolean {
         GlobalScope.launch(Dispatchers.IO) {
-            Info.fetchUpdate(ServiceLocator.networkService)?.let {
-                if (Info.env.isActive && BuildConfig.APP_VERSION_CODE < it.versionCode)
-                    Notifications.updateAvailable()
+            try {
+                Info.fetchUpdate(ServiceLocator.networkService)?.let {
+                    if (Info.env.isActive && BuildConfig.APP_VERSION_CODE < it.versionCode)
+                        Notifications.updateAvailable()
+                }
+            } finally {
                 jobFinished(params, false)
             }
         }
