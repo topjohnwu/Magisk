@@ -38,8 +38,16 @@ class LogRepository(
 
     suspend fun clearLogs() = logDao.deleteAll()
 
-    fun clearMagiskLogs(cb: (Shell.Result) -> Unit) =
-        Shell.cmd("echo -n > ${Const.MAGISK_LOG}").submit(cb)
+    fun clearMagiskLogs(cb: (Shell.Result) -> Unit) {
+        // Clear the same source fetchMagiskLogs() reads from: the Magisk log
+        // file when Magisk is active, otherwise the logcat buffer. Truncating
+        // the log file in the latter case leaves every displayed entry intact.
+        if (Info.env.isActive) {
+            Shell.cmd("echo -n > ${Const.MAGISK_LOG}").submit(cb)
+        } else {
+            Shell.cmd("logcat -c").submit(cb)
+        }
+    }
 
     suspend fun insert(log: SuLog) = logDao.insert(log)
 
