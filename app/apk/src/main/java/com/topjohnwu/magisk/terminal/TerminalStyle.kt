@@ -188,7 +188,10 @@ class TerminalColors {
     }
 
     fun reset(index: Int) {
-        currentColors[index] = COLOR_SCHEME.defaultColors[index]
+        // Index comes from untrusted terminal output (OSC 104), ignore out of range
+        if (index in 0 until TextStyle.NUM_INDEXED_COLORS) {
+            currentColors[index] = COLOR_SCHEME.defaultColors[index]
+        }
     }
 
     fun reset() {
