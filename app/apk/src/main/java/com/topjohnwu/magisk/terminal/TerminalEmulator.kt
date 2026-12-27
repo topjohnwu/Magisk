@@ -73,6 +73,10 @@ class TerminalEmulator(
         private const val DECSET_BIT_BRACKETED_PASTE_MODE = 1 shl 10
         private const val DECSET_BIT_LEFTRIGHT_MARGIN_MODE = 1 shl 11
         private const val DECSET_BIT_RECTANGULAR_CHANGEATTRIBUTE = 1 shl 12
+        private const val DECSET_BIT_MOUSE_TRACKING_ANY_EVENT = 1 shl 13
+        private const val DECSET_BIT_MOUSE_TRACKING_X10 = 1 shl 14
+        private const val DECSET_BIT_MOUSE_PROTOCOL_UTF8 = 1 shl 15
+        private const val DECSET_BIT_MOUSE_PROTOCOL_URXVT = 1 shl 16
 
         const val TERMINAL_TRANSCRIPT_ROWS_MIN = 100
         const val TERMINAL_TRANSCRIPT_ROWS_MAX = 50000
@@ -99,10 +103,14 @@ class TerminalEmulator(
             25 -> DECSET_BIT_CURSOR_ENABLED
             66 -> DECSET_BIT_APPLICATION_KEYPAD
             69 -> DECSET_BIT_LEFTRIGHT_MARGIN_MODE
+            9 -> DECSET_BIT_MOUSE_TRACKING_X10
             1000 -> DECSET_BIT_MOUSE_TRACKING_PRESS_RELEASE
             1002 -> DECSET_BIT_MOUSE_TRACKING_BUTTON_EVENT
+            1003 -> DECSET_BIT_MOUSE_TRACKING_ANY_EVENT
             1004 -> DECSET_BIT_SEND_FOCUS_EVENTS
             1006 -> DECSET_BIT_MOUSE_PROTOCOL_SGR
+            1005 -> DECSET_BIT_MOUSE_PROTOCOL_UTF8
+            1015 -> DECSET_BIT_MOUSE_PROTOCOL_URXVT
             2004 -> DECSET_BIT_BRACKETED_PASTE_MODE
             else -> -1
         }
@@ -133,6 +141,31 @@ class TerminalEmulator(
 
     var onCopyToClipboard: ((String) -> Unit)? = null
     var onScreenUpdate: (() -> Unit)? = null
+    var onWrite: ((ByteArray) -> Unit)? = null
+
+    private fun reply(text: String) { onWrite?.invoke(text.toByteArray(Charsets.UTF_8)) }
+
+    val applicationCursorKeys: Boolean
+        get() = isDecsetInternalBitSet(DECSET_BIT_APPLICATION_CURSOR_KEYS)
+    val bracketedPaste: Boolean
+        get() = isDecsetInternalBitSet(DECSET_BIT_BRACKETED_PASTE_MODE)
+    val sendFocusEvents: Boolean
+        get() = isDecsetInternalBitSet(DECSET_BIT_SEND_FOCUS_EVENTS)
+    val mouseTracking: Int
+        get() = when {
+            isDecsetInternalBitSet(DECSET_BIT_MOUSE_TRACKING_ANY_EVENT) -> 1003
+            isDecsetInternalBitSet(DECSET_BIT_MOUSE_TRACKING_BUTTON_EVENT) -> 1002
+            isDecsetInternalBitSet(DECSET_BIT_MOUSE_TRACKING_PRESS_RELEASE) -> 1000
+            isDecsetInternalBitSet(DECSET_BIT_MOUSE_TRACKING_X10) -> 9
+            else -> 0
+        }
+    val mouseProtocol: Int
+        get() = when {
+            isDecsetInternalBitSet(DECSET_BIT_MOUSE_PROTOCOL_SGR) -> 1006
+            isDecsetInternalBitSet(DECSET_BIT_MOUSE_PROTOCOL_URXVT) -> 1015
+            isDecsetInternalBitSet(DECSET_BIT_MOUSE_PROTOCOL_UTF8) -> 1005
+            else -> 0
+        }
     internal var inPlaceNewlines = 0
 
     private var mArgIndex = 0
@@ -267,12 +300,11 @@ class TerminalEmulator(
     private fun isDecsetInternalBitSet(bit: Int): Boolean = (mCurrentDecSetFlags and bit) != 0
 
     private fun setDecsetinternalBit(internalBit: Int, set: Boolean) {
-        if (set) {
-            if (internalBit == DECSET_BIT_MOUSE_TRACKING_PRESS_RELEASE) {
-                setDecsetinternalBit(DECSET_BIT_MOUSE_TRACKING_BUTTON_EVENT, false)
-            } else if (internalBit == DECSET_BIT_MOUSE_TRACKING_BUTTON_EVENT) {
-                setDecsetinternalBit(DECSET_BIT_MOUSE_TRACKING_PRESS_RELEASE, false)
-            }
+        val mouseModes = DECSET_BIT_MOUSE_TRACKING_PRESS_RELEASE or
+            DECSET_BIT_MOUSE_TRACKING_BUTTON_EVENT or DECSET_BIT_MOUSE_TRACKING_ANY_EVENT or
+            DECSET_BIT_MOUSE_TRACKING_X10
+        if (set && internalBit and mouseModes != 0) {
+            mCurrentDecSetFlags = mCurrentDecSetFlags and mouseModes.inv()
         }
         if (set) {
             mCurrentDecSetFlags = mCurrentDecSetFlags or internalBit
@@ -658,6 +690,7 @@ class TerminalEmulator(
                     doDecSetOrReset(b == 'h'.code, mArgs[i])
             }
             'n'.code -> {
+                if (getArg0(0) == 6) reply("\u001b[?${cursorRow + 1};${cursorCol + 1}R")
                 finishSequence()
                 return
             }
@@ -741,7 +774,7 @@ class TerminalEmulator(
 
     private fun doCsiBiggerThan(b: Int) {
         when (b) {
-            'c'.code -> { /* Secondary device attributes - ignored for read-only */ }
+            'c'.code -> if (getArg0(0) == 0) reply("\u001b[>0;1;0c")
             'm'.code -> Timber.tag(LOG_TAG).e("(ignored) CSI > MODIFY RESOURCE: ${getArg0(-1)} to ${getArg1(-1)}")
             else -> parseArg(b)
         }
@@ -991,7 +1024,7 @@ class TerminalEmulator(
                 val numRepeat = getArg0(1)
                 for (i in 0 until numRepeat) emitCodePoint(mLastEmittedCodePoint)
             }
-            'c'.code -> { /* Primary device attributes - ignored for read-only */ }
+            'c'.code -> if (getArg0(0) == 0) reply("\u001b[?1;2c")
             'd'.code -> setCursorRow(minOf(maxOf(1, getArg0(1)), mRows) - 1)
             'e'.code -> setCursorPosition(cursorCol, cursorRow + getArg0(1))
             'g'.code -> {
@@ -1003,7 +1036,10 @@ class TerminalEmulator(
             'h'.code -> doSetMode(true)
             'l'.code -> doSetMode(false)
             'm'.code -> selectGraphicRendition()
-            'n'.code -> { /* Device Status Report - ignored for read-only */ }
+            'n'.code -> when (getArg0(0)) {
+                5 -> reply("\u001b[0n")
+                6 -> reply("\u001b[${cursorRow + 1};${cursorCol + 1}R")
+            }
             'r'.code -> {
                 mTopMargin = maxOf(0, minOf(getArg0(1) - 1, mRows - 2))
                 mBottomMargin = maxOf(mTopMargin + 2, minOf(getArg1(mRows), mRows))

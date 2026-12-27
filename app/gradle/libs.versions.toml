@@ -24,6 +24,7 @@ okhttp = { module = "com.squareup.okhttp3:okhttp", version.ref = "okhttp" }
 okhttp-dnsoverhttps = { module = "com.squareup.okhttp3:okhttp-dnsoverhttps", version.ref = "okhttp" }
 okhttp-logging = { module = "com.squareup.okhttp3:logging-interceptor", version.ref = "okhttp" }
 timber = { module = "com.jakewharton.timber:timber", version = "5.0.1" }
+junit = { module = "junit:junit", version = "4.13.2" }
 xz = { module = "org.tukaani:xz", version = "1.12" }
 wire-runtime = { module = "com.squareup.wire:wire-runtime", version.ref = "wire" }
 

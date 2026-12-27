@@ -115,6 +115,29 @@ Please read the [Boot Scripts](#boot-scripts) section to understand the differen
 
 If your module includes an `action.sh` script, the Magisk app will display an **Action** button on the module's card in the Modules tab. Tapping it executes `action.sh` in the app's built-in console with BusyBox standalone mode enabled (`BOOTMODE=true`).
 
+The action console provides a PTY with `TERM=xterm-256color` and accepts keyboard input on stdin. The soft keyboard starts hidden; users can open it with the keyboard button in the toolbar. A key bar provides Ctrl, Alt, Esc, Tab, arrow keys, and Enter. Ctrl and Alt apply to the next key. The toolbar also supports pasting, including bracketed paste when requested by the program.
+
+Programs can enable xterm mouse tracking to receive taps, drags, and mouse wheel events on stdin. Without mouse tracking, dragging scrolls the output. A physical keyboard's Shift key also allows scrolling while mouse tracking is enabled. Terminal size follows the viewport, including keyboard and orientation changes, and the foreground process receives `SIGWINCH`.
+
+The app exports these variables to `action.sh` and its child processes:
+
+| Variable | Value | Meaning |
+| --- | --- | --- |
+| `MAGISK_ACTION_VERSION` | `1` | Action interface version, separate from the Magisk app and daemon versions. |
+| `MAGISK_ACTION_CAPABILITIES` | `keyboard mouse paste resize` | Space-separated capabilities: keyboard and IME input, xterm mouse reports, clipboard paste, and terminal resizing with `SIGWINCH`. |
+
+These variables are specific to the action console. Older apps and other action runners may leave them unset; treat that as an unknown interface. Ignore capability names your script does not know. For example, an action that requires keyboard input can check for it before entering an interactive screen:
+
+```sh
+case " ${MAGISK_ACTION_CAPABILITIES-} " in
+  *" keyboard "*) ;;
+  *)
+    echo "This action requires a Magisk action console with keyboard input."
+    exit 1
+    ;;
+esac
+```
+
 In all scripts of your module, please use `MODDIR=${0%/*}` to get your module's base directory path; do **NOT** hardcode your module path in scripts.
 If Zygisk is enabled, the environment variable `ZYGISK_ENABLED` will be set to `1`.
 

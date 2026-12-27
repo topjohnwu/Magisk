@@ -48,9 +48,16 @@ fun String.shellQuoted() = "'" + replace("'", "'\\''") + "'"
  * emulator on the main thread, after the terminal has been sized to its viewport.
  * Returns true if the command exits with code 0.
  */
-fun runSuCommand(emulator: TerminalEmulator, columns: Int, rows: Int, command: String): Boolean {
+fun runSuCommand(
+    emulator: TerminalEmulator,
+    columns: Int,
+    rows: Int,
+    command: String,
+    input: TerminalInput? = null,
+): Boolean {
     // busybox script always exits with 0, so have the command write its exit code to a file
     val exitFile = File.createTempFile("exit", null, AppContext.cacheDir)
+    val ttyFile = if (input != null) File.createTempFile("tty", null, AppContext.cacheDir) else null
     return try {
         ShellInit.newBuilder().build().use { shell ->
             if (!shell.isRoot) {
@@ -62,14 +69,38 @@ fun runSuCommand(emulator: TerminalEmulator, columns: Int, rows: Int, command: S
                 // busybox script starts $SHELL (/system/bin/sh), so re-exec into BusyBox ash.
                 // ASH_STANDALONE, MAGISKTMP, BOOTMODE, PATH, and --mount-master are already
                 // inherited from ShellInit.
-                val shellCmd = "stty cols $columns rows $rows 2>/dev/null; " +
+                val ttyCommand = ttyFile?.let { "{ tty; echo \$\$; } > ${it.path.shellQuoted()}; " }.orEmpty()
+                val shellCmd = ttyCommand + "stty cols $columns rows $rows 2>/dev/null; " +
                     "($command); echo \$? > ${exitFile.path.shellQuoted()}"
                 val wrappedCmd = "exec ${bb.shellQuoted()} sh -c ${shellCmd.shellQuoted()}"
                 val cmd = "exec 2>&1; export TERM=xterm-256color; " +
-                    "exec ${bb.shellQuoted()} script -q -c ${wrappedCmd.shellQuoted()} /dev/null </dev/null\n"
+                    "exec ${bb.shellQuoted()} script -q -c ${wrappedCmd.shellQuoted()} /dev/null" +
+                    (if (input == null) " </dev/null" else "") + "\n"
 
                 stdin.write(cmd.toByteArray(Charsets.UTF_8))
                 stdin.flush()
+                if (input != null && ttyFile != null) {
+                    input.attach(stdin, ttyFile, bb) {
+                        try {
+                            // script creates a new session. Closing libsu's streams alone can
+                            // block on the reader and leave the action running in that session.
+                            var pty: TerminalPty? = null
+                            repeat(500) {
+                                if (pty == null && ttyFile.exists()) {
+                                    pty = TerminalPty.read(ttyFile)
+                                    if (pty == null) Thread.sleep(10)
+                                }
+                            }
+                            pty?.let { session ->
+                                ShellInit.newBuilder().build().use { control ->
+                                    control.newJob().add("kill -HUP -${session.pid}").exec()
+                                }
+                            }
+                        } finally {
+                            shell.close()
+                        }
+                    }
+                }
 
                 val buffer = ByteArray(4096)
                 while (true) {
@@ -85,6 +116,8 @@ fun runSuCommand(emulator: TerminalEmulator, columns: Int, rows: Int, command: S
         emulator.appendLineOnMain("! Error: ${e.message}")
         false
     } finally {
+        input?.detach()
+        ttyFile?.delete()
         exitFile.delete()
     }
 }
