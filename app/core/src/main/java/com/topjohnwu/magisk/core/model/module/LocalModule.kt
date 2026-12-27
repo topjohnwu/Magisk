@@ -32,7 +32,8 @@ data class LocalModule(
     val zygiskFolder = base.getChildFile("zygisk")
 
     val updated get() = updateFile.exists()
-    val isRiru = (id == "riru-core") || base.getChildFile("riru").exists()
+    // Must be a getter: id is only populated in init below, after property initializers run
+    val isRiru get() = (id == "riru-core") || base.getChildFile("riru").exists()
     val isZygisk = zygiskFolder.exists()
     val zygiskUnloaded = zygiskFolder.getChildFile("unloaded").exists()
     val hasAction = base.getChildFile("action.sh").exists()
