@@ -9,7 +9,9 @@ use std::sync::LazyLock;
 
 mod cli;
 mod persist;
-mod proto;
+mod proto {
+    include!(concat!(env!("OUT_DIR"), "/mod.rs"));
+}
 
 static SYS_PROP: LazyLock<SysProp> = LazyLock::new(|| unsafe { get_sys_prop() });
 

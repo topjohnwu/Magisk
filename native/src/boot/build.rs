@@ -12,10 +12,11 @@ fn main() {
 
     gen_cxx_binding("boot-rs");
 
+    let out_dir = std::env::var("OUT_DIR").unwrap();
     let cb = ConfigBuilder::new(
         &["proto/update_metadata.proto"],
         None,
-        Some(&"proto"),
+        Some(&out_dir.as_str()),
         &["."],
     )
     .unwrap();

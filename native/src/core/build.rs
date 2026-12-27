@@ -12,10 +12,11 @@ fn main() {
 
     gen_cxx_binding("core-rs");
 
+    let out_dir = std::env::var("OUT_DIR").unwrap();
     let cb = ConfigBuilder::new(
         &["resetprop/proto/persistent_properties.proto"],
         None,
-        Some(&"resetprop/proto"),
+        Some(&out_dir.as_str()),
         &["."],
     )
     .unwrap();
