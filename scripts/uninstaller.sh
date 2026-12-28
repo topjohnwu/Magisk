@@ -80,9 +80,18 @@ esac
 [ "$BOOTNAND" ] && BOOTIMAGE=$BOOTNAND
 
 # Detect boot image state
+# The ramdisk may live in a vendor_boot v4 fragment instead of the top level
+unset RAMDISK
+for path in ramdisk.cpio vendor_ramdisk/init_boot.cpio vendor_ramdisk/ramdisk.cpio; do
+  if [ -e $path ]; then
+    RAMDISK=$path
+    break
+  fi
+done
+
 ui_print "- Checking ramdisk status"
-if [ -e ramdisk.cpio ]; then
-  ./magiskboot cpio ramdisk.cpio test
+if [ -n "$RAMDISK" ]; then
+  ./magiskboot cpio $RAMDISK test
   STATUS=$?
 else
   # Stock A only system-as-root
@@ -95,7 +104,7 @@ case $((STATUS & 3)) in
   1 )  # Magisk patched
     ui_print "- Magisk patched image detected"
     # Find SHA1 of stock boot image
-    ./magiskboot cpio ramdisk.cpio "extract .backup/.magisk config.orig"
+    ./magiskboot cpio $RAMDISK "extract .backup/.magisk config.orig"
     if [ -f config.orig ]; then
       chmod 0644 config.orig
       SHA1=$(grep_prop SHA1 config.orig)
@@ -115,8 +124,8 @@ case $((STATUS & 3)) in
     else
       ui_print "! Boot image backup unavailable"
       ui_print "- Restoring ramdisk with internal backup"
-      ./magiskboot cpio ramdisk.cpio restore
-      if ! ./magiskboot cpio ramdisk.cpio "exists init"; then
+      ./magiskboot cpio $RAMDISK restore
+      if [ $RAMDISK = ramdisk.cpio ] && ! ./magiskboot cpio $RAMDISK "exists init"; then
         # A only system-as-root
         rm -f ramdisk.cpio
       fi
