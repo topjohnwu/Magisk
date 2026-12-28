@@ -4,7 +4,7 @@
     <string name="modules">Modul</string>
     <string name="superuser">Superuser</string>
     <string name="logs">Log</string>
-    <string name="settings">Setelan</string>
+    <string name="settings">Pengaturan</string>
     <string name="install">Pasang</string>
     <string name="section_home">Beranda</string>
     <string name="section_theme">Tema</string>
@@ -45,8 +45,17 @@
     <string name="install_inactive_slot">Pasang ke slot tidak aktif (Setelah OTA)</string>
     <string name="install_inactive_slot_msg">Perangkat Anda akan DIPAKSA untuk boot ke slot tidak aktif saat ini setelah dimulai ulang!\nGunakan opsi ini hanya setelah OTA selesai.\nLanjutkan?</string>
     <string name="setup_title">Penyiapan tambahan</string>
+    <string name="patch_image">Tambal firmware / image</string>
+    <string name="patch_image_msg">Format berkas dan hasil output yang didukung:\n• <b>Image boot / recovery (.img)</b>: menambal boot, init_boot, atau recovery dan menghasilkan .img hasil tambalan\n• <b>OTA / paket pabrik (.zip, payload.bin)</b>: mengekstrak image target dan menghasilkan .img hasil tambalan\n• <b>Firmware Odin (.tar)</b>: menambal image di dalamnya dan menghasilkan .tar hasil tambalan\n• <b>Image recovery Googlebook (.bin, .zip)</b>: menghasilkan .bin hasil tambalan atau memasang ke flashdisk USB</string>
+    <string name="select_from_storage">Pilih dari penyimpanan</string>
     <string name="download_dialog_title">Masukkan URL image</string>
     <string name="download_dialog_msg">Image OTA lengkap atau image pabrik</string>
+    <string name="download_googlebook_recovery_image">Unduh image recovery Googlebook terbaru</string>
+    <string name="download_pixel_factory_image">Unduh image pabrik Pixel terbaru</string>
+    <string name="output_destination">Tujuan output</string>
+    <string name="save_to_file">Simpan ke berkas</string>
+    <string name="no_usb_drive_found">Flashdisk USB tidak terdeteksi. Masukkan flashdisk USB.</string>
+    <string name="usb_overwrite_warning">Semua data pada flashdisk USB yang dipilih akan dihapus secara permanen.</string>
     <string name="reboot_delay_toast">Memulai ulang dalam 5 detik…</string>
     <string name="flash_screen_title">Pemasangan</string>
 
@@ -56,6 +65,7 @@
     <string name="grant">Izinkan</string>
     <string name="superuser_grant">Izinkan superuser</string>
     <string name="su_allow_toast">%1$s diberi hak akses superuser</string>
+    <string name="su_legacy_cmd">Peringatan: Baris perintah yang tidak didukung terdeteksi</string>
     <string name="su_deny_toast">%1$s ditolak hak akses superuser</string>
     <string name="su_snack_grant">Hak akses superuser %1$s diberikan</string>
     <string name="su_snack_deny">Hak akses superuser %1$s ditolak</string>
@@ -79,6 +89,7 @@
     <string name="menuSaveLog">Simpan log</string>
     <string name="menuClearLog">Bersihkan log</string>
     <string name="logs_cleared">Log berhasil dibersihkan</string>
+    <string name="log_save_failed">Gagal menyimpan log</string>
     <string name="enabled">Aktif</string>
     <string name="disabled">Nonaktif</string>
     <string name="pid">PID: %1$d</string>
@@ -97,7 +108,7 @@
     <string name="sort_by_package_name">Nama paket</string>
     <string name="sort_by_install_time">Waktu pemasangan</string>
     <string name="sort_by_update_time">Waktu pembaruan</string>
-    <string name="sort_reverse">Terbalik</string>
+    <string name="sort_reverse">Urutan terbalik</string>
     <string name="menu_sort">Urutkan</string>
     <string name="hide_search">Telusuri</string>
 
@@ -125,12 +136,12 @@
     <string name="settings_dark_mode_title">Mode tema</string>
     <string name="settings_dark_mode_message">Pilih mode tema yang paling sesuai dengan gaya Anda!</string>
     <string name="settings_dark_mode_light">Selalu terang</string>
-    <string name="settings_dark_mode_system">Sistem</string>
+    <string name="settings_dark_mode_system">Ikuti sistem</string>
     <string name="settings_dark_mode_dark">Selalu gelap</string>
     <string name="settings_download_path_title">Lokasi unduhan</string>
     <string name="settings_download_path_message">Berkas akan disimpan ke %1$s</string>
     <string name="language">Bahasa</string>
-    <string name="system_default">(Sistem)</string>
+    <string name="system_default">(Ikuti sistem)</string>
     <string name="settings_check_update_title">Periksa pembaruan</string>
     <string name="settings_check_update_summary">Memeriksa pembaruan secara berkala di latar belakang</string>
     <string name="settings_update_channel_title">Saluran pembaruan</string>
@@ -148,21 +159,21 @@
     <string name="settings_hosts_summary">Dukungan hosts systemless untuk aplikasi pemblokir iklan</string>
     <string name="settings_hosts_toast">Menambahkan modul hosts systemless</string>
     <string name="superuser_notification">Notifikasi superuser</string>
-    <string name="settings_su_auth_title">Otentikasi pengguna</string>
-    <string name="settings_su_auth_summary">Minta otentikasi pengguna selama permintaan superuser</string>
-    <string name="settings_su_auth_insecure">Tidak ada metode otentikasi yang dikonfigurasi pada perangkat</string>
+    <string name="settings_su_auth_title">Autentikasi pengguna</string>
+    <string name="settings_su_auth_summary">Minta autentikasi pengguna selama permintaan superuser</string>
+    <string name="settings_su_auth_insecure">Tidak ada metode autentikasi yang dikonfigurasi pada perangkat</string>
     <string name="settings_su_restrict_title">Batasi kemampuan root</string>
     <string name="settings_su_restrict_summary">Secara bawaan akan membatasi aplikasi superuser baru. Peringatan: dapat menyebabkan sebagian besar aplikasi tidak berfungsi. Jangan aktifkan kecuali Anda memahami risikonya.</string>
     <string name="settings_customization">Personalisasi</string>
     <string name="settings_color_mode">Mode warna</string>
-    <string name="color_mode_system">Sistem</string>
+    <string name="color_mode_system">Ikuti sistem</string>
     <string name="color_mode_light">Terang</string>
     <string name="color_mode_dark">Gelap</string>
-    <string name="color_mode_monet_system">Monet (Sistem)</string>
+    <string name="color_mode_monet_system">Monet (Ikuti sistem)</string>
     <string name="color_mode_monet_light">Monet (Terang)</string>
     <string name="color_mode_monet_dark">Monet (Gelap)</string>
     <string name="settings_doh_title">DNS melalui HTTPS</string>
-    <string name="settings_doh_description">Solusi mengatasi masalah DNS di beberapa negara</string>
+    <string name="settings_doh_description">Solusi mengatasi masalah DNS di beberapa wilayah</string>
     <string name="settings_random_name_title">Acak nama output</string>
     <string name="settings_random_name_description">Acak nama berkas output dari image yang ditambal dan berkas tar untuk mencegah deteksi</string>
     <string name="multiuser_mode">Mode multi pengguna</string>
@@ -189,7 +200,7 @@
     <string name="download_file_error">Kesalahan saat mengunduh berkas</string>
     <string name="magisk_update_title">Pembaruan Magisk tersedia!</string>
     <string name="updated_title">Magisk diperbarui</string>
-    <string name="updated_text">Ketuk untuk buka aplikasi</string>
+    <string name="updated_text">Ketuk untuk membuka aplikasi</string>
     <string name="su_notification_granted_title">Superuser diberikan</string>
     <string name="su_notification_denied_title">Superuser ditolak</string>
 
@@ -227,5 +238,7 @@
     <string name="install_unknown_denied">Izinkan \"Instal aplikasi tidak dikenal\" untuk mengaktifkan fungsi ini</string>
     <string name="app_not_found">Tidak ditemukan aplikasi untuk menangani tindakan ini</string>
     <string name="reboot_apply_change">Mulai ulang untuk menerapkan perubahan</string>
-</resources>
+    <string name="running_exit_title">Eksekusi sedang berjalan</string>
+    <string name="running_exit_msg">Apakah Anda yakin ingin keluar? Operasi yang sedang berjalan mungkin tidak selesai.</string>
 
+</resources>
