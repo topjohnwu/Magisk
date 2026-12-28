@@ -87,6 +87,7 @@ import com.topjohnwu.magisk.ui.component.MarkdownText
 import com.topjohnwu.magisk.ui.component.SettingsArrow
 import com.topjohnwu.magisk.ui.component.SettingsSwitch
 import com.topjohnwu.magisk.ui.component.rememberConfirmDialog
+import com.topjohnwu.magisk.ui.component.rememberExternalStoragePermissionLauncher
 import com.topjohnwu.magisk.ui.component.verticalScrollbar
 import com.topjohnwu.magisk.core.R as CoreR
 
@@ -100,6 +101,16 @@ fun InstallDialog(
 ) {
     val installUiState by installVm.uiState.collectAsStateWithLifecycle()
     var showPatchDialog by rememberSaveable { mutableStateOf(false) }
+
+    // On Android 10 and below, writing the patched image to Download needs the
+    // storage permission; ask for it before patching instead of failing at the end
+    var pendingPatch by remember { mutableStateOf<Pair<Uri, String?>?>(null) }
+    val requestStoragePermission = rememberExternalStoragePermissionLauncher {
+        pendingPatch?.let { (uri, usbDevice) ->
+            pendingPatch = null
+            installVm.onPatchSelected(uri, usbDevice)
+        }
+    }
 
     val secondSlotDialog = rememberConfirmDialog()
     val secondSlotTitle = stringResource(android.R.string.dialog_alert_title)
@@ -129,7 +140,13 @@ fun InstallDialog(
             onDismiss = { showPatchDialog = false },
             onConfirm = { uri, usbDevice ->
                 showPatchDialog = false
-                installVm.onPatchSelected(uri, usbDevice)
+                if (usbDevice != null) {
+                    // USB output does not write to shared storage
+                    installVm.onPatchSelected(uri, usbDevice)
+                } else {
+                    pendingPatch = uri to usbDevice
+                    requestStoragePermission()
+                }
             }
         )
     }
