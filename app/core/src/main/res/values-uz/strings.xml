@@ -1,0 +1,244 @@
+<resources>
+
+    <!--Bo'limlar-->
+    <string name="modules">Modullar</string>
+    <string name="superuser">Superfoydalanuvchi</string>
+    <string name="logs">Jurnallar</string>
+    <string name="settings">Sozlamalar</string>
+    <string name="install">O\'rnatish</string>
+    <string name="section_home">Bosh sahifa</string>
+    <string name="section_theme">Mavzular</string>
+    <string name="denylist">Rad etish ro\'yxati</string>
+
+    <!--Bosh sahifa-->
+    <string name="no_connection">Aloqa mavjud emas</string>
+    <string name="app_changelog">O\'zgarishlar jurnali</string>
+    <string name="loading">Yuklanmoqda…</string>
+    <string name="update">Yangilash</string>
+    <string name="not_available">Mavjud emas</string>
+    <string name="not_installed">O\'rnatilmagan</string>
+    <string name="hide">Yashirish</string>
+    <string name="home_package">Paket</string>
+    <string name="home_app_title">Ilova</string>
+    <string name="reinstall">Qayta o\'rnatish</string>
+    <string name="home_notice_content">Magisk\'ni FAQAT rasmiy GitHub sahifasidan yuklab oling. Noma\'lum manbalardagi fayllar zararli bo\'lishi mumkin!</string>
+    <string name="home_support_title">Bizni qo\'llab-quvvatlash</string>
+    <string name="home_follow_title">Bizga obuna bo\'lish</string>
+    <string name="home_item_source">Manba</string>
+    <string name="home_support_content">Magisk bepul va ochiq kodli bo\'lgan va shunday bo\'lib qoladi. Biroq, xayriya qilib, bizni qo\'llab-quvvatlashingiz mumkin.</string>
+    <string name="home_installed_version">O\'rnatilgan</string>
+    <string name="home_latest_version">Eng so\'nggi</string>
+    <string name="invalid_update_channel">Noto\'g\'ri yangilash kanali</string>
+    <string name="uninstall_magisk_title">Magisk\'ni o\'chirish</string>
+    <string name="uninstall_magisk_msg">Barcha modullar o\'chiriladi/o\'chirib tashlanadi!\nRoot huquqlari o\'chiriladi!\nMagisk yordamida shifrlanmagan barcha ichki xotira qayta shifrlanadi!</string>
+
+    <!--O'rnatish-->
+    <string name="keep_force_encryption">Majburiy shifrlashni saqlab qolish</string>
+    <string name="keep_dm_verity">AVB 2.0/dm-verity\'ni saqlab qolish</string>
+    <string name="recovery_mode">Recovery rejimi</string>
+    <string name="install_options_title">Parametrlar</string>
+    <string name="install_method_title">Usul</string>
+    <string name="install_next">Keyingi</string>
+    <string name="install_start">Boshladik</string>
+    <string name="manager_download_install">Yuklab olish va o\'rnatish uchun bosing</string>
+    <string name="direct_install">To\'g\'ridan-to\'g\'ri o\'rnatish (Tavsiya etiladi)</string>
+    <string name="install_inactive_slot">Nofaol slotga o\'rnatish (OTA\'dan keyin)</string>
+    <string name="install_inactive_slot_msg">Qayta yuklangandan so\'ng, qurilmangiz joriy nofaol slotga yuklanishga MAJBUR qilinadi!\nUshbu parametrni faqat OTA tugagandan keyin ishlating.\nDavom etasizmi?</string>
+    <string name="setup_title">Qo\'shimcha sozlash</string>
+    <string name="patch_image">Proshivka / rasmni patch qilish</string>
+    <string name="patch_image_msg">Qo\'llab-quvvatlanadigan fayl formatlari va natijalar:\n• <b>Boot / recovery image (.img)</b>: boot, init_boot yoki recovery\'ni patch qiladi va patch qilingan .img faylini chiqaradi\n• <b>OTA / factory package (.zip, payload.bin)</b>: maqsadli rasmni ajratib oladi va patch qilingan .img faylini chiqaradi\n• <b>Odin firmware (.tar)</b>: ichidagi rasmni patch qiladi va patch qilingan .tar faylini chiqaradi\n• <b>Googlebook recovery image (.bin, .zip)</b>: patch qilingan .bin faylini chiqaradi yoki USB fleshkaga yozadi</string>
+    <string name="select_from_storage">Xotiradan tanlash</string>
+    <string name="download_dialog_title">Rasm URL manzilini kiriting</string>
+    <string name="download_dialog_msg">To\'liq OTA rasm yoki factory rasm</string>
+    <string name="download_googlebook_recovery_image">Eng so\'nggi Googlebook recovery rasmni yuklab olish</string>
+    <string name="download_pixel_factory_image">Eng so\'nggi Pixel factory rasmni yuklab olish</string>
+    <string name="output_destination">Chiqish manzili</string>
+    <string name="save_to_file">Faylga saqlash</string>
+    <string name="no_usb_drive_found">USB fleshka aniqlanmadi. USB fleshka kiriting.</string>
+    <string name="usb_overwrite_warning">Tanlangan USB fleshkadagi barcha ma\'lumotlar butunlay o\'chiriladi.</string>
+    <string name="reboot_delay_toast">5 soniyadan so\'ng qayta yuklanadi…</string>
+    <string name="flash_screen_title">O\'rnatish</string>
+
+    <!--Superfoydalanuvchi-->
+    <string name="deny">Rad etish</string>
+    <string name="restrict">Cheklash</string>
+    <string name="grant">Ruxsat berish</string>
+    <string name="superuser_grant">Superfoydalanuvchi ruxsatini berish</string>
+    <string name="su_allow_toast">%1$s\'ga Superfoydalanuvchi huquqlari berildi</string>
+    <string name="su_legacy_cmd">Ogohlantirish: Qo\'llab-quvvatlanmaydigan buyruqlar satri aniqlandi</string>
+    <string name="su_deny_toast">%1$s\'ga Superfoydalanuvchi huquqlari rad etildi</string>
+    <string name="su_snack_grant">%1$s\'ning Superfoydalanuvchi huquqlari berildi</string>
+    <string name="su_snack_deny">%1$s\'ning Superfoydalanuvchi huquqlari rad etildi</string>
+    <string name="su_snack_notif_on">%1$s\'ning bildirishnomalari yoqilgan</string>
+    <string name="su_snack_notif_off">%1$s\'ning bildirishnomalari o\'chirilgan</string>
+    <string name="su_snack_log_on">%1$s\'ning jurnali yoqilgan</string>
+    <string name="su_snack_log_off">%1$s\'ning jurnali o\'chirilgan</string>
+    <string name="su_revoke_title">Bekor qilasizmi?</string>
+    <string name="su_revoke_msg">%1$s\'ning Superfoydalanuvchi huquqlarini bekor qilishni tasdiqlang</string>
+    <string name="toast">Xabar</string>
+    <string name="notification">Bildirishnoma</string>
+    <string name="none">Yo\'q</string>
+    <string name="back">Orqaga</string>
+    <string name="superuser_toggle_notification">Bildirishnomalar</string>
+    <string name="superuser_toggle_revoke">Bekor qilish</string>
+    <string name="superuser_policy_none">Hali hech qanday ilova Superfoydalanuvchi ruxsatini so\'ramadi.</string>
+
+    <!--Jurnallar-->
+    <string name="log_data_none">Jurnallar bo\'sh. Root ilovalaridan ko\'proq foydalanib ko\'ring.</string>
+    <string name="log_data_magisk_none">Magisk jurnallari bo\'sh, bu g\'alati.</string>
+    <string name="menuSaveLog">Jurnalni saqlash</string>
+    <string name="menuClearLog">Jurnalni tozalash</string>
+    <string name="logs_cleared">Jurnal muvaffaqiyatli tozalandi</string>
+    <string name="log_save_failed">Jurnalni saqlab bo\'lmadi</string>
+    <string name="pid">PID: %1$d</string>
+    <string name="target_uid">Maqsadli UID: %1$d</string>
+    <string name="target_pid">Maqsadli PID: %s</string>
+    <string name="selinux_context">SELinux konteksti: %s</string>
+    <string name="supp_group">Qo\'shimcha guruh: %s</string>
+    <string name="granted">Ruxsat berildi</string>
+    <string name="denied">Rad etildi</string>
+
+    <!--MagiskHide-->
+    <string name="show_system_app">Tizim ilovalarini ko\'rsatish</string>
+    <string name="show_os_app">Asosiy ilovalarni ko\'rsatish</string>
+    <string name="hide_filter_hint">Nom bo\'yicha filtrlash</string>
+    <string name="sort_by_name">Nom bo\'yicha saralash</string>
+    <string name="sort_by_package_name">Paket nomi bo\'yicha saralash</string>
+    <string name="sort_by_install_time">O\'rnatish vaqti bo\'yicha saralash</string>
+    <string name="sort_by_update_time">Yangilash vaqti bo\'yicha saralash</string>
+    <string name="sort_reverse">Teskari tartib</string>
+    <string name="menu_sort">Saralash</string>
+    <string name="hide_search">Qidirish</string>
+
+    <!--Modul-->
+    <string name="no_info_provided">(Ma\'lumot berilmagan)</string>
+    <string name="reboot_userspace">Dasturiy qayta yuklash</string>
+    <string name="reboot_recovery">Recovery\'ga qayta yuklash</string>
+    <string name="reboot_bootloader">Bootloader\'ga qayta yuklash</string>
+    <string name="reboot_download">Download\'ga qayta yuklash</string>
+    <string name="reboot_edl">EDL\'ga qayta yuklash</string>
+    <string name="reboot_safe_mode">Xavfsiz rejim</string>
+    <string name="module_version_author">%2$s tomonidan %1$s</string>
+    <string name="module_state_remove">O\'chirish</string>
+    <string name="module_action">Amal</string>
+    <string name="module_state_restore">Tiklash</string>
+    <string name="module_action_install_external">Xotiradan o\'rnatish</string>
+    <string name="update_available">Yangilanish mavjud</string>
+    <string name="suspend_text_zygisk">%1$s yoqilmagani uchun modul to\'xtatildi</string>
+    <string name="zygisk_module_unloaded">Zygisk mos kelmasligi sababli yuklanmadi</string>
+    <string name="module_empty">Hech qanday modul o\'rnatilmagan</string>
+    <string name="confirm_install">%1$s moduli o\'rnatilsinmi?</string>
+    <string name="confirm_install_title">O\'rnatishni tasdiqlash</string>
+
+    <!--Sozlamalar-->
+    <string name="settings_dark_mode_title">Mavzu rejimi</string>
+    <string name="settings_dark_mode_message">Uslubingizga eng mos keladigan rejimni tanlang!</string>
+    <string name="settings_dark_mode_light">Doim yorug\'</string>
+    <string name="settings_dark_mode_system">Tizimga rioya qilish</string>
+    <string name="settings_dark_mode_dark">Doim qorong\'i</string>
+    <string name="settings_download_path_title">Yuklab olish yo\'li</string>
+    <string name="settings_download_path_message">Fayllar %1$s\'ga saqlanadi</string>
+    <string name="language">Til</string>
+    <string name="system_default">(Tizim standarti)</string>
+    <string name="settings_check_update_title">Yangilanishlarni tekshirish</string>
+    <string name="settings_check_update_summary">Yangilanishlarni fonda davriy tekshirish</string>
+    <string name="settings_update_channel_title">Yangilanish kanali</string>
+    <string name="settings_update_stable">Barqaror</string>
+    <string name="settings_update_beta">Beta</string>
+    <string name="settings_update_debug">Debug</string>
+    <string name="settings_update_custom">Maxsus</string>
+    <string name="settings_update_custom_msg">Maxsus kanal URL manzilini kiriting</string>
+    <string name="settings_zygisk_summary">Magisk\'ning bir qismini Zygote demonida ishga tushirish</string>
+    <string name="settings_denylist_title">Rad etish ro\'yxatini majburiy qo\'llash</string>
+    <string name="settings_denylist_summary">Rad etish ro\'yxatidagi jarayonlarning barcha Magisk o\'zgarishlari qaytariladi</string>
+    <string name="settings_denylist_config_title">Rad etish ro\'yxatini sozlash</string>
+    <string name="settings_denylist_config_summary">Rad etish ro\'yxatiga kiritiladigan jarayonlarni tanlang</string>
+    <string name="settings_hosts_title">Systemless hosts</string>
+    <string name="settings_hosts_summary">Reklamalarni bloklash ilovalari uchun Systemless hosts qo\'llab-quvvatlashi</string>
+    <string name="settings_hosts_toast">Systemless hosts moduli qo\'shildi</string>
+    <string name="superuser_notification">Superfoydalanuvchi bildirishnomasi</string>
+    <string name="settings_su_auth_title">Foydalanuvchini tasdiqlash</string>
+    <string name="settings_su_auth_summary">Superfoydalanuvchi so\'rovlari paytida foydalanuvchini tasdiqlashni so\'rash</string>
+    <string name="settings_su_auth_insecure">Qurilmada hech qanday tasdiqlash usuli sozlanmagan</string>
+    <string name="settings_su_restrict_title">Root imkoniyatlarini cheklash</string>
+    <string name="settings_su_restrict_summary">Yangi Superfoydalanuvchi ilovalarini standart bo\'yicha cheklaydi. Ogohlantirish: bu ko\'pchilik ilovalarni buzadi. Nima qilayotganingizni bilmasangiz, uni yoqmang.</string>
+    <string name="settings_customization">Moslashtirish</string>
+    <string name="settings_color_mode">Rang rejimi</string>
+    <string name="color_mode_system">Tizim</string>
+    <string name="color_mode_light">Yorug\'</string>
+    <string name="color_mode_dark">Qorong\'i</string>
+    <string name="color_mode_monet_system">Monet (Tizim)</string>
+    <string name="color_mode_monet_light">Monet (Yorug\')</string>
+    <string name="color_mode_monet_dark">Monet (Qorong\')</string>
+    <string name="settings_doh_title">HTTPS orqali DNS</string>
+    <string name="settings_doh_description">Ba\'zi davlatlarda DNS zaharlanishini chetlab o\'tish usuli</string>
+    <string name="settings_random_name_title">Chiqish nomini tasodifiy qilish</string>
+    <string name="settings_random_name_description">Aniqlanishini oldini olish uchun patch qilingan rasmlar va tar fayllarning chiqish fayl nomini tasodifiy qilish</string>
+    <string name="multiuser_mode">Ko\'p foydalanuvchi rejimi</string>
+    <string name="settings_owner_only">Faqat qurilma egasi</string>
+    <string name="settings_owner_manage">Qurilma egasi boshqaradigan</string>
+    <string name="settings_user_independent">Foydalanuvchidan mustaqil</string>
+    <string name="owner_only_summary">Faqat egada root huquqi bor</string>
+    <string name="owner_manage_summary">Faqat egagina root huquqini boshqarishi va so\'rov xabarlarini qabul qilishi mumkin</string>
+    <string name="user_independent_summary">Har bir foydalanuvchining o\'z alohida root qoidalari bor</string>
+    <string name="mount_namespace_mode">Mount namespace rejimi</string>
+    <string name="settings_ns_global">Global namespace</string>
+    <string name="settings_ns_requester">Namespace\'ni meros qilib olish</string>
+    <string name="settings_ns_isolate">Izolyatsiyalangan namespace</string>
+    <string name="global_summary">Barcha root sessiyalari global mount namespace\'dan foydalanadi</string>
+    <string name="requester_summary">Root sessiyalari o\'z so\'rovchisining namespace\'ini meros qilib oladi</string>
+    <string name="isolate_summary">Har bir root sessiyasining o\'z izolyatsiyalangan namespace\'i bo\'ladi</string>
+
+    <!--Bildirishnomalar-->
+    <string name="update_channel">Magisk yangilanishlari</string>
+    <string name="progress_channel">Jarayon bildirishnomalari</string>
+    <string name="updated_channel">Yangilash tugadi</string>
+    <string name="su_notification_channel">Superfoydalanuvchi bildirishnomalari</string>
+    <string name="download_complete">Yuklab olish tugadi</string>
+    <string name="download_file_error">Faylni yuklab olishda xatolik</string>
+    <string name="magisk_update_title">Magisk yangilanishi mavjud!</string>
+    <string name="updated_title">Magisk yangilandi</string>
+    <string name="updated_text">Ilovani ochish uchun bosing</string>
+    <string name="su_notification_granted_title">Superfoydalanuvchi ruxsati berildi</string>
+    <string name="su_notification_denied_title">Superfoydalanuvchi ruxsati rad etildi</string>
+
+    <!--Xabarlar va Dialoglar-->
+    <string name="yes">Ha</string>
+    <string name="no">Yo\'q</string>
+    <string name="enabled">Yoqilgan</string>
+    <string name="disabled">O\'chirilgan</string>
+    <string name="repo_install_title">%1$s %2$s(%3$d) o\'rnatish</string>
+    <string name="download">Yuklab olish</string>
+    <string name="reboot">Qayta yuklash</string>
+    <string name="close">Yopish</string>
+    <string name="release_notes">Nashr qaydlari</string>
+    <string name="flashing">O\'rnatilmoqda…</string>
+    <string name="done">Tayyor!</string>
+    <string name="done_action">%1$s amali bajarildi</string>
+    <string name="failure">Xatolik!</string>
+    <string name="open_link_failed_toast">Havolani ochish uchun ilova topilmadi</string>
+    <string name="complete_uninstall">To\'liq o\'chirish</string>
+    <string name="restore_img">Rasmlarni tiklash</string>
+    <string name="restore_img_msg">Tiklanmoqda…</string>
+    <string name="restore_done">Tiklash tugadi!</string>
+    <string name="restore_fail">Zavod zaxira nusxasi mavjud emas!</string>
+    <string name="setup_fail">Sozlash muvaffaqiyatsiz tugadi</string>
+    <string name="env_fix_title">Qo\'shimcha sozlash talab qilinadi</string>
+    <string name="env_fix_msg">Magisk to\'g\'ri ishlashi uchun qurilmangiz qo\'shimcha sozlashni talab qiladi. Davom etib, qayta yuklamoqchimisiz?</string>
+    <string name="env_full_fix_msg">Qurilmangiz to\'g\'ri ishlashi uchun Magisk\'ni qayta o\'rnatish kerak. Ilova ichida Magisk\'ni qayta o\'rnating, Recovery rejimi to\'g\'ri qurilma ma\'lumotlarini ola olmaydi.</string>
+    <string name="setup_msg">Muhit sozlanmoqda…</string>
+    <string name="unsupport_magisk_title">Qo\'llab-quvvatlanmaydigan Magisk versiyasi</string>
+    <string name="unsupport_magisk_msg">Ilovaning ushbu versiyasi %1$s\'dan pastroq Magisk versiyalarini qo\'llab-quvvatlamaydi.\n\nIlova Magisk o\'rnatilmagandek ishlaydi. Iltimos, Magisk\'ni imkon qadar tezroq yangilang.</string>
+    <string name="unsupport_general_title">G\'ayritabbiy holat</string>
+    <string name="unsupport_system_app_msg">Ushbu ilovani tizim ilovasi sifatida ishlatish qo\'llab-quvvatlanmaydi. Iltimos, ilovani foydalanuvchi ilovasiga qaytaring.</string>
+    <string name="unsupport_other_su_msg">Magisk\'dan bo\'lmagan "su" binary aniqlandi. Iltimos, raqobatdosh root yechimlarini olib tashlang va/yoki Magisk\'ni qayta o\'rnating.</string>
+    <string name="unsupport_external_storage_msg">Magisk tashqi xotiraga o\'rnatilgan. Iltimos, ilovani ichki xotiraga ko\'chiring.</string>
+    <string name="external_rw_permission_denied">Ushbu funksiyani yoqish uchun xotira ruxsatini bering</string>
+    <string name="post_notifications_denied">Ushbu funksiyani yoqish uchun bildirishnomalar ruxsatini bering</string>
+    <string name="install_unknown_denied">Ushbu funksiyani yoqish uchun "Noma\'lum ilovalarni o\'rnatish"ga ruxsat bering</string>
+    <string name="app_not_found">Ushbu amalni bajarish uchun ilova topilmadi</string>
+    <string name="reboot_apply_change">O\'zgarishlarni qo\'llash uchun qayta yuklang</string>
+    <string name="running_exit_title">Bajarilmoqda</string>
+    <string name="running_exit_msg">Chiqishni xohlaysizmi? Bajarilayotgan amal tugamasligi mumkin.</string>
+
+</resources>
