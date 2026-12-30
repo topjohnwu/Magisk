@@ -11,6 +11,7 @@
     <locale android:name="de" />
     <locale android:name="el" />
     <locale android:name="en" />
+    <locale android:name="uz"/>
     <locale android:name="es" />
     <locale android:name="et" />
     <locale android:name="fa" />
