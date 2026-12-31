@@ -726,11 +726,6 @@ fn collect_modules(zygisk_enabled: bool, open_zygisk: bool) -> Vec<ModuleInfo> {
         let is_zygisk = dir.contains_path(cstr!("zygisk"));
 
         if zygisk_enabled {
-            // Riru and its modules are not compatible with zygisk
-            if name == "riru-core" || dir.contains_path(cstr!("riru")) {
-                return Ok(());
-            }
-
             fn open_fd_safe(dir: &Directory, name: &Utf8CStr) -> i32 {
                 dir.open_as_file_at(name, OFlag::O_RDONLY | OFlag::O_CLOEXEC, 0)
                     .log()

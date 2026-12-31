@@ -6,6 +6,7 @@
  */
 
 #include <unistd.h>
+#include <sys/socket.h>
 #include <getopt.h>
 #include <fcntl.h>
 #include <pwd.h>
@@ -40,9 +41,9 @@ int quit_signals[] = { SIGALRM, SIGABRT, SIGHUP, SIGPIPE, SIGQUIT, SIGTERM, SIGI
 
     fprintf(stream,
     "MagiskSU\n\n"
-    "Usage: su [options] [-] [user [argument...]]\n\n"
+    "Usage: su [options] [--] [user [argument...]]\n\n"
     "Options:\n"
-    "  -c, --command COMMAND         Pass COMMAND to the invoked shell\n"
+    "  -s, --shell SHELL             Use SHELL instead of the default " DEFAULT_SHELL "\n"
     "  -i, --interactive             Force pseudo-terminal allocation when using -c\n"
     "  -g, --group GROUP             Specify the primary group\n"
     "  -G, --supp-group GROUP        Specify a supplementary group\n"
@@ -50,16 +51,16 @@ int quit_signals[] = { SIGALRM, SIGABRT, SIGHUP, SIGPIPE, SIGQUIT, SIGTERM, SIGI
     "                                as a primary group if the option -g is not specified\n"
     "  -Z, --context CONTEXT         Change SELinux context\n"
     "  -t, --target PID              PID to take mount namespace from\n"
+    "                                pid 0 means magisk global mount namespace\n"
     "  -d, --drop-cap                Drop all Linux capabilities\n"
-    "  -h, --help                    Display this help message and exit\n"
-    "  -, -l, --login                Pretend the shell to be a login shell\n"
     "  -m, -p,\n"
     "  --preserve-environment        Preserve the entire environment\n"
-    "  -s, --shell SHELL             Use SHELL instead of the default " DEFAULT_SHELL "\n"
     "  -v, --version                 Display version number and exit\n"
     "  -V                            Display version code and exit\n"
-    "  -mm, -M,\n"
-    "  --mount-master                Force run in the global mount namespace\n\n");
+    "  -h, --help                    Display this help message and exit\n\n"
+    "--: Force stop options parsing, and also stop when an unknown option is found\n"
+    "User: The user to switch to (default root), it can be name or uid\n"
+    "Argument: Pass it to the shell as is\n\n");
     exit(status);
 }
 
@@ -86,11 +87,19 @@ static void setup_sighandlers(void (*handler)(int)) {
     }
 }
 
+static volatile sig_atomic_t signal_fd = -1;
+
+static void forward_signal(int sig) {
+    int saved = errno;
+    unsigned char byte = sig;
+    send(signal_fd, &byte, 1, MSG_NOSIGNAL | MSG_DONTWAIT);
+    errno = saved;
+}
+
 int su_client_main(int argc, char *argv[]) {
+    opterr = 0;
     option long_opts[] = {
-            { "command",                required_argument,  nullptr, 'c' },
             { "help",                   no_argument,        nullptr, 'h' },
-            { "login",                  no_argument,        nullptr, 'l' },
             { "preserve-environment",   no_argument,        nullptr, 'p' },
             { "shell",                  required_argument,  nullptr, 's' },
             { "version",                no_argument,        nullptr, 'v' },
@@ -116,28 +125,15 @@ int su_client_main(int argc, char *argv[]) {
     }
 
     bool interactive = false;
+    string shell = DEFAULT_SHELL;
 
     int c;
-    while ((c = getopt_long(argc, argv, "c:hlimpds:VvuZ:Mt:g:G:", long_opts, nullptr)) != -1) {
+    while ((c = getopt_long(argc, argv, "+:himpds:VvZ:Mt:g:G:", long_opts, nullptr)) != -1) {
         switch (c) {
-            case 'c': {
-                string command;
-                for (int i = optind - 1; i < argc; ++i) {
-                    if (!command.empty())
-                        command += ' ';
-                    command += argv[i];
-                }
-                req.command = command;
-                optind = argc;
-                break;
-            }
             case 'h':
                 usage(EXIT_SUCCESS);
             case 'i':
                 interactive = true;
-                break;
-            case 'l':
-                req.login = true;
                 break;
             case 'm':
             case 'p':
@@ -147,7 +143,7 @@ int su_client_main(int argc, char *argv[]) {
                 req.drop_cap = true;
                 break;
             case 's':
-                req.shell = optarg;
+                shell = optarg;
                 break;
             case 'V':
                 printf("%d\n", MAGISK_VER_CODE);
@@ -176,38 +172,55 @@ int su_client_main(int argc, char *argv[]) {
                 break;
             case 'g':
             case 'G': {
-                vector<gid_t> gids;
                 if (int gid = parse_int(optarg); gid >= 0) {
-                    gids.insert(c == 'g' ? gids.begin() : gids.end(), gid);
+                    if (c == 'g' && !req.gids.empty()) {
+                        req.gids.push_back(req.gids[0]);
+                        req.gids[0] = gid;
+                    } else {
+                        req.gids.push_back(gid);
+                    }
                 } else {
                     fprintf(stderr, "Invalid GID: %s\n", optarg);
                     usage(EXIT_FAILURE);
                 }
-                ranges::copy(gids, std::back_inserter(req.gids));
                 break;
             }
-            default:
-                /* Bionic getopt_long doesn't terminate its error output by newline */
-                fprintf(stderr, "\n");
+            case ':':
+                fprintf(stderr, "option '%s' requires an argument\n", argv[optind - 1]);
                 usage(2);
+            case '?':
+                optind--;
+                goto end;
         }
     }
 
-    if (optind < argc && strcmp(argv[optind], "-") == 0) {
-        req.login = true;
-        optind++;
-    }
+end:
     /* username or uid */
     if (optind < argc) {
-        if (const passwd *pw = getpwnam(argv[optind]))
+        if (const passwd *pw = getpwnam(argv[optind])) {
             req.target_uid = pw->pw_uid;
-        else
-            req.target_uid = parse_int(argv[optind]);
-        optind++;
+            optind++;
+        } else if (int uid = parse_int(argv[optind]); uid >= 0) {
+            req.target_uid = uid;
+            optind++;
+        }
+    }
+
+    bool has_command = false;
+    req.command.emplace_back(shell.c_str());
+    if (optind < argc) {
+        for (int i = optind; i < argc; ++i) {
+            if (strcmp(argv[i], "-c") == 0) {
+                has_command = true;
+            }
+            req.command.push_back(argv[i]);
+        }
+        optind = argc;
     }
 
     // Connect to client
     owned_fd fd = connect_daemon(RequestCode::SUPERUSER);
+    if (fd < 0) exit(1);
 
     // Send request
     req.write_to_fd(fd);
@@ -219,12 +232,31 @@ int su_client_main(int argc, char *argv[]) {
         return EACCES;
     }
 
+    interactive |= !has_command;
     // Determine which one of our streams are attached to a TTY
-    interactive |= req.command.empty();
     int atty = 0;
-    if (isatty(STDIN_FILENO) && interactive)  atty |= ATTY_IN;
+    if (isatty(STDIN_FILENO) && interactive) atty |= ATTY_IN;
     if (isatty(STDOUT_FILENO) && interactive) atty |= ATTY_OUT;
     if (isatty(STDERR_FILENO) && interactive) atty |= ATTY_ERR;
+
+    // Do not interleave signal bytes with the three descriptor messages.
+    sigset_t old_mask;
+    if (!atty) {
+        constexpr int signals[] = {SIGHUP, SIGINT, SIGQUIT, SIGTERM, SIGUSR1, SIGUSR2};
+        sigset_t mask;
+        sigemptyset(&mask);
+        for (int sig : signals) sigaddset(&mask, sig);
+        if (sigprocmask(SIG_BLOCK, &mask, &old_mask) < 0) return 1;
+        signal_fd = fd;
+        struct sigaction act{};
+        act.sa_handler = forward_signal;
+        act.sa_flags = SA_RESTART;
+        for (int sig : signals) {
+            struct sigaction prev{};
+            if (sigaction(sig, nullptr, &prev) == 0 && prev.sa_handler != SIG_IGN)
+                sigaction(sig, &act, nullptr);
+        }
+    }
 
     // Send stdin
     send_fd(fd, (atty & ATTY_IN) ? -1 : STDIN_FILENO);
@@ -240,6 +272,8 @@ int su_client_main(int argc, char *argv[]) {
         // If stdin is not a tty, and if we pump to ptmx, our process may intercept the input to ptmx and
         // output to stdout, which cause the target process lost input.
         pump_tty(ptmx, atty & ATTY_IN);
+    } else {
+        sigprocmask(SIG_SETMASK, &old_mask, nullptr);
     }
 
     // Get the exit code
@@ -325,14 +359,11 @@ static void set_identity(int uid, const rust::Vec<gid_t> &groups) {
     }
 }
 
-void exec_root_shell(int client, int pid, SuRequest &req, MntNsMode mode) {
+void exec_root_shell(int client, const std::array<int, 3> &stdio, int pid, SuRequest &req, MntNsMode mode) {
     // Become session leader
     xsetsid();
 
-    // The FDs for each of the streams
-    int infd = recv_fd(client);
-    int outfd = recv_fd(client);
-    int errfd = recv_fd(client);
+    auto [infd, outfd, errfd] = stdio;
     int ptsfd = -1;
 
     // App need a PTY
@@ -407,22 +438,37 @@ void exec_root_shell(int client, int pid, SuRequest &req, MntNsMode mode) {
             break;
     }
 
-    const char *argv[4] = { nullptr };
+    vector<const char *> argv;
+    string cmd;
+    if (req.command.size() >= 4 &&
+        string_view(req.command[1].c_str()) == "-c" &&
+        string_view(req.command[2].c_str()).find(' ') == string::npos) {
+        cmd = req.command[2].c_str();
+        for (size_t i = 3; i < req.command.size(); ++i) {
+            cmd += ' ';
+            cmd += req.command[i].c_str();
+        }
 
-    argv[0] = req.login ? "-" : req.shell.c_str();
-
-    if (!req.command.empty()) {
-        argv[1] = "-c";
-        argv[2] = req.command.c_str();
+        argv.reserve(4);
+        argv.push_back(req.command[0].c_str());
+        argv.push_back(req.command[1].c_str());
+        argv.push_back(cmd.c_str());
+    } else {
+        argv.reserve(req.command.size() + 1);
+        for (auto &arg: req.command) {
+            argv.push_back(arg.c_str());
+        }
     }
+    argv.push_back(nullptr);
 
     // Setup environment
     umask(022);
     char path[32];
     ssprintf(path, sizeof(path), "/proc/%d/cwd", pid);
-    char cwd[4096];
-    if (canonical_path(path, cwd, sizeof(cwd)) > 0)
+    if (auto cwd = realpath(path, nullptr)) {
         chdir(cwd);
+        free(cwd);
+    }
     ssprintf(path, sizeof(path), "/proc/%d/environ", pid);
     auto env = full_read(path);
     clearenv();
@@ -439,7 +485,7 @@ void exec_root_shell(int client, int pid, SuRequest &req, MntNsMode mode) {
             setenv("HOME", pw->pw_dir, 1);
             setenv("USER", pw->pw_name, 1);
             setenv("LOGNAME", pw->pw_name, 1);
-            setenv("SHELL", req.shell.c_str(), 1);
+            setenv("SHELL", argv[0], 1);
         }
     }
 
@@ -458,7 +504,7 @@ void exec_root_shell(int client, int pid, SuRequest &req, MntNsMode mode) {
     sigemptyset(&block_set);
     sigprocmask(SIG_SETMASK, &block_set, nullptr);
 
-    execvp(req.shell.c_str(), (char **) argv);
-    fprintf(stderr, "Cannot execute %s: %s\n", req.shell.c_str(), strerror(errno));
+    execvp(argv[0], const_cast<char* const*>(argv.data()));
+    fprintf(stderr, "Cannot execute %s: %s\n", argv[0], strerror(errno));
     PLOGE("exec");
 }

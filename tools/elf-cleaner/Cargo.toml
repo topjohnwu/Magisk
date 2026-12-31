@@ -4,7 +4,7 @@ version = "0.0.0"
 edition = "2024"
 
 [dependencies]
-object = { version = "0.36", features = ["build"] }
+object = { version = "0.36", default-features = false, features = ["read_core", "elf", "std"] }
 anyhow = "1.0"
 
 [profile.release]

@@ -44,24 +44,22 @@
     <string name="install_inactive_slot">Inštalovať na neaktívny slot (Po OTA)</string>
     <string name="install_inactive_slot_msg">Vaše zariadenie bude po reštarte PRINÚTENÉ nabootovať do aktuálne neaktívneho slotu!\nTúto voľbu použite iba po skončení OTA.\nPokračovať?</string>
     <string name="setup_title">Ďalšie nastavenia</string>
-    <string name="select_patch_file">Vybrať a zaplátať súbor</string>
-    <string name="patch_file_msg">Vyberte raw súbor (*.img) alebo tar súbor ODIN (*.tar) alebo payload.bin (*.bin)</string>
     <string name="reboot_delay_toast">Reštart o 5 sekúnd…</string>
     <string name="flash_screen_title">Inštalácia</string>
 
     <!--Superuser-->
-    <string name="su_request_title">Požiadavka superužívateľa</string>
-    <string name="touch_filtered_warning">Pretože aplikácia zakrýva požiadavku superužívateľa, Magisk nemôže overiť vašu odpoveď</string>
+
+
     <string name="deny">Zamietnuť</string>
-    <string name="prompt">Výzva</string>
+
     <string name="grant">Udeliť</string>
-    <string name="su_warning">Udelí úplný prístup k vášmu zariadeniu.\nZamietnite, ak si nie ste istý!</string>
-    <string name="forever">Navždy</string>
-    <string name="once">Raz</string>
-    <string name="tenmin">10 min</string>
-    <string name="twentymin">20 min</string>
-    <string name="thirtymin">30 min</string>
-    <string name="sixtymin">60 min</string>
+
+
+
+
+
+
+
     <string name="su_allow_toast">%1$s boli udelené práva Superužívateľa</string>
     <string name="su_deny_toast">%1$s boli zamietnuté práva Superužívateľa</string>
     <string name="su_snack_grant">Práva Superužívateľa pre %1$s sú udelené</string>
@@ -112,7 +110,6 @@
     <string name="module_state_restore">Obnoviť</string>
     <string name="module_action_install_external">Inštalácia z úložiska</string>
     <string name="update_available">Dostupná aktualizácia</string>
-    <string name="suspend_text_riru">Modul bol pozastavený, lebo %1$s je povolené</string>
     <string name="suspend_text_zygisk">Modul bol pozastavený, lebo %1$s nie je povolené</string>
     <string name="zygisk_module_unloaded">Modul Zygisk sa nenačítal z dôvodu nekompatibility</string>
     <string name="module_empty">Nie je nainštalovaný žiadny modul</string>
@@ -127,10 +124,6 @@
     <string name="settings_dark_mode_dark">Vždy tmavý</string>
     <string name="settings_download_path_title">Cesta na sťahovanie</string>
     <string name="settings_download_path_message">Súbory budú uložené do %1$s</string>
-    <string name="settings_hide_app_title">Skryť aplikáciu Magisk</string>
-    <string name="settings_hide_app_summary">Inštalovať proxy aplikáciu s náhodným ID balíčka a vlastným názvom aplikácie</string>
-    <string name="settings_restore_app_title">Obnoviť aplikáciu Magisk</string>
-    <string name="settings_restore_app_summary">Odkryť aplikáciu a obnoviť pôvodný súbor APK</string>
     <string name="language">Jazyk</string>
     <string name="system_default">(Predvolený systémom)</string>
     <string name="settings_check_update_title">Kontrolovať aktualizácie</string>
@@ -148,32 +141,13 @@
     <string name="settings_hosts_title">Systemless hosts</string>
     <string name="settings_hosts_summary">Podpora pre aplikácie na blokovanie reklamy so systemless hosts</string>
     <string name="settings_hosts_toast">Pridaný modul systemless hosts</string>
-    <string name="settings_app_name_hint">Nový názov</string>
-    <string name="settings_app_name_helper">Aplikácia bude prebalená s týmto názvom</string>
-    <string name="settings_app_name_error">Neplatný formát</string>
-    <string name="settings_su_app_adb">Aplikácie a ADB</string>
-    <string name="settings_su_app">Iba aplikácie</string>
-    <string name="settings_su_adb">Iba ADB</string>
-    <string name="settings_su_disable">Zakázané</string>
-    <string name="settings_su_request_10">10 sekúnd</string>
-    <string name="settings_su_request_15">15 sekúnd</string>
-    <string name="settings_su_request_20">20 sekúnd</string>
-    <string name="settings_su_request_30">30 sekúnd</string>
-    <string name="settings_su_request_45">45 sekúnd</string>
-    <string name="settings_su_request_60">60 sekúnd</string>
-    <string name="superuser_access">Prístup Superužívateľa</string>
-    <string name="auto_response">Automatická odpoveď</string>
-    <string name="request_timeout">Časový limit na odpoveď</string>
     <string name="superuser_notification">Upozornenia Superužívateľa</string>
-    <string name="settings_su_reauth_title">Overenie autentifikácie po upgrade</string>
-    <string name="settings_su_reauth_summary">Opätovne vyzve na udelenie oprávnení Superužívateľa po upgrade aplikácie</string>
-    <string name="settings_su_tapjack_title">Ochrana pred tapjackingom</string>
-    <string name="settings_su_tapjack_summary">Dialógové okno superužívateľa nebude reagovať na zadanie, ak je zakryté alebo prekryté iným oknom</string>
+
+
     <string name="settings_su_auth_title">Overenie používateľa</string>
     <string name="settings_su_auth_summary">Žiadosť o overenie používateľa počas požiadaviek Superužívateľa</string>
     <string name="settings_su_auth_insecure">V zariadení nie je nakonfigurovaná žiadna metóda overovania</string>
     <string name="settings_customization">Prispôsobenie</string>
-    <string name="setting_add_shortcut_summary">V prípade, že sa po skrytí apky názov a ikona ťažko rozpoznávajú, pridať na domovskú obrazovku odkaz</string>
     <string name="settings_doh_title">DNS over HTTPS</string>
     <string name="settings_doh_description">Riešenie otravy DNS v niektorých krajinách</string>
     <string name="settings_random_name_title">Náhodný názov výstupu</string>
@@ -215,7 +189,6 @@
     <string name="flashing">Flashovanie...</string>
     <string name="done">Hotovo!</string>
     <string name="failure">Zlyhalo!</string>
-    <string name="hide_app_title">Skrýva sa aplikácia Magisk…</string>
     <string name="open_link_failed_toast">Nepodarilo sa nájsť vhodnú aplikáciu na otvorenie odkazu</string>
     <string name="complete_uninstall">Úplne odinštalovať</string>
     <string name="restore_img">Obnoviť obrazy</string>
@@ -233,15 +206,9 @@
     <string name="unsupport_system_app_msg">Spustenie tejto apky ako systémovej nie je podporované. Preveďte apku na používateľskú.</string>
     <string name="unsupport_other_su_msg">Bol nájdený binárny súbor \"su\", ktorý nie je pre Magisk. Odstráňte, prosím, konkurenčné root spôsoby a/alebo preinštalujte Magisk.</string>
     <string name="unsupport_external_storage_msg">Magisk je nainštalovaný na externom úložisku. Prosím, presuňte apku na interné úložisko.</string>
-    <string name="unsupport_nonroot_stub_msg">Skrytá aplikácia Magisk nemôže pokračovať v práci, lebo root sa stratil. Prosím, obnovte ju z pôvodného súboru APK.</string>
-    <string name="unsupport_nonroot_stub_title">@string/settings_restore_app_title</string>
     <string name="external_rw_permission_denied">Udeľte povolenie na zapnutie tejto funkcie</string>
     <string name="post_notifications_denied">Udeľte upozorneniam povolenie na zapnutie tejto funkcie</string>
     <string name="install_unknown_denied">Povoľte "inštaláciu neznámych aplikácii" na povolenie tejto funkcie</string>
-    <string name="add_shortcut_title">Pridať odkaz na domovskú obrazovku</string>
-    <string name="add_shortcut_msg">Po skrytí tejto aplikácie sa jej názov a ikona môžu stať ťažko rozoznateľnými. Chcete pridať krajší odkaz na domovskú obrazovku?</string>
     <string name="app_not_found">Nenašla sa žiadna aplikácia, ktorá dokáže spracovať túto akciu</string>
     <string name="reboot_apply_change">Reštartovať počítač, aby sa použili zmeny</string>
-    <string name="restore_app_confirmation">Týmto obnovíte skrytú aplikáciu späť na pôvodnú aplikáciu. Naozaj to chcete urobiť?</string>
-
 </resources>

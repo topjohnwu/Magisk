@@ -39,28 +39,25 @@
     <string name="manager_download_install">Pritisni da preuzmeš i instaliraš</string>
     <string name="direct_install">Direktna instalacija (Preporučeno)</string>    <string name="install_inactive_slot">Instalacija na neaktivan slot (Nakon OTA)</string>    <string name="install_inactive_slot_msg">Vaš uređaj će biti FORSIRAN da se pokrene na trenutno neaktivnom slotu nakon ponovnog pokretanja!\nKoristite opciju samo kad se OTA završi.\nNastavi?</string>
     <string name="setup_title">Dodatne postavke</string>
-    <string name="select_patch_file">Izaberi fajl</string>
-    <string name="patch_file_msg">Izaberi sliku (*.img) ili ODIN tarfile (*.tar) ili payload.bin (*.bin)</string>
-    <string name="download_patch_file">Preuzmi i patch-uj fajl</string>
     <string name="download_dialog_title">Unesi URL slike</string>
     <string name="download_dialog_msg">Potpuna OTA slika ili fabrička slika</string>
     <string name="reboot_delay_toast">Ponovo pokretanje za 5 sekundi…</string>
     <string name="flash_screen_title">Instalacija</string>
 
     <!--Superuser-->
-    <string name="su_request_title">Ova aplikacija zahteva korensku permisiju. Pruža potpun pristup Vašem uređaju. Zabranite ako niste sigurni!</string>
-    <string name="touch_filtered_warning">Magisk ne može da verifikuje Vaš odgovor, jer aplikacija prikriva super-korisnički zahtev.</string>
+
+
     <string name="deny">Zabrani</string>
-    <string name="prompt">Zahtev</string>
+
     <string name="restrict">Ograniči</string>
     <string name="grant">Dozvoli</string>
-    <string name="su_warning">Pruža potpun pristup Vašem uređaju.\nZabranite ako niste sigurni!</string>
-    <string name="forever">Zauvek</string>
-    <string name="once">Jednom</string>
-    <string name="tenmin">10 min</string>
-    <string name="twentymin">20 min</string>
-    <string name="thirtymin">30 min</string>
-    <string name="sixtymin">60 min</string>
+
+
+
+
+
+
+
     <string name="su_allow_toast">%1$s je dobio prava na super-korisnika</string>
     <string name="su_deny_toast">%1$s nije dobio prava na super-korisnika</string>
     <string name="su_snack_grant">Super-korisnička prava od %1$s su pružena</string>
@@ -122,7 +119,6 @@
     <string name="module_state_restore">Povrati</string>
     <string name="module_action_install_external">Instaliraj iz skladišta</string>
     <string name="update_available">Ažuriranje dostupno</string>
-    <string name="suspend_text_riru">Modul je suspendovan jer je %1$s omogućeno</string>
     <string name="suspend_text_zygisk">Modul je suspendovan jer %1$s nije omogućeno</string>
     <string name="zygisk_module_unloaded">Zygisk modul nije učitan zbog nekompatibilnosti</string>
     <string name="module_empty">Nijedan modul nije instaliran</string>
@@ -137,10 +133,6 @@
     <string name="settings_dark_mode_dark">Uvek tamno</string>
     <string name="settings_download_path_title">Putanja za preuzimanje</string>
     <string name="settings_download_path_message">Fajlovi će biti sačuvani na %1$s</string>
-    <string name="settings_hide_app_title">Sakrij Magisk apl.</string>
-    <string name="settings_hide_app_summary">Instaliraj proxy aplikaciju sa nasumičnim ID-jem paketa i prilagođenom labelom</string>
-    <string name="settings_restore_app_title">Povrati Magisk apl.</string>
-    <string name="settings_restore_app_summary">Otkrij apl. i povrati originalni APK</string>
     <string name="language">Jezik</string>
     <string name="system_default">(Podrazumevano sistemski)</string>
     <string name="settings_check_update_title">Proveri ažuriranja</string>
@@ -159,27 +151,9 @@
     <string name="settings_hosts_title">Bezsistemski domaćini (hosts)</string>
     <string name="settings_hosts_summary">Podrška bezsistemskih domaćina za aplikacije blokiranja reklama</string>
     <string name="settings_hosts_toast">Modul bezsistemskih domaćina dodat</string>
-    <string name="settings_app_name_hint">Novo ime</string>
-    <string name="settings_app_name_helper">Apl. će biti spakovana pod ovim imenom</string>
-    <string name="settings_app_name_error">Nevalidan format</string>
-    <string name="settings_su_app_adb">Aplikacije i ADB</string>
-    <string name="settings_su_app">Samo aplikacije</string>
-    <string name="settings_su_adb">Samo ADB</string>
-    <string name="settings_su_disable">Onemogućeno</string>
-    <string name="settings_su_request_10">10 sekundi</string>
-    <string name="settings_su_request_15">15 sekundi</string>
-    <string name="settings_su_request_20">20 sekundi</string>
-    <string name="settings_su_request_30">30 sekundi</string>
-    <string name="settings_su_request_45">45 sekundi</string>
-    <string name="settings_su_request_60">60 sekundi</string>
-    <string name="superuser_access">Pristup super-korisnika</string>
-    <string name="auto_response">Automatski odgovor</string>
-    <string name="request_timeout">Istek zahteva</string>
     <string name="superuser_notification">Notifikacije super-korisnika</string>
-    <string name="settings_su_reauth_title">Ponovo odobri nakon ažuriranja</string>
-    <string name="settings_su_reauth_summary">Ponovo traži permisije super-korisnika nakon ažuriranja aplikacija</string>
-    <string name="settings_su_tapjack_title">Zaštita od tapjacking-a</string>
-    <string name="settings_su_tapjack_summary">Prompt dijalog super-korisnika neće reagovati dok je prikriven drugim prozorom ili overlay-em</string>
+
+
     <string name="settings_su_auth_title">Autentifikacija korisnika</string>
     <string name="settings_su_auth_summary">Traži autentifikaciju korisnika tokom zahteva super-korisnika</string>
     <string name="settings_su_auth_insecure">Nijedan metod autentifikacije nije podešen na uređaju</string>
@@ -193,7 +167,6 @@
     <string name="color_mode_monet_system">Monet (Sistemsko)</string>
     <string name="color_mode_monet_light">Monet (Svetlo)</string>
     <string name="color_mode_monet_dark">Monet (Tamno)</string>
-    <string name="setting_add_shortcut_summary">Dodaj lepu prečicu na početni ekran u slučaju da se ime i ikonica ne prepoznaju lako nakon skrivanja aplikacije</string>
     <string name="settings_doh_title">DNS preko HTTPS-a</string>
     <string name="settings_doh_description">Zaobilazno rešenje DNS trovanja u nekim nacijama</string>
     <string name="settings_random_name_title">Nasumično ime na izlazu</string>
@@ -234,7 +207,6 @@
     <string name="flashing">Flešovanje…</string>    <string name="done">Završeno!</string>
     <string name="done_action">Pokretanje akcije %1$s završeno</string>
     <string name="failure">Neuspešno!</string>
-    <string name="hide_app_title">Skrivanje Magisk aplikacije…</string>
     <string name="open_link_failed_toast">Nije pronađena aplikacija za otvaranje linka</string>
     <string name="complete_uninstall">Kompletna deinstalacija</string>
     <string name="restore_img">Povrati slike</string>
@@ -252,14 +224,9 @@
     <string name="unsupport_system_app_msg">Pokretanje aplikacije kao sistemske nije podržano. Molimo postavite aplikaciju da bude korisnička.</string>
     <string name="unsupport_other_su_msg">Detektovan \"su\" binary koji nije Magisk-ov. Molimo uklonite konkurentno korensko rešenje i/ili reinstalirajte Magisk.</string>
     <string name="unsupport_external_storage_msg">Magisk je instaliran na eksterno skladište. Molimo pomerite apl. u interno skladište.</string>
-    <string name="unsupport_nonroot_stub_msg">Skrivena Magisk aplikacija ne može nastaviti sa radom jer je koren izgubljen. Molimo povratite originalni APK.</string>
-    <string name="unsupport_nonroot_stub_title">@string/settings_restore_app_title</string>
     <string name="external_rw_permission_denied">Dozvolite permisiju za skladište da biste omogućili ovu funkcionalnost</string>
     <string name="post_notifications_denied">Dozvolite permisiju za notifikacije da biste omogućili ovu funkcionalnost</string>
     <string name="install_unknown_denied">Dozvolite \"instaliranje nepoznatih aplikacija\" da biste omogućili ovu funkcionalnost</string>
-    <string name="add_shortcut_title">Dodaj prečicu na početni ekran</string>
-    <string name="add_shortcut_msg">Nakon skrivanja aplikacije, njeno ime i ikonicu ćete teško prepoznati. Želite li dodati lepu prečicu na početni ekran?</string>
     <string name="app_not_found">Nije pronađena aplikacija za ovu akciju</string>
     <string name="reboot_apply_change">Ponovo pokreni da primeniš izmene</string>
-    <string name="restore_app_confirmation">Ovo će vratiti skrivenu aplikaciju na originalnu. Da li stvarno to želite?</string>
 </resources>

@@ -1,9 +1,9 @@
 package com.topjohnwu.magisk.core
 
 import android.app.KeyguardManager
+import android.content.pm.PackageManager
 import android.os.Build
 import androidx.lifecycle.MutableLiveData
-import com.topjohnwu.magisk.StubApk
 import com.topjohnwu.magisk.core.ktx.getProperty
 import com.topjohnwu.magisk.core.model.UpdateInfo
 import com.topjohnwu.magisk.core.repository.NetworkService
@@ -13,11 +13,7 @@ import com.topjohnwu.superuser.ShellUtils.fastCmd
 import com.topjohnwu.superuser.ShellUtils.fastCmdResult
 import kotlinx.coroutines.Runnable
 
-val isRunningAsStub get() = Info.stub != null
-
 object Info {
-
-    var stub: StubApk.Data? = null
 
     private val EMPTY_UPDATE = UpdateInfo()
     var update = EMPTY_UPDATE
@@ -60,15 +56,39 @@ object Info {
             || getProperty("ro.kernel.qemu", "0") == "1"
             || getProperty("ro.boot.qemu", "0") == "1"
 
+    val isGooglebook get() =
+        AppContext.packageManager.hasSystemFeature("com.google.desktop.gms")
+
+    val isPixel get() =
+        Build.BRAND.equals("google", ignoreCase = true) && !isGooglebook && !isEmulator
+
+    val isHeadlessSystemUser by lazy {
+        getProperty("ro.fw.mu.headless_system_user", "false").toBoolean()
+    }
+
     val isConnected = MutableLiveData(false)
 
     val showSuperUser: Boolean get() {
-        return env.isActive && (Const.USER_ID == 0
+        return env.isActive && (Const.USER_ID == 0 || isHeadlessSystemUser
                 || Config.suMultiuserMode == Config.Value.MULTIUSER_MODE_USER)
     }
 
     val isDeviceSecure get() =
         AppContext.getSystemService(KeyguardManager::class.java).isDeviceSecure
+
+    val appVersionName: String by lazy {
+        runCatching {
+            val pm = AppContext.packageManager
+            val pkg = AppContext.packageName
+            val info = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                pm.getPackageInfo(pkg, PackageManager.PackageInfoFlags.of(0))
+            } else {
+                @Suppress("DEPRECATION")
+                pm.getPackageInfo(pkg, 0)
+            }
+            info.versionName
+        }.getOrNull().orEmpty()
+    }
 
     class Env(
         val versionString: String = "",

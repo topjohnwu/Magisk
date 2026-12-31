@@ -25,11 +25,20 @@ use std::os::fd::FromRawFd;
 use su::{get_pty_num, pump_tty};
 use zygisk::zygisk_should_load_module;
 
+pub type ThreadEntry = extern "C" fn(usize) -> usize;
+unsafe extern "C" {
+    pub fn new_daemon_thread(entry: ThreadEntry, arg: usize);
+}
+
 mod bootstages;
+mod child;
 #[path = "../include/consts.rs"]
 mod consts;
 mod daemon;
 mod db;
+#[allow(dead_code)]
+#[path = "../../out/generated/flags.rs"]
+mod flags;
 mod logging;
 mod magisk;
 mod module;
@@ -80,13 +89,11 @@ pub mod ffi {
     }
 
     enum DbEntryKey {
-        RootAccess,
         SuMultiuserMode,
         SuMntNs,
         DenylistConfig,
         ZygiskConfig,
         BootloopCount,
-        SuManager,
     }
 
     #[repr(i32)]
@@ -129,11 +136,9 @@ pub mod ffi {
     struct SuRequest {
         target_uid: i32,
         target_pid: i32,
-        login: bool,
         keep_env: bool,
         drop_cap: bool,
-        shell: String,
-        command: String,
+        command: Vec<String>,
         context: String,
         gids: Vec<u32>,
     }
@@ -150,16 +155,23 @@ pub mod ffi {
         fn resolve_preinit_dir(base_dir: Utf8CStrRef) -> String;
         fn check_key_combo() -> bool;
         fn unlock_blocks();
+        fn fork_dont_care() -> i32;
+        fn set_nice_name(name: Utf8CStrRef);
         fn update_deny_flags(uid: i32, process: &str, flags: &mut u32);
         fn initialize_denylist();
         fn switch_mnt_ns(pid: i32) -> i32;
-        fn exec_root_shell(client: i32, pid: i32, req: &mut SuRequest, mode: MntNsMode);
+        fn exec_root_shell(
+            client: i32,
+            stdio: &[i32; 3],
+            pid: i32,
+            req: &mut SuRequest,
+            mode: MntNsMode,
+        );
 
         // Scripting
         fn exec_script(script: Utf8CStrRef);
         fn exec_common_scripts(stage: Utf8CStrRef);
         fn exec_module_scripts(state: Utf8CStrRef, modules: &Vec<ModuleInfo>);
-        fn install_apk(apk: Utf8CStrRef);
         fn uninstall_pkg(apk: Utf8CStrRef);
         fn install_module(zip: Utf8CStrRef);
 
@@ -217,11 +229,13 @@ pub mod ffi {
     // FFI for MagiskD
     extern "Rust" {
         type MagiskD;
+        fn wait_child(&self, child: i32, timeout_ms: i64) -> bool;
         fn sdk_int(&self) -> i32;
         fn zygisk_enabled(&self) -> bool;
         fn get_db_setting(&self, key: DbEntryKey) -> i32;
         #[cxx_name = "set_db_setting"]
         fn set_db_setting_for_cxx(&self, key: DbEntryKey, value: i32) -> bool;
+        fn get_app_id(&self, pkg: &str) -> i32;
 
         #[Self = MagiskD]
         #[cxx_name = "Get"]

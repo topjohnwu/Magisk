@@ -41,23 +41,21 @@
     <string name="install_inactive_slot">غیر فعال سلاٹ میں انسٹال کریں (OTA کے بعد)</string>
     <string name="install_inactive_slot_msg">ریبوٹ کے بعد آپ کا آلہ زبردستی موجودہ غیر فعال سلاٹ میں بوٹ ہو جائے گا!\nیہ آپشن صرف OTA مکمل ہونے کے بعد استعمال کریں۔\nجاری رکھیں؟</string>
     <string name="setup_title">اضافی سیٹ اپ</string>
-    <string name="select_patch_file">پیچ فائل منتخب اور پیچ کریں</string>
-    <string name="patch_file_msg">ایک خام امیج (*.img) یا ایک ODIN ٹار فائل (*.tar) یا ایک payload.bin (*.bin) منتخب کریں</string>
     <string name="reboot_delay_toast">5 سیکنڈ میں ریبوٹ ہو رہا ہے…</string>
     <string name="flash_screen_title">انسٹالیشن</string>
 
-    <string name="su_request_title">سپر یوزر کی درخواست</string>
-    <string name="touch_filtered_warning">چونکہ ایک ایپ سپر یوزر کی درخواست کو دھندلا کر رہی ہے، اس لیے Magisk آپ کے جواب کی تصدیق نہیں کر سکتا</string>
+
+
     <string name="deny">منع کریں</string>
-    <string name="prompt">پوچھیں</string>
+
     <string name="grant">اجازت دیں</string>
-    <string name="su_warning">اپنے آلے تک مکمل رسائی کی اجازت دیں۔\nاگر آپ کو یقین نہیں ہے تو منع کریں!</string>
-    <string name="forever">ہمیشہ کے لیے</string>
-    <string name="once">ایک بار</string>
-    <string name="tenmin">10 منٹ</string>
-    <string name="twentymin">20 منٹ</string>
-    <string name="thirtymin">30 منٹ</string>
-    <string name="sixtymin">60 منٹ</string>
+
+
+
+
+
+
+
     <string name="su_allow_toast">%1$s کو سپر یوزر کے حقوق دیئے گئے</string>
     <string name="su_deny_toast">%1$s کو سپر یوزر کے حقوق سے انکار کر دیا گیا</string>
     <string name="su_snack_grant">%1$s کے سپر یوزر حقوق دیئے گئے</string>
@@ -103,7 +101,6 @@
     <string name="module_state_restore">بحال کریں</string>
     <string name="module_action_install_external">اسٹوریج سے انسٹال کریں</string>
     <string name="update_available">اپ ڈیٹ دستیاب ہے</string>
-    <string name="suspend_text_riru">ماڈیول معطل کر دیا گیا کیونکہ %1$s فعال ہے</string>
     <string name="suspend_text_zygisk">ماڈیول معطل کر دیا گیا کیونکہ %1$s فعال نہیں ہے</string>
     <string name="zygisk_module_unloaded">غیر مطابقت کی وجہ سے Zygisk ماڈیول لوڈ نہیں ہوا</string>
     <string name="module_empty">کوئی ماڈیول انسٹال نہیں ہے</string>
@@ -117,10 +114,6 @@
     <string name="settings_dark_mode_dark">ہمیشہ ڈارک</string>
     <string name="settings_download_path_title">ڈاؤن لوڈ کا راستہ</string>
     <string name="settings_download_path_message">فائلیں %1$s میں محفوظ کی جائیں گی</string>
-    <string name="settings_hide_app_title">Magisk ایپ کو چھپائیں</string>
-    <string name="settings_hide_app_summary">ایک رینڈم پیکیج ID اور کسٹم ایپ لیبل کے ساتھ ایک پراکسی ایپ انسٹال کریں</string>
-    <string name="settings_restore_app_title">Magisk ایپ کو بحال کریں</string>
-    <string name="settings_restore_app_summary">ایپ کو ان ہائیڈ کریں اور اصل APK کو بحال کریں</string>
     <string name="language">زبان</string>
     <string name="system_default">(سسٹم ڈیفالٹ)</string>
     <string name="settings_check_update_title">اپ ڈیٹس چیک کریں</string>
@@ -138,32 +131,13 @@
     <string name="settings_hosts_title">سسٹم لیس ہوسٹس</string>
     <string name="settings_hosts_summary">ایڈ بلاکنگ ایپس کے لیے سسٹم لیس ہوسٹس سپورٹ</string>
     <string name="settings_hosts_toast">سسٹم لیس ہوسٹس ماڈیول شامل کیا گیا</string>
-    <string name="settings_app_name_hint">نیا نام</string>
-    <string name="settings_app_name_helper">ایپ کو اس نام سے دوبارہ پیک کیا جائے گا</string>
-    <string name="settings_app_name_error">غلط فارمیٹ</string>
-    <string name="settings_su_app_adb">ایپس اور ADB</string>
-    <string name="settings_su_app">صرف ایپس</string>
-    <string name="settings_su_adb">صرف ADB</string>
-    <string name="settings_su_disable">غیر فعال</string>
-    <string name="settings_su_request_10">10 سیکنڈ</string>
-    <string name="settings_su_request_15">15 سیکنڈ</string>
-    <string name="settings_su_request_20">20 سیکنڈ</string>
-    <string name="settings_su_request_30">30 سیکنڈ</string>
-    <string name="settings_su_request_45">45 سیکنڈ</string>
-    <string name="settings_su_request_60">60 سیکنڈ</string>
-    <string name="superuser_access">سپر یوزر تک رسائی</string>
-    <string name="auto_response">خودکار جواب</string>
-    <string name="request_timeout">درخواست کا وقت ختم</string>
     <string name="superuser_notification">سپر یوزر اطلاع</string>
-    <string name="settings_su_reauth_title">اپ گریڈ کے بعد دوبارہ تصدیق کریں</string>
-    <string name="settings_su_reauth_summary">ایپس کو اپ گریڈ کرنے کے بعد دوبارہ سپر یوزر کی اجازتیں مانگیں</string>
-    <string name="settings_su_tapjack_title">ٹیپ جیکنگ سے تحفظ</string>
-    <string name="settings_su_tapjack_summary">سپر یوزر پرامپٹ ڈائیلاگ کسی دوسری ونڈو یا اوورلے سے دھندلا ہونے کے دوران ان پٹ کا جواب نہیں دے گا</string>
+
+
     <string name="settings_su_auth_title">صارف کی تصدیق</string>
     <string name="settings_su_auth_summary">سپر یوزر کی درخواستوں کے دوران صارف کی تصدیق طلب کریں</string>
     <string name="settings_su_auth_insecure">آلے پر کوئی تصدیقی طریقہ کار تشکیل نہیں دیا گیا ہے</string>
     <string name="settings_customization">حسب ضرورت سازی</string>
-    <string name="setting_add_shortcut_summary">اگر ایپ کو چھپانے کے بعد اس کا نام اور آئیکن پہچاننا مشکل ہو جائے تو ہوم اسکرین پر ایک خوبصورت شارٹ کٹ شامل کریں</string>
     <string name="settings_doh_title">HTTPS پر DNS</string>
     <string name="settings_doh_description">بعض ممالک میں DNS زہر آلودگی کا حل</string>
     <string name="settings_random_name_title">بے ترتیب آؤٹ پٹ نام</string>
@@ -200,7 +174,6 @@
     <string name="flashing">فلیش ہو رہا ہے…</string>
     <string name="done">ہو گیا!</string>
     <string name="failure">ناکام!</string>
-    <string name="hide_app_title">Magisk ایپ کو چھپایا جا رہا ہے…</string>
     <string name="open_link_failed_toast">لنک کھولنے کے لیے کوئی ایپ نہیں ملی</string>
     <string name="complete_uninstall">مکمل ان انسٹال</string>
     <string name="restore_img">تصاویر بحال کریں</string>
@@ -218,17 +191,9 @@
     <string name="unsupport_system_app_msg">سسٹم ایپ کے طور پر اس ایپ کو چلانا تعاون یافتہ نہیں ہے۔ براہ کرم ایپ کو صارف ایپ میں واپس کریں۔</string>
     <string name="unsupport_other_su_msg">Magisk کے علاوہ کسی اور "su" بائنری کا پتہ چلا ہے۔ براہ کرم کسی بھی مسابقتی روٹ حل کو ہٹا دیں اور/یا Magisk کو دوبارہ انسٹال کریں۔</string>
     <string name="unsupport_external_storage_msg">Magisk بیرونی اسٹوریج پر انسٹال ہے۔ براہ کرم ایپ کو اندرونی اسٹوریج میں منتقل کریں۔</string>
-    <string name="unsupport_nonroot_stub_msg">چھپی ہوئی Magisk ایپ کام جاری نہیں رکھ سکتی کیونکہ روٹ ختم ہو گیا ہے۔ براہ کرم اصل APK کو بحال کریں۔</string>
-    <string name="unsupport_nonroot_stub_title">@string/settings_restore_app_title</string>
     <string name="external_rw_permission_denied">اس فعالیت کو فعال کرنے کے لیے اسٹوریج کی اجازت دیں</string>
     <string name="post_notifications_denied">اس فعالیت کو فعال کرنے کے لیے اطلاعات کی اجازت دیں</string>
     <string name="install_unknown_denied">اس فعالیت کو فعال کرنے کے لیے "نامعلوم ایپس انسٹال کریں" کی اجازت دیں</string>
-    <string name="add_shortcut_title">ہوم اسکرین پر شارٹ کٹ شامل کریں</string>
-    <string name="add_shortcut_msg">اس ایپ کو چھپانے کے بعد، اس کا نام اور آئیکن پہچاننا مشکل ہو سکتا ہے۔ کیا آپ ہوم اسکرین پر ایک خوبصورت شارٹ کٹ شامل کرنا چاہتے ہیں؟</string>
     <string name="app_not_found">اس عمل کو سنبھالنے کے لیے کوئی ایپ نہیں ملی</string>
     <string name="reboot_apply_change">تبدیلیاں لاگو کرنے کے لیے ریبوٹ کریں</string>
-    <string name="restore_app_confirmation">یہ چھپی ہوئی ایپ کو اصل ایپ میں بحال کردے گا۔ کیا آپ واقعی ایسا کرنا چاہتے ہیں؟</string>
-
 </resources>
-
-      

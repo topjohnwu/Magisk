@@ -16,9 +16,11 @@
     <string name="loading">Cargando…</string>
     <string name="update">Actualizar</string>
     <string name="not_available">No disponible</string>
+    <string name="not_installed">No instalado</string>
     <string name="hide">Ocultar</string>
     <string name="home_package">Nombre de paquete:</string>
     <string name="home_app_title">App</string>
+    <string name="reinstall">Reinstalar</string>
     <string name="home_notice_content">Descarga Magisk únicamente desde la página oficial de GitHub. ¡Las descargas desde fuentes desconocidas pueden ser maliciosas!</string>
     <string name="home_support_title">Apóyanos</string>
     <string name="home_follow_title">Síguenos</string>
@@ -43,25 +45,37 @@
     <string name="install_inactive_slot">Instalar en el slot inactivo (tras una OTA)</string>
     <string name="install_inactive_slot_msg">Tu dispositivo será forzado a bootear en el slot inactivo actual después de un reinicio\nUsa esta opción solo después de que la actualización OTA se complete.\n¿Quieres continuar?</string>
     <string name="setup_title">Configuración adicional</string>
-    <string name="select_patch_file">Seleccionar y parchar un archivo</string>
-    <string name="patch_file_msg">Selecciona una imagen raw (.img) o un archivo comprimido que la contenga (.tar), en caso de que quieras usar Odin (Samsung)</string>
+    <string name="patch_image">Parchear firmware / imagen</string>
+    <string name="patch_image_msg">Formatos de archivo compatibles y resultado:\n• <b>Imagen boot / recovery (.img)</b>: parchea boot, init_boot o recovery y genera un .img parcheado\n• <b>Paquete OTA / de fábrica (.zip, payload.bin)</b>: extrae la imagen de destino y genera un .img parcheado\n• <b>Firmware de Odin (.tar)</b>: parchea la imagen que contiene y genera un .tar parcheado\n• <b>Imagen recovery de Googlebook (.bin, .zip)</b>: genera un .bin parcheado o lo flashea en una unidad USB</string>
+    <string name="select_from_storage">Seleccionar desde el almacenamiento</string>
+    <string name="download_dialog_title">Ingresa la URL de la imagen</string>
+    <string name="download_dialog_msg">Imagen OTA completa o imagen de fábrica</string>
+    <string name="download_googlebook_recovery_image">Descargar la última imagen recovery de Googlebook</string>
+    <string name="download_pixel_factory_image">Descargar la última imagen de fábrica de Pixel</string>
+    <string name="output_destination">Destino de salida</string>
+    <string name="save_to_file">Guardar en un archivo</string>
+    <string name="no_usb_drive_found">No se detectó ninguna unidad USB. Inserta una memoria USB.</string>
+    <string name="usb_overwrite_warning">Se borrarán de forma permanente todos los datos de la unidad USB seleccionada.</string>
     <string name="reboot_delay_toast">Reiniciando en 5 segundos…</string>
     <string name="flash_screen_title">Instalación</string>
 
     <!--Superusuario-->
-    <string name="su_request_title">Solicitud de superusuario</string>
-    <string name="touch_filtered_warning">Hay una app superponiéndose a la solicitud de superusuario, por lo que Magisk no puede verificar tu respuesta.</string>
+
+
     <string name="deny">Denegar</string>
-    <string name="prompt">Preguntar</string>
+    <string name="restrict">Restringir</string>
+
     <string name="grant">Conceder</string>
-    <string name="su_warning">Le concedes a esta app acceso completo a tu dispositivo.\n¡Rechaza la solicitud si desconfías de ella!</string>
-    <string name="forever">Siempre</string>
-    <string name="once">Una vez</string>
-    <string name="tenmin">10 minutos</string>
-    <string name="twentymin">20 minutos</string>
-    <string name="thirtymin">30 minutos</string>
-    <string name="sixtymin">1 hora</string>
+    <string name="superuser_grant">Conceder privilegios de superusuario</string>
+
+
+
+
+
+
+
     <string name="su_allow_toast">Le concediste privilegios de superusuario a %1$s</string>
+    <string name="su_legacy_cmd">Advertencia: se detectó una línea de comandos no compatible</string>
     <string name="su_deny_toast">Le denegaste privilegios de superusuario a %1$s</string>
     <string name="su_snack_grant">Privilegios de superusuario para %1$s concedidos</string>
     <string name="su_snack_deny">Privilegios de superusuario para %1$s denegados</string>
@@ -72,7 +86,9 @@
     <string name="su_revoke_title">Revocar privilegios</string>
     <string name="su_revoke_msg">Confirma para revocarle los privilegios de superusuario a %1$s</string>
     <string name="toast">Mensaje emergente</string>
+    <string name="notification">Notificación</string>
     <string name="none">Ninguno</string>
+    <string name="back">Atrás</string>
     <string name="superuser_toggle_notification">Notificaciones</string>
     <string name="superuser_toggle_revoke">Revocar</string>
     <string name="superuser_policy_none">Ninguna app ha solicitado privilegios de superusuario aún.</string>
@@ -83,11 +99,14 @@
     <string name="menuSaveLog">Guardar registro</string>
     <string name="menuClearLog">Limpiar registro</string>
     <string name="logs_cleared">Registros limpiados correctamente</string>
+    <string name="log_save_failed">No se pudo guardar el registro</string>
     <string name="pid">PID: %1$d</string>
     <string name="target_uid">Objetivo UID: %1$d</string>
     <string name="target_pid">Montar ns objetivo PID: %s</string>
     <string name="selinux_context">Contexto SELinux: %s</string>
     <string name="supp_group">Grupo suplementario: %s</string>
+    <string name="granted">Concedido</string>
+    <string name="denied">Denegado</string>
 
     <!--SafetyNet/PlayIntegrity-->
 
@@ -95,6 +114,12 @@
     <string name="show_system_app">Mostrar apps del sistema</string>
     <string name="show_os_app">Mostrar apps del sistema operativo</string>
     <string name="hide_filter_hint">Nombre de la app o del paquete</string>
+    <string name="sort_by_name">Ordenar por nombre</string>
+    <string name="sort_by_package_name">Ordenar por nombre de paquete</string>
+    <string name="sort_by_install_time">Ordenar por fecha de instalación</string>
+    <string name="sort_by_update_time">Ordenar por fecha de actualización</string>
+    <string name="sort_reverse">Orden inverso</string>
+    <string name="menu_sort">Ordenar</string>
     <string name="hide_search">Buscar</string>
 
     <!--Módulos-->
@@ -104,12 +129,13 @@
     <string name="reboot_bootloader">Modo Bootloader</string>
     <string name="reboot_download">Modo Download</string>
     <string name="reboot_edl">Modo EDL</string>
+    <string name="reboot_safe_mode">Modo seguro</string>
     <string name="module_version_author">Versión %1$s, por %2$s</string>
     <string name="module_state_remove">Desinstalar</string>
+    <string name="module_action">Acción</string>
     <string name="module_state_restore">Reinstalar</string>
     <string name="module_action_install_external">Instalar desde almacenamiento</string>
     <string name="update_available">Actualización disponible</string>
-    <string name="suspend_text_riru">Módulo suspendido porque %1$s está activado</string>
     <string name="suspend_text_zygisk">Módulo suspendido porque %1$s está desactivado</string>
     <string name="zygisk_module_unloaded">El módulo Zygisk no se cargó por problemas de compatibilidad</string>
     <string name="module_empty">No hay módulos instalados</string>
@@ -124,10 +150,6 @@
     <string name="settings_dark_mode_system">Predeterminado del sistema</string>
     <string name="settings_download_path_title">Ruta de descarga</string>
     <string name="settings_download_path_message">Los archivos serán guardados en la siguiente ruta:\n%1$s</string>
-    <string name="settings_hide_app_title">Ocultar la app de Magisk</string>
-    <string name="settings_hide_app_summary">Instalar una versión proxy de la app con un nombre de paquete aleatorio y una etiqueta personalizada</string>
-    <string name="settings_restore_app_title">Restaurar la app</string>
-    <string name="settings_restore_app_summary">Desoculta la app y la reemplaza por la original</string>
     <string name="language">Idioma</string>
     <string name="system_default">Predeterminado del sistema</string>
     <string name="settings_check_update_title">Buscar actualizaciones</string>
@@ -135,6 +157,7 @@
     <string name="settings_update_channel_title">Canal de actualización</string>
     <string name="settings_update_stable">Estable</string>
     <string name="settings_update_beta">Beta</string>
+    <string name="settings_update_debug">Depuración</string>
     <string name="settings_update_custom">Personalizado</string>
     <string name="settings_update_custom_msg">Ingresa la URL del canal personalizado</string>
     <string name="settings_zygisk_summary">Ejecuta Magisk en el proceso Zygote de Android</string>
@@ -145,34 +168,26 @@
     <string name="settings_hosts_title">Systemless hosts</string>
     <string name="settings_hosts_summary">Prepara al archivo hosts para que los bloqueadores de anuncios puedan modificarlo sin alterar el sistema</string>
     <string name="settings_hosts_toast">El módulo se instaló correctamente, reinicia para aplicar los cambios.</string>
-    <string name="settings_app_name_hint">Nuevo nombre de la app</string>
-    <string name="settings_app_name_helper">La app de Magisk será reempaquetada con este nombre</string>
-    <string name="settings_app_name_error">El nombre es inválido</string>
-    <string name="settings_su_app_adb">Permitir tanto a las apps como a ADB</string>
-    <string name="settings_su_app">Permitir solo a las apps</string>
-    <string name="settings_su_adb">Permitir solo a ADB</string>
-    <string name="settings_su_disable">Deshabilitado</string>
-    <string name="settings_su_request_10">10 segundos</string>
-    <string name="settings_su_request_15">15 segundos</string>
-    <string name="settings_su_request_20">20 segundos</string>
-    <string name="settings_su_request_30">30 segundos</string>
-    <string name="settings_su_request_45">45 segundos</string>
-    <string name="settings_su_request_60">60 segundos</string>
-    <string name="superuser_access">Acceso de superusuario</string>
-    <string name="auto_response">Respuesta predeterminada</string>
-    <string name="request_timeout">Duración de la solicitud</string>
     <string name="superuser_notification">Notificación de superusuario</string>
-    <string name="settings_su_reauth_title">Reautenticar después de una actualización</string>
-    <string name="settings_su_reauth_summary">Las apps volverán a solicitar privilegios de superusuario tras actualizarse</string>
-    <string name="settings_su_tapjack_title">Protección contra tapjacking</string>
-    <string name="settings_su_tapjack_summary">No podrás interactuar con las solicitudes de superusuario mientras estén tapadas por cualquier otra ventana o superposición</string>
+
+
     <string name="settings_su_auth_title">Autenticación de usuario</string>
     <string name="settings_su_auth_summary">Preguntar por la autenticación de usuario durante las peticiones de Superusuario</string>
     <string name="settings_su_auth_insecure">No hay método de autenticación configurado en el dispositivo</string>
+    <string name="settings_su_restrict_title">Restringir las capacidades de root</string>
+    <string name="settings_su_restrict_summary">Restringirá por defecto las nuevas apps de superusuario. Advertencia: esto hará que la mayoría de las apps dejen de funcionar. No lo actives a menos que sepas lo que haces.</string>
     <string name="settings_customization">Personalización</string>
-    <string name="setting_add_shortcut_summary">Añade un atajo a la app con el ícono de Magisk a la pantalla de inicio en caso de que te resulte difícil reconocerla tras haberle cambiado el nombre y el ícono</string>
+    <string name="settings_color_mode">Modo de color</string>
+    <string name="color_mode_system">Sistema</string>
+    <string name="color_mode_light">Claro</string>
+    <string name="color_mode_dark">Oscuro</string>
+    <string name="color_mode_monet_system">Monet (sistema)</string>
+    <string name="color_mode_monet_light">Monet (claro)</string>
+    <string name="color_mode_monet_dark">Monet (oscuro)</string>
     <string name="settings_doh_title">DNS sobre HTTPS</string>
     <string name="settings_doh_description">Proporciona una solución alternativa (workaround) contra el envenenamiento de DNS en algunos países</string>
+    <string name="settings_random_name_title">Nombre de salida aleatorio</string>
+    <string name="settings_random_name_description">Usa un nombre aleatorio para las imágenes y los archivos tar parcheados y así evitar que se detecten</string>
     <string name="multiuser_mode">Modo multiusuario</string>
     <string name="settings_owner_only">Propietario del dispositivo</string>
     <string name="settings_owner_manage">Administrado por el propietario del dispositivo</string>
@@ -192,23 +207,29 @@
     <string name="update_channel">Actualizaciones de Magisk</string>
     <string name="progress_channel">Notificaciones de progreso</string>
     <string name="updated_channel">Actualización finalizada</string>
+    <string name="su_notification_channel">Notificaciones de superusuario</string>
     <string name="download_complete">Descarga finalizada</string>
     <string name="download_file_error">Ocurrió un error en la descarga</string>
     <string name="magisk_update_title">¡Actualización de Magisk disponible!</string>
     <string name="updated_title">Se actualizó Magisk</string>
     <string name="updated_text">Pulsa para abrir la app</string>
+    <string name="su_notification_granted_title">Superusuario concedido</string>
+    <string name="su_notification_denied_title">Superusuario denegado</string>
 
     <!--Alertas y diálogos-->
     <string name="yes">Sí</string>
     <string name="no">No</string>
+    <string name="enabled">Habilitado</string>
+    <string name="disabled">Deshabilitado</string>
     <string name="repo_install_title">Instalar %1$s %2$s(%3$d)</string>
     <string name="download">Descargar</string>
     <string name="reboot">Reiniciar</string>
+    <string name="close">Cerrar</string>
     <string name="release_notes">Notas de lanzamiento</string>
     <string name="flashing">Flasheando…</string>
     <string name="done">¡Listo!</string>
+    <string name="done_action">Se ha ejecutado la acción de %1$s</string>
     <string name="failure">¡Ocurrió un error!</string>
-    <string name="hide_app_title">Ocultando la app de Magisk…</string>
     <string name="open_link_failed_toast">No se encontró ninguna app que pueda abrir este enlace</string>
     <string name="complete_uninstall">Desinstalación completa</string>
     <string name="restore_img">Solo restaurar las imágenes</string>
@@ -226,15 +247,11 @@
     <string name="unsupport_system_app_msg">La ejecución de esta app como app del sistema no está soportada. Por favor, vuelve a instalarla como usuario</string>
     <string name="unsupport_other_su_msg">Se detectó un binario \"su\" ajeno a Magisk. Por favor, desinstala cualquier solución root de la competencia y/o reinstala Magisk</string>
     <string name="unsupport_external_storage_msg">La app de Magisk está instalada en un almacenamiento externo, por favor, muévela al almacenamiento interno.</string>
-    <string name="unsupport_nonroot_stub_msg">La app de Magisk oculta no puede seguir funcionando porque se perdió el acceso root. Por favor, restaura el APK original</string>
-    <string name="unsupport_nonroot_stub_title">@string/settings_restore_app_title</string>
     <string name="external_rw_permission_denied">Permite el acceso al almacenamiento para activar esta funcionalidad</string>
     <string name="post_notifications_denied">Permite mostrar notificaciones para activar esta funcionalidad</string>
     <string name="install_unknown_denied">Permite la instalación de apps desconocidas para activar esta funcionalidad</string>
-    <string name="add_shortcut_title">Añadir un atajo a la pantalla de inicio</string>
-    <string name="add_shortcut_msg">Añade un atajo a la app con el ícono de Magisk a la pantalla de inicio en caso de que te resulte difícil reconocerla tras haberle cambiado el nombre y el ícono</string>
     <string name="app_not_found">No se encontró ninguna app que pueda realizar esta acción</string>
     <string name="reboot_apply_change">Reinicia para aplicar los cambios</string>
-    <string name="restore_app_confirmation">Se restaurará la app oculta de vuelta a la original. ¿Quieres continuar?</string>
-
+    <string name="running_exit_title">Ejecución en curso</string>
+    <string name="running_exit_msg">¿Seguro que quieres salir? Puede que la operación en curso no termine.</string>
 </resources>

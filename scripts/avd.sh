@@ -38,22 +38,21 @@ wait_for_boot() {
   fi
 
   local emu_pid=$1
-  local elapsed=0
+  local deadline=$((SECONDS + boot_timeout))
 
-  while [ $elapsed -lt $boot_timeout ]; do
+  while [ $SECONDS -lt $deadline ]; do
     if [ -n "$emu_pid" ] && ! kill -0 "$emu_pid" 2>/dev/null; then
       $trace && set -x
       print_error "! Emulator process died unexpectedly"
       return 1
     fi
     local result
-    result="$(adb exec-out getprop sys.boot_completed 2>/dev/null || true)"
+    result="$(timeout 5 adb exec-out getprop sys.boot_completed 2>/dev/null || true)"
     if [ "$result" = "1" ]; then
       $trace && set -x
       return 0
     fi
     sleep 2
-    elapsed=$((elapsed + 2))
   done
 
   $trace && set -x
@@ -230,7 +229,7 @@ test_main() {
   local apks=($(print_apks "$@"))
 
   # Specify an explicit port so that tests can run with other emulators running at the same time
-  local emu_port=5682
+  local emu_port=5584
   emu_args="$emu_args -port $emu_port"
   export ANDROID_SERIAL="emulator-$emu_port"
 
@@ -298,7 +297,6 @@ live_test_main() {
   for apk in "${apks[@]}"; do
     # Cleanup
     adb shell pm uninstall com.topjohnwu.magisk || true
-    adb shell pm uninstall repackaged.com.topjohnwu.magisk.test || true
     adb shell /system/xbin/su 0 rm -rf /data/adb/modules
 
     # "Install" Magisk
@@ -315,6 +313,20 @@ live_test_main() {
   done
 }
 
+app_test_main() {
+  local apks=($(print_apks "$@"))
+  local pkg='com.topjohnwu.magisk.test'
+  local app="$pkg/$pkg.AppTestRunner"
+  for apk in "${apks[@]}"; do
+    # Cleanup
+    adb shell pm uninstall com.topjohnwu.magisk || true
+    adb install --user current -r -g $apk
+    adb install --user current -r -g out/test.apk
+    am_instrument '.AppTest' $app
+  done
+}
+
+
 case "$1" in
   test )
     shift
@@ -326,6 +338,11 @@ case "$1" in
     shift
     set -x
     live_test_main "$@"
+    ;;
+  app-test )
+    shift
+    set -x
+    app_test_main "$@"
     ;;
   run )
     shift

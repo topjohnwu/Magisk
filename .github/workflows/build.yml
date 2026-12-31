@@ -8,49 +8,127 @@ on:
       - "native/**"
       - "build.py"
       - ".github/workflows/build.yml"
+      - ".github/actions/**"
+      - ".github/ci.prop"
+      - ".github/ci-cache.gradle.kts"
   pull_request:
     branches: [master]
   workflow_dispatch:
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.event_name == 'workflow_dispatch' && github.run_id || github.ref }}
+  cancel-in-progress: true
+
 jobs:
+  keygen:
+    name: Generate signing key
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Generate debug keystore
+        run: |
+          mkdir -p .android
+          keytool -genkeypair \
+            -keystore .android/debug.keystore \
+            -storetype PKCS12 \
+            -storepass android \
+            -alias AndroidDebugKey \
+            -keypass android \
+            -keyalg RSA \
+            -sigalg SHA256withRSA \
+            -keysize 2048 \
+            -validity 10950 \
+            -dname "CN=Android Debug,O=Android,C=US"
+
+      - name: Upload debug keystore
+        uses: actions/upload-artifact@v7
+        with:
+          path: .android/debug.keystore
+          archive: false
+          retention-days: 1
+          overwrite: true
+
   build:
-    name: Build Magisk artifacts
-    runs-on: macos-26
+    name: Build Magisk (${{ matrix.variant }})
+    runs-on: ubuntu-24.04
+    needs: keygen
     strategy:
       fail-fast: false
+      matrix:
+        variant: [release, debug]
     steps:
       - name: Check out
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
         with:
           submodules: "recursive"
+
+      - name: Download debug keystore
+        uses: actions/download-artifact@v8
+        with:
+          name: debug.keystore
+          path: .android
+
+      - name: Set ANDROID_USER_HOME
+        shell: bash
+        run: echo "ANDROID_USER_HOME=$GITHUB_WORKSPACE/.android" >> "$GITHUB_ENV"
 
       - name: Setup environment
         uses: ./.github/actions/setup
         with:
           is-asset-build: true
+          build-type: ${{ matrix.variant }}
 
       - name: Build release
+        if: matrix.variant == 'release'
         run: ./build.py -vr all
 
       - name: Build debug
-        run: ./build.py -v all
+        if: matrix.variant == 'debug'
+        run: |
+          ./build.py -v native
+          ./build.py -v app
+
+      - name: Clean up Gradle caches
+        if: github.event_name != 'pull_request'
+        run: ./app/gradlew -p app --init-script "$GITHUB_WORKSPACE/.github/ci-cache.gradle.kts" help
 
       - name: Stop gradle daemon
         run: ./app/gradlew --stop
 
-      - name: Upload build artifact
+      - name: Upload Magisk APK
         uses: actions/upload-artifact@v7
         with:
-          name: ${{ github.sha }}
-          path: out
-          compression-level: 9
+          path: out/app-${{ matrix.variant }}.apk
+          archive: false
+
+      - name: Upload test APK
+        if: matrix.variant == 'release'
+        uses: actions/upload-artifact@v7
+        with:
+          path: out/test.apk
+          archive: false
 
       - name: Upload mapping and native debug symbols
         uses: actions/upload-artifact@v7
         with:
-          name: ${{ github.sha }}-symbols
-          path: app/apk/build/outputs
+          name: ${{ github.sha }}-${{ matrix.variant }}-symbols
+          path: |
+            app/apk/build/outputs
+            native/obj/*/local/*/magisk
+            native/obj/*/local/*/magiskboot
+            native/obj/*/local/*/magiskinit
+            native/obj/*/local/*/magiskpolicy
           compression-level: 9
+
+  cleanup-key:
+    name: Delete signing key
+    runs-on: ubuntu-24.04
+    needs: build
+    steps:
+      - name: Delete debug keystore
+        uses: geekyeggo/delete-artifact@v6
+        with:
+          name: debug.keystore
+          failOnError: false
 
   test-build:
     name: Test building on ${{ matrix.os }}
@@ -58,10 +136,10 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [windows-2025, ubuntu-24.04]
+        os: [windows-2025, macos-26, ubuntu-24.04-arm]
     steps:
       - name: Check out
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
         with:
           submodules: "recursive"
 
@@ -82,7 +160,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        version: [23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 36.1, "37.0"]
+        version: [24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 36.1, "37.0"]
         type: [""]
         include:
           - version: "CANARY"
@@ -90,12 +168,13 @@ jobs:
 
     steps:
       - name: Check out
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
 
       - name: Download build artifacts
         uses: actions/download-artifact@v8
         with:
-          name: ${{ github.sha }}
+          pattern: "*.apk"
+          merge-multiple: true
           path: out
 
       - name: Enable KVM group perms
@@ -122,16 +201,17 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        version: [23, 26, 28, 30]
+        version: [24, 26, 28, 30]
 
     steps:
       - name: Check out
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
 
       - name: Download build artifacts
         uses: actions/download-artifact@v8
         with:
-          name: ${{ github.sha }}
+          pattern: "*.apk"
+          merge-multiple: true
           path: out
 
       - name: Enable KVM group perms
@@ -166,12 +246,13 @@ jobs:
 
     steps:
       - name: Check out
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
 
       - name: Download build artifacts
         uses: actions/download-artifact@v8
         with:
-          name: ${{ github.sha }}
+          pattern: "*.apk"
+          merge-multiple: true
           path: out
 
       - name: Enable KVM group perms

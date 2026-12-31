@@ -44,24 +44,22 @@
     <string name="install_inactive_slot">Instalează în slotul inactiv (După OTA)</string>
     <string name="install_inactive_slot_msg">Dispozitivul va fi FORȚAT să booteze în slotul actual inactiv după repornire!\nFolosește această opțiune numai după terminarea OTA.\nContinui?</string>
     <string name="setup_title">Configurare suplimentară</string>
-    <string name="select_patch_file">Selectează și patchuiește un fișier</string>
-    <string name="patch_file_msg">Selectează o imagine brută (*.img) sau un fișier tar ODIN (*.tar)</string>
     <string name="reboot_delay_toast">Repornire în 5 secunde…</string>
     <string name="flash_screen_title">Instalare</string>
 
     <!--Superuser-->
-    <string name="su_request_title">Cerere de superutilizator</string>
-    <string name="touch_filtered_warning">Deoarece o aplicație ascunde o cerere de superutilizator, Magisk nu îți poate verifica răspunsul</string>
+
+
     <string name="deny">Refuză</string>
-    <string name="prompt">Solicită</string>
+
     <string name="grant">Acordă</string>
-    <string name="su_warning">Acordă acces complet la dispozitivul tău.\nRefuză dacă nu ești sigur!</string>
-    <string name="forever">Pentru totdeauna</string>
-    <string name="once">O singură dată</string>
-    <string name="tenmin">10 minute</string>
-    <string name="twentymin">20 de minute</string>
-    <string name="thirtymin">30 de minute</string>
-    <string name="sixtymin">60 de minute</string>
+
+
+
+
+
+
+
     <string name="su_allow_toast">Aplicației %1$s i-au fost acordate drepturi de superutilizator</string>
     <string name="su_deny_toast">Aplicației %1$s i-au fost refuzate drepturi de superutilizator</string>
     <string name="su_snack_grant">Drepturile de superutilizator pentru %1$s au fost acordate</string>
@@ -112,7 +110,6 @@
     <string name="module_state_restore">Restaurează</string>
     <string name="module_action_install_external">Instalează din spațiul de stocare</string>
     <string name="update_available">Actualizare disponibilă</string>
-    <string name="suspend_text_riru">Modul suspendat deoarece %1$s este activat</string>
     <string name="suspend_text_zygisk">Modul suspendat deoarece %1$s nu este activat</string>
     <string name="zygisk_module_unloaded">Modulul Zygisk nu a fost încărcat din cauza incompatibilității</string>
     <string name="module_empty">Niciun modul instalat</string>
@@ -127,10 +124,6 @@
     <string name="settings_dark_mode_dark">Mereu întunecat</string>
     <string name="settings_download_path_title">Cale de descărcare</string>
     <string name="settings_download_path_message">Fișierele vor fi salvate în %1$s</string>
-    <string name="settings_hide_app_title">Ascunde aplicația Magisk</string>
-    <string name="settings_hide_app_summary">Instalează o aplicație proxy cu ID aleatoriu pentru pachet și etichetă personalizată pentru aplicație</string>
-    <string name="settings_restore_app_title">Restaurează aplicația Magisk</string>
-    <string name="settings_restore_app_summary">Dezvăluie aplicația și restaurează APK-ul original</string>
     <string name="language">Limbă</string>
     <string name="system_default">(Implicită a sistemului)</string>
     <string name="settings_check_update_title">Caută actualizări</string>
@@ -148,32 +141,13 @@
     <string name="settings_hosts_title">Fișier hosts în afara partiției system</string>
     <string name="settings_hosts_summary">Suport pentru fișierul hosts în afara partiției system, în cazul aplicațiilor care blochează reclame</string>
     <string name="settings_hosts_toast">Modulul pentru fișierul hosts în afara partiției system, adăugat</string>
-    <string name="settings_app_name_hint">Nume nou</string>
-    <string name="settings_app_name_helper">Aplicația va fi reîmpachetată cu acest nume</string>
-    <string name="settings_app_name_error">Format nevalid</string>
-    <string name="settings_su_app_adb">Aplicații și ADB</string>
-    <string name="settings_su_app">Doar aplicații</string>
-    <string name="settings_su_adb">Doar ADB</string>
-    <string name="settings_su_disable">Dezactivat</string>
-    <string name="settings_su_request_10">10 secunde</string>
-    <string name="settings_su_request_15">15 secunde</string>
-    <string name="settings_su_request_20">20 de secunde</string>
-    <string name="settings_su_request_30">30 de secunde</string>
-    <string name="settings_su_request_45">45 de secunde</string>
-    <string name="settings_su_request_60">60 de secunde</string>
-    <string name="superuser_access">Acces pentru superutilizator</string>
-    <string name="auto_response">Răspuns automat</string>
-    <string name="request_timeout">Expirare pentru cerere</string>
     <string name="superuser_notification">Notificare de superutilizator</string>
-    <string name="settings_su_reauth_title">Reautentificare după actualizare</string>
-    <string name="settings_su_reauth_summary">Cere din nou permisiunile de superutilizator după actualizarea aplicațiilor</string>
-    <string name="settings_su_tapjack_title">Protecție față de tapjacking</string>
-    <string name="settings_su_tapjack_summary">Caseta de dialog pentru solicitarea permisiunilor de superutilizator nu va răspunde la input cât timp este ascunsă de orice altă fereastră sau suprapunere</string>
+
+
     <string name="settings_su_auth_title">Autentificarea utilizatorului</string>
     <string name="settings_su_auth_summary">Cere autentificarea utilizatorului în timpul cererilor de superutilizator</string>
     <string name="settings_su_auth_insecure">Nu este configurată nicio metodă de autentificare pe dispozitiv</string>
     <string name="settings_customization">Personalizare</string>
-    <string name="setting_add_shortcut_summary">Adaugă o comandă rapidă frumoasă în ecranul de pornire în cazul în care numele și pictograma sunt dificil de recunoscut după ascunderea aplicației</string>
     <string name="settings_doh_title">DNS prin HTTPS</string>
     <string name="settings_doh_description">Soluție ocolitoare pentru poisoningul DNS în anumite țări</string>
     <string name="settings_random_name_title">Randomizează numele ieșirii</string>
@@ -215,7 +189,6 @@
     <string name="flashing">Se scrie în memoria flash…</string>
     <string name="done">Terminat!</string>
     <string name="failure">Eșec!</string>
-    <string name="hide_app_title">Se ascunde aplicația Magisk…</string>
     <string name="open_link_failed_toast">Nu a fost găsită nicio aplicație pentru a deschide linkul</string>
     <string name="complete_uninstall">Finalizează dezinstalarea</string>
     <string name="restore_img">Restaurează imagini</string>
@@ -233,15 +206,9 @@
     <string name="unsupport_system_app_msg">Rularea acestei aplicații ca aplicație de sistem nu este suportată. Te rugăm să readuci aplicația într-o aplicație de utilizator.</string>
     <string name="unsupport_other_su_msg">A fost detectat un binar „su” care nu provine de la Magisk. Te rugăm să elimini orice soluție root concurentă și/sau să reinstalezi Magisk.</string>
     <string name="unsupport_external_storage_msg">Magisk este instalat în spațiul de stocare extern. Te rugăm să muți aplicația în spațiul de stocare intern.</string>
-    <string name="unsupport_nonroot_stub_msg">Aplicația Magisk ascunsă nu poate continua să funcționeze deoarece rootul a fost pierdut. Te rugăm să restaurezi APK-ul original.</string>
-    <string name="unsupport_nonroot_stub_title">@string/settings_restore_app_title</string>
     <string name="external_rw_permission_denied">Acordă permisiunea de stocare pentru a activa această funcționalitate</string>
     <string name="post_notifications_denied">Acordă permisiunea de notificări pentru a activa această funcționalitate</string>
     <string name="install_unknown_denied">Permite „instalarea de aplicații necunoscute” pentru a activa această funcționalitate</string>
-    <string name="add_shortcut_title">Adaugă comandă rapidă pe ecranul de pornire</string>
-    <string name="add_shortcut_msg">După ascunderea acestei aplicații, numele și pictograma acesteia ar putea deveni dificil de recunoscut. Vrei să adaugi o comandă rapidă frumoasă pe ecranul de pornire?</string>
     <string name="app_not_found">Nu s-a găsit nicio aplicație care să gestioneze această acțiune</string>
     <string name="reboot_apply_change">Repornește pentru a aplica modificările</string>
-    <string name="restore_app_confirmation">Acest lucru va restaura aplicația ascunsă în aplicația originală. Sigur vrei să faci asta?</string>
-
 </resources>

@@ -34,9 +34,6 @@ internal val Project.androidApp: ApplicationExtension
 private fun Project.androidComponents(configure: Action<AndroidComponentsExtension<*, *, *>>) =
     extensions.configure(AndroidComponentsExtension::class.java, configure)
 
-private val Project.androidComponents: AndroidComponentsExtension<*, *, *>
-    get() = extensions["androidComponents"] as AndroidComponentsExtension<*, *, *>
-
 internal fun Project.androidAppComponents(configure: Action<ApplicationAndroidComponentsExtension>) =
     extensions.configure(ApplicationAndroidComponentsExtension::class.java, configure)
 
@@ -48,11 +45,9 @@ fun Project.setupCommon() {
             }
         }
         buildToolsVersion = "37.0.0"
-        ndkPath = "${androidComponents.sdkComponents.sdkDirectory.get().asFile}/ndk/magisk"
-        ndkVersion = "30.0.15729638"
 
         defaultConfig.apply {
-            minSdk = 23
+            minSdk = 24
         }
 
         compileOptions.apply {
@@ -67,7 +62,6 @@ fun Project.setupCommon() {
                     "/META-INF/androidx/**",
                     "/META-INF/versions/**",
                     "/META-INF/native-image/**",
-                    "/org/bouncycastle/**",
                     "/org/apache/commons/**",
                     "/kotlin/**",
                     "/*.txt",
@@ -167,7 +161,6 @@ fun Project.setupCoreLib() {
             variant.sources.resources
                 ?.addGeneratedSourceDirectory(syncResources, SyncWithDir::outputFolder)
 
-            val stubTask = tasks.getByPath(":stub:transform${variantCapped}Apk")
             val syncAssets = tasks.register("sync${variantCapped}Assets", SyncWithDir::class) {
                 outputFolder.set(layout.buildDirectory.dir("$variantName/assets"))
                 into(outputFolder)
@@ -177,16 +170,6 @@ fun Project.setupCoreLib() {
                 from(rootFile("scripts")) {
                     include("util_functions.sh", "boot_patch.sh", "addon.d.sh",
                         "app_functions.sh", "uninstaller.sh", "module_installer.sh")
-                }
-                into("chromeos") {
-                    from(rootFile("tools/futility"))
-                    from(rootFile("tools/keys")) {
-                        include("kernel_data_key.vbprivk", "kernel.keyblock")
-                    }
-                }
-                from(stubTask) {
-                    include { it.name.endsWith(".apk") }
-                    rename { "stub.apk" }
                 }
                 filesMatching("**/util_functions.sh") {
                     filter {
@@ -248,6 +231,7 @@ fun Project.setupAppCommon() {
         packaging {
             jniLibs {
                 useLegacyPackaging = true
+                keepDebugSymbols += "**/*.so"
             }
         }
     }
@@ -269,8 +253,7 @@ fun Project.setupAppCommon() {
                 // Always add a transformation to set comments on the APK
                 this.transformations.add {
                     it.eocdComment = ("version=${Config.version}\n" +
-                            "versionCode=${Config.versionCode}\n" +
-                            "stubVersion=${Config.stubVersion}\n").toByteArray()
+                            "versionCode=${Config.versionCode}\n").toByteArray()
                 }
             }
 
@@ -286,12 +269,10 @@ fun Project.setupMainApk() {
 
         defaultConfig {
             applicationId = "com.topjohnwu.magisk"
-            vectorDrawables.useSupportLibrary = true
             versionName = Config.version
             versionCode = Config.versionCode
             ndk {
                 abiFilters += ABI_SUPPORT_LIST
-                debugSymbolLevel = "FULL"
             }
         }
     }

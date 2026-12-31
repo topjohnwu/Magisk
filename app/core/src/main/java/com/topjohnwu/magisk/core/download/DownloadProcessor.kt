@@ -1,23 +1,19 @@
 package com.topjohnwu.magisk.core.download
 
 import android.net.Uri
-import com.topjohnwu.magisk.StubApk
-import com.topjohnwu.magisk.core.R
-import com.topjohnwu.magisk.core.isRunningAsStub
-import com.topjohnwu.magisk.core.ktx.cachedFile
 import com.topjohnwu.magisk.core.ktx.copyAll
 import com.topjohnwu.magisk.core.ktx.copyAndClose
-import com.topjohnwu.magisk.core.ktx.withInOut
-import com.topjohnwu.magisk.core.ktx.writeTo
-import com.topjohnwu.magisk.core.tasks.AppMigration
 import com.topjohnwu.magisk.core.utils.MediaStoreUtils.outputStream
 import com.topjohnwu.magisk.utils.APKInstall
 import org.apache.commons.compress.archivers.zip.ZipArchiveEntry
 import org.apache.commons.compress.archivers.zip.ZipArchiveOutputStream
 import org.apache.commons.compress.archivers.zip.ZipFile
+import java.io.File
 import java.io.IOException
 import java.io.InputStream
 import java.io.OutputStream
+import java.io.RandomAccessFile
+import java.nio.channels.Channels
 
 class DownloadProcessor(notifier: DownloadNotifier) : DownloadNotifier by notifier {
 
@@ -31,52 +27,32 @@ class DownloadProcessor(notifier: DownloadNotifier) : DownloadNotifier by notifi
 
     suspend fun handleApp(stream: InputStream, subject: Subject.App) {
         val external = subject.file.outputStream()
+        val session = APKInstall.startSession(context)
+        stream.copyAndClose(TeeOutputStream(external, session.openStream(context)))
+        subject.intent = session.waitIntent()
+    }
 
-        if (isRunningAsStub) {
-            val updateApk = StubApk.update(context)
-            try {
-                // Download full APK to stub update path
-                stream.copyAndClose(TeeOutputStream(external, updateApk.outputStream()))
-
-                // Also upgrade stub
-                notifyUpdate(subject.notifyId) {
-                    it.setProgress(0, 0, true)
-                        .setContentTitle(context.getString(R.string.hide_app_title))
-                        .setContentText("")
-                }
-
-                // Extract stub
-                val apk = context.cachedFile("stub.apk")
-                ZipFile.Builder().setFile(updateApk).get().use { zf ->
-                    apk.delete()
-                    zf.getInputStream(zf.getEntry("assets/stub.apk")).writeTo(apk)
-                }
-
-                // Patch and install
-                subject.intent = AppMigration.upgradeStub(context, apk)
-                    ?: throw IOException("HideAPK patch error")
-                apk.delete()
-            } catch (e: Exception) {
-                // If any error occurred, do not let stub load the new APK
-                updateApk.delete()
-                throw e
-            }
-        } else {
-            val session = APKInstall.startSession(context)
-            stream.copyAndClose(TeeOutputStream(external, session.openStream(context)))
-            subject.intent = session.waitIntent()
+    private suspend fun InputStream.withModuleZip(block: suspend (ZipFile) -> Unit) = use { src ->
+        val tmp = File.createTempFile("module-", ".zip", context.cacheDir)
+        val archive = try {
+            RandomAccessFile(tmp, "rw")
+        } catch (e: IOException) {
+            tmp.delete()
+            throw e
+        }
+        archive.use {
+            // Unlink before downloading so the ZIP cannot outlive the open channel.
+            if (!tmp.delete()) throw IOException("Cannot unlink temporary module ZIP")
+            val channel = archive.channel
+            src.copyAll(Channels.newOutputStream(channel))
+            channel.position(0)
+            ZipFile.builder().setSeekableByteChannel(channel).get().use { block(it) }
         }
     }
 
     suspend fun handleModule(src: InputStream, file: Uri) {
-        val tmp = context.cachedFile("module.zip")
-        try {
-            // First download the entire zip into cache so we can process it
-            src.writeTo(tmp)
-
-            val input = ZipFile.Builder().setFile(tmp).get()
-            val output = ZipArchiveOutputStream(file.outputStream())
-            withInOut(input, output) { zin, zout ->
+        src.withModuleZip { zin ->
+            ZipArchiveOutputStream(file.outputStream()).use { zout ->
                 zout.putArchiveEntry(ZipArchiveEntry("META-INF/"))
                 zout.closeArchiveEntry()
                 zout.putArchiveEntry(ZipArchiveEntry("META-INF/com/"))
@@ -97,8 +73,6 @@ class DownloadProcessor(notifier: DownloadNotifier) : DownloadNotifier by notifi
                 // Then simply copy all entries to output
                 zin.copyRawEntries(zout) { entry -> !entry.name.startsWith("META-INF") }
             }
-        } finally {
-            tmp.delete()
         }
     }
 

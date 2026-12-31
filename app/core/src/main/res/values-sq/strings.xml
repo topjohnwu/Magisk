@@ -38,25 +38,23 @@
     <string name="manager_download_install">Shtypni për të shkarkuar dhe instaluar</string>
     <string name="direct_install">Instalim direkt (I rekomanduar)</string>    <string name="install_inactive_slot">Instalo në slotin joaktiv (Pas OTA)</string>    <string name="install_inactive_slot_msg">Pajisja juaj do të DETYROHET të ndizet në slotin aktual joaktiv pas rinisjes!\nPërdoreni këtë opsion vetëm pasi të ketë përfunduar OTA.\nVazhdoni?</string>
     <string name="setup_title">Konfigurim shtesë</string>
-    <string name="select_patch_file">Zgjidhni dhe arnoni një skedar</string>
-    <string name="patch_file_msg">Zgjidhni një imazh raw (*.img), një ODIN tarfile (*.tar) ose një payload.bin (*.bin)</string>
     <string name="reboot_delay_toast">Duke u rinisur pas 5 sekondave…</string>
     <string name="flash_screen_title">Instalimi</string>
 
     <!--Superuser-->
-    <string name="su_request_title">Ky aplikacion po kërkon leje root. Kjo i jep akses të plotë pajisjes suaj. Mohoni nëse nuk jeni të sigurt!</string>
-    <string name="touch_filtered_warning">Për shkak se një aplikacion po mbulon kërkesën e Superpërdoruesit, Magisk nuk mund të verifikojë përgjigjen tuaj.</string>
+
+
     <string name="deny">Refuzo</string>
-    <string name="prompt">Pyet</string>
+
     <string name="restrict">Kufizo</string>
     <string name="grant">Lejo</string>
-    <string name="su_warning">Jep akses të plotë në pajisjen tuaj.\nRefuzojeni nëse nuk jeni të sigurt!</string>
-    <string name="forever">Përgjithmonë</string>
-    <string name="once">Një herë</string>
-    <string name="tenmin">10 min</string>
-    <string name="twentymin">20 min</string>
-    <string name="thirtymin">30 min</string>
-    <string name="sixtymin">60 min</string>
+
+
+
+
+
+
+
     <string name="su_allow_toast">%1$s iu dhanë të drejtat e Superpërdoruesit</string>
     <string name="su_deny_toast">%1$s iu mohuan të drejtat e Superpërdoruesit</string>
     <string name="su_snack_grant">Të drejtat e Superpërdoruesit për %1$s u lejuan</string>
@@ -116,7 +114,6 @@
     <string name="module_state_restore">Rikthe</string>
     <string name="module_action_install_external">Instalo nga hapësira ruajtëse</string>
     <string name="update_available">Përditësim i disponueshëm</string>
-    <string name="suspend_text_riru">Moduli është pezulluar sepse %1$s është i aktivizuar</string>
     <string name="suspend_text_zygisk">Moduli është pezulluar sepse %1$s nuk është i aktivizuar</string>
     <string name="zygisk_module_unloaded">Moduli Zygisk nuk u ngarkua për shkak të papajtueshmërisë</string>
     <string name="module_empty">Asnjë modul i instaluar</string>
@@ -131,10 +128,6 @@
     <string name="settings_dark_mode_dark">Gjithmonë e errët</string>
     <string name="settings_download_path_title">Shtegu i shkarkimit</string>
     <string name="settings_download_path_message">Skedarët do të ruhen në %1$s</string>
-    <string name="settings_hide_app_title">Fshih aplikacionin Magisk</string>
-    <string name="settings_hide_app_summary">Instalo një aplikacion proxy me një ID pakete të rastësishme dhe emër të personalizuar</string>
-    <string name="settings_restore_app_title">Rikthe aplikacionin Magisk</string>
-    <string name="settings_restore_app_summary">Shfaq aplikacionin dhe rikthe APK-në origjinale</string>
     <string name="language">Gjuha</string>
     <string name="system_default">(E paracaktuar e sistemit)</string>
     <string name="settings_check_update_title">Kontrollo për përditësime</string>
@@ -153,27 +146,9 @@
     <string name="settings_hosts_title">Hosts pa sistem (Systemless)</string>
     <string name="settings_hosts_summary">Mbështetje për skedarët hosts për aplikacionet e bllokimit të reklamave</string>
     <string name="settings_hosts_toast">U shtua moduli systemless hosts</string>
-    <string name="settings_app_name_hint">Emri i ri</string>
-    <string name="settings_app_name_helper">Aplikacioni do të ri-paketohet me këtë emër</string>
-    <string name="settings_app_name_error">Format i pavlefshëm</string>
-    <string name="settings_su_app_adb">Aplikacionet dhe ADB</string>
-    <string name="settings_su_app">Vetëm aplikacionet</string>
-    <string name="settings_su_adb">Vetëm ADB</string>
-    <string name="settings_su_disable">Çaktivizuar</string>
-    <string name="settings_su_request_10">10 sekonda</string>
-    <string name="settings_su_request_15">15 sekonda</string>
-    <string name="settings_su_request_20">20 sekonda</string>
-    <string name="settings_su_request_30">30 sekonda</string>
-    <string name="settings_su_request_45">45 sekonda</string>
-    <string name="settings_su_request_60">60 sekonda</string>
-    <string name="superuser_access">Aksesi Superpërdorues</string>
-    <string name="auto_response">Përgjigje automatike</string>
-    <string name="request_timeout">Koha e kërkesës mbaroi</string>
     <string name="superuser_notification">Njoftimet e Superpërdoruesit</string>
-    <string name="settings_su_reauth_title">Ri-autentikohu pas përditësimit</string>
-    <string name="settings_su_reauth_summary">Kërko përsëri leje Superpërdoruesi pas përditësimit të aplikacioneve</string>
-    <string name="settings_su_tapjack_title">Mbrojtja nga Tapjacking</string>
-    <string name="settings_su_tapjack_summary">Dialogu i kërkesës për Superpërdorues nuk do t\'u përgjigjet prekjeve kur mbulohet nga ndonjë dritare ose shtresë tjetër</string>
+
+
     <string name="settings_su_auth_title">Autentikimi i përdoruesit</string>
     <string name="settings_su_auth_summary">Kërko autentikim të përdoruesit gjatë kërkesave për Superpërdorues</string>
     <string name="settings_su_auth_insecure">Asnjë metodë autentikimi nuk është konfiguruar në pajisje</string>
@@ -187,7 +162,6 @@
     <string name="color_mode_monet_system">Monet (Sistemi)</string>
     <string name="color_mode_monet_light">Monet (E hapur)</string>
     <string name="color_mode_monet_dark">Monet (E errët)</string>
-    <string name="setting_add_shortcut_summary">Shto një shkurtore në ekranin kryesor në rast se emri dhe ikona janë të vështira për t\'u njohur pas fshehjes së aplikacionit</string>
     <string name="settings_doh_title">DNS mbi HTTPS (DoH)</string>
     <string name="settings_doh_description">Zgjidhje për helmimin e DNS në disa vende</string>
     <string name="settings_random_name_title">Emër i rastësishëm i daljes</string>
@@ -228,7 +202,6 @@
     <string name="flashing">Duke u flash-uar…</string>    <string name="done">U krye!</string>
     <string name="done_action">U krye veprimi i %1$s</string>
     <string name="failure">Dështoi!</string>
-    <string name="hide_app_title">Duke fshehur aplikacionin Magisk…</string>
     <string name="open_link_failed_toast">Nuk u gjet asnjë aplikacion për të hapur lidhjen</string>
     <string name="complete_uninstall">Çinstalim i plotë</string>
     <string name="restore_img">Rikthe imazhet</string>
@@ -246,15 +219,9 @@
     <string name="unsupport_system_app_msg">Ekzekutimi i këtij aplikacioni si aplikacion sistemi nuk mbështetet. Ju lutemi kthejeni aplikacionin në një aplikacion përdoruesi.</string>
     <string name="unsupport_other_su_msg">Është zbuluar një binar \"su\" që nuk është nga Magisk. Ju lutemi hiqni çdo zgjidhje tjetër root dhe/ose ri-instaloni Magisk.</string>
     <string name="unsupport_external_storage_msg">Magisk është i instaluar në hapësirën e jashtme. Ju lutemi kalojeni aplikacionin në hapësirën e brendshme.</string>
-    <string name="unsupport_nonroot_stub_msg">Aplikacioni i fshehur Magisk nuk mund të vazhdojë të punojë sepse root u humb. Ju lutemi rikthejeni APK-në origjinale.</string>
-    <string name="unsupport_nonroot_stub_title">@string/settings_restore_app_title</string>
     <string name="external_rw_permission_denied">Jepni lejen e ruajtjes (storage) për të aktivizuar këtë funksion</string>
     <string name="post_notifications_denied">Jepni lejen e njoftimeve për të aktivizuar këtë funksion</string>
     <string name="install_unknown_denied">Lejoni \"Instalimin e aplikacioneve të panjohura\" për të aktivizuar këtë funksion</string>
-    <string name="add_shortcut_title">Shto shkurtore në ekranin kryesor</string>
-    <string name="add_shortcut_msg">Pas fshehjes së këtij aplikacioni, emri dhe ikona e tij mund të bëhen të vështira për t\'u njohur. Dëshironi të shtoni një shkurtore në ekranin kryesor?</string>
     <string name="app_not_found">Nuk u gjet asnjë aplikacion për të kryer këtë veprim</string>
     <string name="reboot_apply_change">Rinisni pajisjen për të aplikuar ndryshimet</string>
-    <string name="restore_app_confirmation">Kjo do të rikthejë aplikacionin e fshehur në aplikacionin origjinal. Jeni të sigurt që dëshironi ta bëni këtë?</string>
-
 </resources>

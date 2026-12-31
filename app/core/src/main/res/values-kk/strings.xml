@@ -44,24 +44,22 @@
     <string name="install_inactive_slot">Белсенді емес слотқа орнату (OTA-дан кейін)</string>
     <string name="install_inactive_slot_msg">Құрылғыңыз белсенді емес слотқа МӘЖБҮРЛІ ТҮРДЕ қайта жүктеледі!\nБұл тәсілді тек OTA жаңартуынан кейін қолданыңыз.\nЖалғастырасыз ба?</string>
     <string name="setup_title">Қосымша баптау</string>
-    <string name="select_patch_file">Файл таңдап, патчтау</string>
-    <string name="patch_file_msg">Жад бөлімінің бейнесін (*.img), ODIN мұрағатын (*.tar) немесе payload.bin (*.bin) файлын таңдаңыз</string>
     <string name="reboot_delay_toast">5 секундтан кейін қайта жүктеледі…</string>
     <string name="flash_screen_title">Орнату</string>
 
     <!--Superuser-->
-    <string name="su_request_title">Superuser құқығына сұраным</string>
-    <string name="touch_filtered_warning">Өзге қолданба Magisk терезесін бүркегендіктен, Superuser құқығына сұраным қабылданбады</string>
+
+
     <string name="deny">Бас тарту</string>
-    <string name="prompt">Сұрау</string>
+
     <string name="grant">Беру</string>
-    <string name="su_warning">Құрылғыңызға шексіз рұқсат бергелі жатырсыз.\nСенімді болмасаңыз, бас тартыңыз!</string>
-    <string name="forever">Әрдайым</string>
-    <string name="once">Бір рет</string>
-    <string name="tenmin">10 минут</string>
-    <string name="twentymin">20 минут</string>
-    <string name="thirtymin">30 минут</string>
-    <string name="sixtymin">60 минут</string>
+
+
+
+
+
+
+
     <string name="su_allow_toast">%1$s Superuser құқығын алды</string>
     <string name="su_deny_toast">%1$s Superuser құқығын алмады</string>
     <string name="su_snack_grant">%1$s қолданбасына Superuser құқығы берілді</string>
@@ -112,7 +110,6 @@
     <string name="module_state_restore">Қалпына келтіру</string>
     <string name="module_action_install_external">Құрылғы жадынан орнату</string>
     <string name="update_available">Жаңарту қолжетімді</string>
-    <string name="suspend_text_riru">Модуль сөндірілді, себебі %1$s қосылған</string>
     <string name="suspend_text_zygisk">Модуль сөндірілді, себебі %1$s қосылмаған</string>
     <string name="zygisk_module_unloaded">Zygisk модулі үйлеспегендіктен жүктелмеді</string>
     <string name="module_empty">Еш модуль орнатылған жоқ</string>
@@ -127,10 +124,6 @@
     <string name="settings_dark_mode_dark">Әрдайым қараңғы</string>
     <string name="settings_download_path_title">Жүктеу бумасы</string>
     <string name="settings_download_path_message">Файлдар %1$s бумасына сақталады</string>
-    <string name="settings_hide_app_title">Magisk қолданбасын жасыру</string>
-    <string name="settings_hide_app_summary">Қолданба атауын өзгертіп, кездейсоқ десте атауы бар APK файлын құрастыру</string>
-    <string name="settings_restore_app_title">Magisk қолданбасын қалпына келтіру</string>
-    <string name="settings_restore_app_summary">Қолданбаны жасырын күйден шығарып, түпнұсқа APK орнату</string>
     <string name="language">Тіл</string>
     <string name="system_default">(Жүйедегідей)</string>
     <string name="settings_check_update_title">Жаңартуды тексеру</string>
@@ -148,32 +141,13 @@
     <string name="settings_hosts_title">Жүйеден тыс hosts</string>
     <string name="settings_hosts_summary">Жарнама өшіретін қолданбалар үшін /system бөлімінен тыс hosts файлын қолдану</string>
     <string name="settings_hosts_toast">Жүйеден тыс hosts модулі қосылды</string>
-    <string name="settings_app_name_hint">Жаңа атау</string>
-    <string name="settings_app_name_helper">Қолданбаның қайта құрылған нұсқасы осы атауға ие болады</string>
-    <string name="settings_app_name_error">Жарамсыз пішім</string>
-    <string name="settings_su_app_adb">Қолданбалар мен ADB</string>
-    <string name="settings_su_app">Қолданбалар ғана</string>
-    <string name="settings_su_adb">ADB ғана</string>
-    <string name="settings_su_disable">Сөндірулі</string>
-    <string name="settings_su_request_10">10 секунд</string>
-    <string name="settings_su_request_15">15 секунд</string>
-    <string name="settings_su_request_20">20 секунд</string>
-    <string name="settings_su_request_30">30 секунд</string>
-    <string name="settings_su_request_45">45 секунд</string>
-    <string name="settings_su_request_60">60 секунд</string>
-    <string name="superuser_access">Superuser құқығына рұқсат</string>
-    <string name="auto_response">Сұранымға әдепкі жауап</string>
-    <string name="request_timeout">Сұранымның күту уақыты</string>
     <string name="superuser_notification">Superuser мәлімдемесі</string>
-    <string name="settings_su_reauth_title">Жаңартудан кейін қайта растау</string>
-    <string name="settings_su_reauth_summary">Әлдебір қолданба жаңартылғаннан кейін оның Superuser құқығын қайта растау</string>
-    <string name="settings_su_tapjack_title">Қабаттасудан қорғау</string>
-    <string name="settings_su_tapjack_summary">Өзге қолданба Magisk терезесін бүркесе, Superuser құқығын беру батырмасы сөндіріледі (tapjacking шабуылына жол бермеу үшін)</string>
+
+
     <string name="settings_su_auth_title">Қолданушыны растау</string>
     <string name="settings_su_auth_summary">Superuser құқығына сұраным келгенде қолданушының құпиясөзін не биометриялық дерегін сұрау</string>
     <string name="settings_su_auth_insecure">Бұл құрылғыда аутентификация әдісі орнатылмаған</string>
     <string name="settings_customization">Сыртқы көрініс</string>
-    <string name="setting_add_shortcut_summary">Жасырылған қолданбаны табу қиын болса, бастапқы экранға ыңғайлы таңбаша қосуға болады</string>
     <string name="settings_doh_title">HTTPS арқылы DNS</string>
     <string name="settings_doh_description">Кейбір елдерде қолданылатын жалған DNS-тен қорғау</string>
 
@@ -213,7 +187,6 @@
     <string name="flashing">Орнатуда…</string>
     <string name="done">Дайын!</string>
     <string name="failure">Қате!</string>
-    <string name="hide_app_title">Magisk қолданбасын жасыруда…</string>
     <string name="open_link_failed_toast">Сілтемені аша алатын қолданба табылмады</string>
     <string name="complete_uninstall">Толығымен жою</string>
     <string name="restore_img">Жад бөлімдерін қалпына келтіру</string>
@@ -231,15 +204,9 @@
     <string name="unsupport_system_app_msg">Бұл қолданба жүйе қолданбасы ретінде жұмыс істей алмайды. Оны қалыпты қолданба ретінде қайта орнатыңыз.</string>
     <string name="unsupport_other_su_msg">Magisk өзге бағдарламаға тиесілі \"su\" файлын анықтады. Қайшы келетін root қолданбасын жойып, Magisk-ті қайта орнатыңыз.</string>
     <string name="unsupport_external_storage_msg">Magisk қолданбасы сыртқы жадқа орнатылды. Қолданбаны ішкі жадқа жылжытыңыз.</string>
-    <string name="unsupport_nonroot_stub_msg">Root құқығы жоғалғандықтан, жасырылған Magisk қолданбасы жұмыс істей алмайды. Түпнұсқа APK файлын орнатыңыз.</string>
-    <string name="unsupport_nonroot_stub_title">@string/settings_restore_app_title</string>
     <string name="external_rw_permission_denied">Мүмкіндікті қолдану үшін құрылғы жадына рұқсат беріңіз</string>
     <string name="post_notifications_denied">Мүмкіндікті қолдану үшін мәлімдеме жіберуге рұқсат беріңіз</string>
     <string name="install_unknown_denied">Мүмкіндікті қолдану үшін "белгісіз қолданбаларды орнатуға" рұқсат беріңіз</string>
-    <string name="add_shortcut_title">Бастапқы экранға таңбаша қосу</string>
-    <string name="add_shortcut_msg">Қолданба жасырылғаннан кейін, оның атауы мен таңбашасын тану қиын болуы мүмкін. Бастапқы экранға ыңғайлы таңбаша қосу керек пе?</string>
     <string name="app_not_found">Бұл әрекетті орындай алатын қолданба табылмады</string>
     <string name="reboot_apply_change">Өзгерістерді қолдану үшін құрылғыны қайта қосыңыз</string>
-    <string name="restore_app_confirmation">Сөйтсеңіз, жасырын қолданба түпнұсқа қолданбаға айналады. Мұны істеу керек екеніне сенімдісіз бе?</string>
-
 </resources>

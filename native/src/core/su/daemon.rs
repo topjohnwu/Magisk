@@ -1,48 +1,34 @@
-use super::connect::SuAppContext;
 use super::db::RootSettings;
-use crate::daemon::{AID_ROOT, AID_SHELL, MagiskD, to_app_id, to_user_id};
-use crate::db::{DbSettings, MultiuserMode, RootAccess};
+use crate::daemon::{AID_APP_START, AID_ROOT, MagiskD, to_app_id, to_user_id};
+use crate::db::{DbSettings, MultiuserMode};
 use crate::ffi::{SuPolicy, SuRequest, exec_root_shell};
-use crate::socket::IpcRead;
+use crate::socket::{IpcRead, UnixSocketExt};
 use base::{LoggedResult, ResultExt, WriteExt, debug, error, exit_on_error, libc, warn};
-use std::os::fd::IntoRawFd;
+use std::os::fd::{AsRawFd, IntoRawFd};
 use std::os::unix::net::{UCred, UnixStream};
 use std::sync::Arc;
 use std::time::{Duration, Instant};
-
-#[allow(unused_imports)]
-use std::os::fd::AsRawFd;
-use std::sync::nonpoison::Mutex;
-
-const DEFAULT_SHELL: &str = "/system/bin/sh";
 
 impl Default for SuRequest {
     fn default() -> Self {
         SuRequest {
             target_uid: AID_ROOT,
             target_pid: -1,
-            login: false,
             keep_env: false,
             drop_cap: false,
-            shell: DEFAULT_SHELL.to_string(),
-            command: "".to_string(),
+            command: vec![],
             context: "".to_string(),
             gids: vec![],
         }
     }
 }
 
+#[derive(Clone)]
 pub struct SuInfo {
     pub(super) uid: i32,
-    pub(super) eval_uid: i32,
-    pub(super) mgr_pkg: String,
     pub(super) mgr_uid: i32,
+    pub(super) settings: RootSettings,
     cfg: DbSettings,
-    access: Mutex<AccessInfo>,
-}
-
-struct AccessInfo {
-    settings: RootSettings,
     timestamp: Instant,
 }
 
@@ -50,19 +36,9 @@ impl Default for SuInfo {
     fn default() -> Self {
         SuInfo {
             uid: -1,
-            eval_uid: -1,
-            cfg: Default::default(),
-            mgr_pkg: Default::default(),
             mgr_uid: -1,
-            access: Default::default(),
-        }
-    }
-}
-
-impl Default for AccessInfo {
-    fn default() -> Self {
-        AccessInfo {
             settings: Default::default(),
+            cfg: Default::default(),
             timestamp: Instant::now(),
         }
     }
@@ -70,37 +46,21 @@ impl Default for AccessInfo {
 
 impl SuInfo {
     fn allow(uid: i32) -> SuInfo {
-        let access = RootSettings {
+        let settings = RootSettings {
             policy: SuPolicy::Allow,
-            log: false,
-            notify: false,
+            ..Default::default()
         };
         SuInfo {
             uid,
-            access: Mutex::new(AccessInfo::new(access)),
+            settings,
             ..Default::default()
         }
     }
 
     fn deny(uid: i32) -> SuInfo {
-        let access = RootSettings {
-            policy: SuPolicy::Deny,
-            log: false,
-            notify: false,
-        };
         SuInfo {
             uid,
-            access: Mutex::new(AccessInfo::new(access)),
             ..Default::default()
-        }
-    }
-}
-
-impl AccessInfo {
-    fn new(settings: RootSettings) -> AccessInfo {
-        AccessInfo {
-            settings,
-            timestamp: Instant::now(),
         }
     }
 
@@ -108,8 +68,11 @@ impl AccessInfo {
         self.timestamp.elapsed() < Duration::from_secs(3)
     }
 
-    fn refresh(&mut self) {
-        self.timestamp = Instant::now();
+    fn refresh(&self) -> SuInfo {
+        SuInfo {
+            timestamp: Instant::now(),
+            ..self.clone()
+        }
     }
 }
 
@@ -132,70 +95,59 @@ impl MagiskD {
         };
 
         let info = self.get_su_info(cred.uid as i32);
-        {
-            let mut access = info.access.lock();
 
-            // Talk to su manager
-            let mut app = SuAppContext {
-                cred,
-                request: &req,
-                info: &info,
-                settings: &mut access.settings,
-                sdk_int: self.sdk_int(),
-            };
-            app.connect_app();
+        // Talk to su manager
+        self.notify_app(&cred, &info, &req);
 
-            // Before unlocking, refresh the timestamp
-            access.refresh();
-
-            if access.settings.policy == SuPolicy::Restrict {
-                req.drop_cap = true;
-            }
-
-            if access.settings.policy == SuPolicy::Deny {
+        match info.settings.policy {
+            SuPolicy::Restrict => req.drop_cap = true,
+            SuPolicy::Allow => {}
+            _ => {
                 warn!("su: request rejected ({})", info.uid);
                 client.write_pod(&SuPolicy::Deny.repr).ok();
                 return;
             }
         }
 
-        // At this point, the root access is granted.
-        // Fork a child root process and monitor its exit value.
-        let child = unsafe { libc::fork() };
-        if child == 0 {
-            debug!("su: fork handler");
-
-            // Abort upon any error occurred
-            exit_on_error(true);
-
-            // ack
-            client.write_pod(&0).ok();
-
-            exec_root_shell(
-                client.into_raw_fd(),
-                cred.pid.unwrap_or(-1),
-                &mut req,
-                info.cfg.mnt_ns,
-            );
+        // Finish blocking I/O on the request worker before handing off to epoll.
+        let Some(monitor) = &self.child_monitor else {
             return;
-        }
-        if child < 0 {
-            error!("su: fork failed, abort");
-            return;
-        }
-
-        // Wait result
-        debug!("su: waiting child pid=[{}]", child);
-        let mut status = 0;
-        let code = unsafe {
-            if libc::waitpid(child, &mut status, 0) > 0 {
-                libc::WEXITSTATUS(status)
-            } else {
-                -1
-            }
         };
-        debug!("su: return code=[{}]", code);
-        client.write_pod(&code).ok();
+        if client.write_pod(&0).log().is_err() {
+            return;
+        }
+        let mut stdio = [None, None, None];
+        for fd in &mut stdio {
+            let Ok(received) = client.recv_fd().log() else {
+                return;
+            };
+            *fd = received;
+        }
+        if client.set_nonblocking(true).log().is_err() {
+            return;
+        }
+
+        let mode = info.cfg.mnt_ns;
+        monitor.spawn(client, move |client| {
+            let child = unsafe { libc::fork() };
+            if child == 0 {
+                exit_on_error(true);
+                let fds = stdio.map(|fd| fd.map_or(-1, IntoRawFd::into_raw_fd));
+                exec_root_shell(
+                    client.as_raw_fd(),
+                    &fds,
+                    cred.pid.unwrap_or(-1),
+                    &mut req,
+                    mode,
+                );
+                unsafe { libc::_exit(1) };
+            }
+            if child < 0 {
+                error!("su: fork failed, abort");
+                return -1;
+            }
+            child
+        });
     }
 
     fn get_su_info(&self, uid: i32) -> Arc<SuInfo> {
@@ -204,8 +156,10 @@ impl MagiskD {
         }
 
         let cached = self.cached_su_info.load();
-        if cached.uid == uid && cached.access.lock().is_fresh() {
-            return cached;
+        if cached.uid == uid && cached.is_fresh() {
+            let info = Arc::new(cached.refresh());
+            self.cached_su_info.store(info.clone());
+            return info;
         }
 
         let info = self.build_su_info(uid);
@@ -219,7 +173,7 @@ impl MagiskD {
             let cfg = self.get_db_settings()?;
 
             // Check multiuser settings
-            let eval_uid = match cfg.multiuser_mode {
+            let mut eval_uid = match cfg.multiuser_mode {
                 MultiuserMode::OwnerOnly => {
                     if to_user_id(uid) != 0 {
                         return Ok(Arc::new(SuInfo::deny(uid)));
@@ -229,53 +183,38 @@ impl MagiskD {
                 MultiuserMode::OwnerManaged => to_app_id(uid),
                 _ => uid,
             };
-
-            let mut access = RootSettings::default();
-            self.get_root_settings(eval_uid, &mut access)?;
-
-            // We need to talk to the manager, get the app info
-            let (mgr_uid, mgr_pkg) =
-                if access.policy == SuPolicy::Query || access.log || access.notify {
-                    self.get_manager(to_user_id(eval_uid), true)
-                } else {
-                    (-1, String::new())
-                };
-
-            // If it's the manager, allow it silently
-            if to_app_id(uid) == to_app_id(mgr_uid) {
-                return Ok(Arc::new(SuInfo::allow(uid)));
+            if to_app_id(eval_uid) < AID_APP_START {
+                eval_uid = to_app_id(eval_uid);
             }
 
-            // Check su access settings
-            match cfg.root_access {
-                RootAccess::Disabled => {
-                    warn!("Root access is disabled!");
-                    return Ok(Arc::new(SuInfo::deny(uid)));
-                }
-                RootAccess::AdbOnly if uid != AID_SHELL => {
-                    warn!("Root access limited to ADB only!");
-                    return Ok(Arc::new(SuInfo::deny(uid)));
-                }
-                RootAccess::AppsOnly if uid == AID_SHELL => {
-                    warn!("Root access is disabled for ADB!");
-                    return Ok(Arc::new(SuInfo::deny(uid)));
-                }
-                _ => {}
-            };
+            let mut settings = RootSettings::default();
+            self.get_root_settings(eval_uid, &mut settings)?;
 
-            // If still not determined, check if manager exists
-            if access.policy == SuPolicy::Query && mgr_uid < 0 {
-                return Ok(Arc::new(SuInfo::deny(uid)));
+            let mut mgr_uid = self.get_manager_uid(to_user_id(eval_uid));
+            if mgr_uid < 0 && to_app_id(eval_uid) < AID_APP_START {
+                for user in self.get_users() {
+                    mgr_uid = self.get_manager_uid(user);
+                    if mgr_uid >= 0 {
+                        break;
+                    }
+                }
+            }
+
+            if mgr_uid < 0 {
+                settings.log = false;
+                settings.notify = false;
+            } else if to_app_id(uid) == to_app_id(mgr_uid) {
+                // If it's the manager, allow it silently
+                return Ok(Arc::new(SuInfo::allow(uid)));
             }
 
             // Finally, the SuInfo
             Ok(Arc::new(SuInfo {
                 uid,
-                eval_uid,
-                mgr_pkg,
                 mgr_uid,
+                settings,
                 cfg,
-                access: Mutex::new(AccessInfo::new(access)),
+                timestamp: Instant::now(),
             }))
         }();
 

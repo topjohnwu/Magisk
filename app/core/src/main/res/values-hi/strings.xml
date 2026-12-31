@@ -44,24 +44,22 @@
     <string name="install_inactive_slot">निष्क्रिय स्लॉट में इंस्टॉल करें (OTA के बाद)</string>
     <string name="install_inactive_slot_msg">आपका डिवाइस रीबूट होने के बाद वर्तमान निष्क्रिय स्लॉट में बूट करने के लिए मजबूर किया जाएगा!\n इस विकल्प का उपयोग सिर्फ OTA हो जाने के बाद करें।\n जारी रखें?</string>
     <string name="setup_title">अतिरिक्त सेटअप</string>
-    <string name="select_patch_file">एक फ़ाइल का चयन और पैच करें</string>
-    <string name="patch_file_msg">एक रॉ छवि (* .img) या एक ODIN tarfile (* .tar) का चयन करें</string>
     <string name="reboot_delay_toast">5 सेकंड में रिबूट हो रहा है...</string>
     <string name="flash_screen_title">इंस्टॉलेशन</string>
 
     <!--Superuser-->
-    <string name="su_request_title">सुपरयूज़र अनुरोध</string>
-    <string name="touch_filtered_warning">चूंकि एक ऐप सुपरयूज़र अनुरोध को अस्पष्ट कर रहा है, इसलिए मैजिस्क आपकी प्रतिक्रिया को सत्यापित नहीं कर सकता</string>
+
+
     <string name="deny">इंकार करें</string>
-    <string name="prompt">संकेत दिखाएँ</string>
+
     <string name="grant">अनुमति दें</string>
-    <string name="su_warning">यह आपके डिवाइस की पूरी पहुँच की अनुमति देगा,\n यदि आप सुनिश्चित नहीं हैं तो इंकार करें!</string>
-    <string name="forever">सदैव</string>
-    <string name="once">एक बार</string>
-    <string name="tenmin">10 मिनिट</string>
-    <string name="twentymin">20 मिनट</string>
-    <string name="thirtymin">30 मिनट</string>
-    <string name="sixtymin">60 मिनट</string>
+
+
+
+
+
+
+
     <string name="su_allow_toast"> %1$s को सुपरयूज़र अधिकार प्रदान किया गया</string>
     <string name="su_deny_toast"> %1$s को सुपरयूज़र अधिकार से इंकार किया गया</string>
     <string name="su_snack_grant"> %1$s को सुपरयूज़र अधिकार प्रदान किए गए </string>
@@ -108,7 +106,6 @@
     <string name="module_state_restore">रिस्टोर करें</string>
     <string name="module_action_install_external">स्टोरेज से इनस्टॉल करें</string>
     <string name="update_available">अपडेट उपलब्ध</string>
-    <string name="suspend_text_riru">%1$s सक्रिय होने के कारण मॉड्यूल निलंबित</string>
     <string name="suspend_text_zygisk">%1$s अक्षम होने के कारण मॉड्यूल निलंबित</string>
     <string name="zygisk_module_unloaded">Zygisk मॉड्यूल असंगतता के कारण लोड होने में असमर्थ</string>
     <string name="module_empty">कोई मॉड्यूल इंस्टॉल्ड नहीं</string>
@@ -121,10 +118,6 @@
     <string name="settings_dark_mode_dark">डार्क मोड</string>
     <string name="settings_download_path_title">डाउनलोड पथ</string>
     <string name="settings_download_path_message">फ़ाइलों को %1$s में सहेजा जाएगा</string>
-    <string name="settings_hide_app_title">मैजिस्क ऐप को छिपाएं</string>
-    <string name="settings_hide_app_summary">रैंडम पैकेज आईडी और कस्टम ऐप लेबल के साथ प्रॉक्सी ऐप इंस्टॉल करें</string>
-    <string name="settings_restore_app_title">मैजिस्क ऐप को पुनर्स्थापित करें</string>
-    <string name="settings_restore_app_summary">ऐप को उनहीदे करें और मूल एपीके को पुनर्स्थापित करें</string>
     <string name="language">भाषा</string>
     <string name="system_default">(सिस्टम डिफ़ॉल्ट)</string>
     <string name="settings_check_update_title">अपडेट जांचें</string>
@@ -142,29 +135,10 @@
     <string name="settings_hosts_title">सिस्टमलेस होस्ट</string>
     <string name="settings_hosts_summary">विज्ञापन ब्लॉक ऐप्स के लिए सिस्टमलेस होस्ट समर्थन:</string>
     <string name="settings_hosts_toast">सिस्टमलेस होस्ट मॉड्यूल जोड़ा गया</string>
-    <string name="settings_app_name_hint">नया नाम</string>
-    <string name="settings_app_name_helper">इस नाम से ऐप को फिर से इंस्टॉल किया जाएगा</string>
-    <string name="settings_app_name_error">अवैध प्रारूप</string>
-    <string name="settings_su_app_adb">ऐप्स और एडीबी</string>
-    <string name="settings_su_app">केवल ऐप्स</string>
-    <string name="settings_su_adb">केवल एडीबी</string>
-    <string name="settings_su_disable">बंद है</string>
-    <string name="settings_su_request_10">10 सेकंड</string>
-    <string name="settings_su_request_15">15 सेकंड</string>
-    <string name="settings_su_request_20">20 सेकंड</string>
-    <string name="settings_su_request_30">30 सेकंड</string>
-    <string name="settings_su_request_45">45 सेकंड</string>
-    <string name="settings_su_request_60">60 सेकंड</string>
-    <string name="superuser_access">सुपरयूज़र एक्सेस</string>
-    <string name="auto_response">स्वचालित प्रतिक्रिया</string>
-    <string name="request_timeout">अनुरोध की समय समाप्ति सीमा</string>
     <string name="superuser_notification">सुपरयूज़र सूचना</string>
-    <string name="settings_su_reauth_title">अपग्रेड के बाद प्रमाणीकरण</string>
-    <string name="settings_su_reauth_summary">एक ऐप अपडेट होने के बाद सुपरयूज़र अनुमति प्रमाणित करें</string>
-    <string name="settings_su_tapjack_title">टैपजैकिंग सुरक्षा</string>
-    <string name="settings_su_tapjack_summary">सुपरयुसर प्रॉम्प्ट डायलॉग किसी अन्य विंडो या ओवरले द्वारा अस्पष्ट होने पर इनपुट का जवाब नहीं देगा</string>
+
+
     <string name="settings_customization">कस्टमाईजेशन</string>
-    <string name="setting_add_shortcut_summary">ऐप को छिपाने के बाद नाम और आइकन को पहचानना मुश्किल है, तो होम स्क्रीन में एक सुंदर शॉर्टकट जोड़ें</string>
     <string name="settings_doh_title">HTTPS पर DNS</string>
     <string name="settings_doh_description">कुछ राष्ट्रों में चल रही DNS विषाक्तता का समाधान</string>
 
@@ -204,7 +178,6 @@
     <string name="flashing">फ़्लैश हो रहा है...</string>
     <string name="done">सफल हुआ!</string>
     <string name="failure">असफल हुआ !</string>
-    <string name="hide_app_title">मैजिस्क ऐप अब छिप रहा है…</string>
     <string name="open_link_failed_toast">लिंक खोलने के लिए कोई एप्लिकेशन नहीं मिला</string>
     <string name="complete_uninstall">पूर्ण रूप से अनइंस्टॉल करें</string>
     <string name="restore_img">इमेज रिस्टोर करें</string>
@@ -221,14 +194,8 @@
     <string name="unsupport_system_app_msg">इस ऐप को सिस्टम ऐप के रूप में चलाना समर्थित नहीं है। कृपया ऐप को उपयोगकर्ता ऐप पर वापस लाएं।</string>
     <string name="unsupport_other_su_msg">एक \"su\" बाइनरी का पता चला है जो मैजिस्क से नहीं है। कृपया कोई प्रतिस्पर्धी मूल समाधान निकालें और/या मैजिस्क को फिर से स्थापित करें।</string>
     <string name="unsupport_external_storage_msg">मैजिस्क बाहरी संग्रहण में स्थापित है। कृपया ऐप को इंटरनल स्टोरेज में ले जाएं।</string>
-    <string name="unsupport_nonroot_stub_msg">छिपा हुआ मैजिक ऐप काम करना जारी नहीं रख सकता क्योंकि रूट खो गया था। कृपया मूल APK को पुनर्स्थापित करें।</string>
-    <string name="unsupport_nonroot_stub_title">@string/settings_restore_app_title</string>
     <string name="external_rw_permission_denied">इसका उपयोग करने के लिए स्टोरेज अनुमति प्रदान करें</string>
     <string name="install_unknown_denied">इस कार्यक्षमता को सक्षम करने के लिए "अज्ञात ऐप्स इंस्टॉल करें" की अनुमति दें</string>
-    <string name="add_shortcut_title">होम स्क्रीन पर शॉर्टकट जोड़ें</string>
-    <string name="add_shortcut_msg">इस ऐप को छिपाने के बाद इसका नाम और आइकन पहचानना मुश्किल हो सकता है। क्या आप होम स्क्रीन पर एक सुंदर शॉर्टकट जोड़ना चाहते हैं?</string>
     <string name="app_not_found">इस एक्शन को संभालने के लिए कोई एप्लिकेशन नहीं मिली</string>
     <string name="reboot_apply_change">परिवर्तन लागू करने के लिए रीबूट करें</string>
-    <string name="restore_app_confirmation">यह छिपे हुए ऐप को मूल ऐप पर वापस बहाल कर देगा। क्या आप वाकई ऐसा करना चाहते हैं?</string>
-
 </resources>
